@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 3,
+  "status": "configured",
+  "siteType": "product",
+  "method": "hugo",
+  "defaultLanguage": "zh-CN",
+  "multilingual": true,
+  "languages": [
+    "zh-CN",
+    "en"
+  ],
+  "urlStrategy": "prefix-all",
+  "translationWorkflow": "ai-assisted-reviewed",
+  "templateId": "product-standard",
+  "pageStructure": "multi-page"
+}

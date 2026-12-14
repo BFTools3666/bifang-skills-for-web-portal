@@ -1,0 +1,562 @@
+{
+  "navigation": {
+    "id": "primary",
+    "title": "Component library",
+    "home": "en-index.html",
+    "label": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "links": [
+      {
+        "label": "Articles",
+        "href": "en-index.html#articles"
+      },
+      {
+        "label": "Plans",
+        "href": "en-index.html#pricing"
+      }
+    ],
+    "cta": {
+      "label": "Download",
+      "href": "en-index.html#downloads"
+    },
+    "languageCode": "EN",
+    "languageLabel": "Choose language, current language English",
+    "languages": [
+      {
+        "label": "简体中文",
+        "lang": "zh-CN",
+        "href": "index.html",
+        "current": false
+      },
+      {
+        "label": "English",
+        "lang": "en",
+        "href": "en-index.html",
+        "current": true
+      }
+    ]
+  },
+  "collection": {
+    "id": "articles",
+    "title": "Blog",
+    "mode": "compact",
+    "pageSize": 12,
+    "columns": 3,
+    "items": [
+      {
+        "id": "define-your-goal",
+        "slug": "define-your-goal",
+        "title": "Define a goal before you begin",
+        "summary": "Describe the problem first, then choose the information and action that address it.",
+        "category": "Getting started",
+        "tags": [
+          "Getting started",
+          "Practical guide"
+        ],
+        "author": "Editorial team",
+        "publishedAt": "2026-01-24",
+        "cover": "shared-cover.svg",
+        "coverAlt": "Abstract illustration of content panels and information structure",
+        "body": "## Start with the essentials\n\nBefore you begin, name one thing you want to accomplish. A specific goal helps you decide which information matters and which options can wait.\n\n## Put it into practice\n\nTurn that goal into one small action and decide what a useful result would look like. Review the result before expanding the scope.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action",
+        "href": "en-define-your-goal.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "Abstract illustration of content panels and information structure",
+        "date": "2026-01-24"
+      },
+      {
+        "id": "first-visit-checklist",
+        "slug": "first-visit-checklist",
+        "title": "A checklist for your first visit",
+        "summary": "Use a short checklist to understand the offering, its scope and your next step.",
+        "category": "Getting started",
+        "tags": [
+          "Getting started",
+          "Reading tips"
+        ],
+        "author": "Editorial team",
+        "publishedAt": "2026-01-23",
+        "cover": "shared-cover.svg",
+        "coverAlt": "Abstract illustration of content panels and information structure",
+        "body": "## Start with the essentials\n\nStart with the overview and check whether the offering fits your needs. Browse the main sections and note questions you want to explore. You do not need to read every page in one visit.\n\n## Put it into practice\n\nWhen you are ready to continue, review the relevant guidance and action link. Check the current page for prices, files or conditions that affect your decision.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action",
+        "href": "en-first-visit-checklist.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "Abstract illustration of content panels and information structure",
+        "date": "2026-01-23"
+      },
+      {
+        "id": "find-relevant-information",
+        "slug": "find-relevant-information",
+        "title": "Find the information that matters",
+        "summary": "Use categories, keywords and summaries to reduce repeated searching.",
+        "category": "Getting started",
+        "tags": [
+          "Getting started",
+          "Practical guide"
+        ],
+        "author": "Editorial team",
+        "publishedAt": "2026-01-22",
+        "cover": "shared-cover.svg",
+        "coverAlt": "Abstract illustration of content panels and information structure",
+        "body": "## Start with the essentials\n\nBegin with the category closest to your question. Read titles and summaries before opening an article. Specific task words usually narrow a search more effectively than broad descriptions.\n\n## Put it into practice\n\nFollow related topics when you find something useful. Keep a small set of helpful links instead of treating a large collection of unread pages as knowledge you already have.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action",
+        "href": "en-find-relevant-information.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "Abstract illustration of content panels and information structure",
+        "date": "2026-01-22"
+      },
+      {
+        "id": "understand-the-options",
+        "slug": "understand-the-options",
+        "title": "Compare options by their scope",
+        "summary": "Compare choices against your goal, not just their names or prices.",
+        "category": "Getting started",
+        "tags": [
+          "Getting started",
+          "Reading tips"
+        ],
+        "author": "Editorial team",
+        "publishedAt": "2026-01-21",
+        "cover": "shared-cover.svg",
+        "coverAlt": "Abstract illustration of content panels and information structure",
+        "body": "## Start with the essentials\n\nList the conditions you actually need, then compare how each choice meets them. Similar names can describe different use cases. Checking scope first can prevent unnecessary changes later.\n\n## Put it into practice\n\nSeparate requirements from preferences. If something remains unclear, consult the relevant guidance or contact channel. Do not assume that an unlisted feature is included.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action",
+        "href": "en-understand-the-options.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "Abstract illustration of content panels and information structure",
+        "date": "2026-01-21"
+      },
+      {
+        "id": "start-small",
+        "slug": "start-small",
+        "title": "Start with a small scope",
+        "summary": "Complete one clear task before adding complexity.",
+        "category": "Everyday practice",
+        "tags": [
+          "Everyday practice",
+          "Practical guide"
+        ],
+        "author": "Editorial team",
+        "publishedAt": "2026-01-20",
+        "cover": "shared-cover.svg",
+        "coverAlt": "Abstract illustration of content panels and information structure",
+        "body": "## Start with the essentials\n\nFor your first attempt, choose a situation with an easy-to-observe result. Limiting the number of things that change at once makes it easier to identify what works and what needs attention.\n\n## Put it into practice\n\nRecord the goal, steps and result of the attempt. After reviewing one round, add new content or participants so that expansion builds on what you have learned.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action",
+        "href": "en-start-small.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "Abstract illustration of content panels and information structure",
+        "date": "2026-01-20"
+      },
+      {
+        "id": "organize-your-notes",
+        "slug": "organize-your-notes",
+        "title": "Turn scattered notes into useful information",
+        "summary": "Organize notes by topic and keep the source, date and next action.",
+        "category": "Everyday practice",
+        "tags": [
+          "Everyday practice",
+          "Reading tips"
+        ],
+        "author": "Editorial team",
+        "publishedAt": "2026-01-19",
+        "cover": "shared-cover.svg",
+        "coverAlt": "Abstract illustration of content panels and information structure",
+        "body": "## Start with the essentials\n\nGood notes are useful because you can find and understand them later. Give each note a clear title and separate observations, ideas and open questions.\n\n## Put it into practice\n\nMerge duplicates regularly and add sources and dates. Write a next action for items that need follow-up; keep a short summary for material intended only as reference.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action",
+        "href": "en-organize-your-notes.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "Abstract illustration of content panels and information structure",
+        "date": "2026-01-19"
+      },
+      {
+        "id": "build-a-repeatable-routine",
+        "slug": "build-a-repeatable-routine",
+        "title": "Build a simple, repeatable routine",
+        "summary": "Keep routine steps consistent and save attention for decisions.",
+        "category": "Everyday practice",
+        "tags": [
+          "Everyday practice",
+          "Practical guide"
+        ],
+        "author": "Editorial team",
+        "publishedAt": "2026-01-18",
+        "cover": "shared-cover.svg",
+        "coverAlt": "Abstract illustration of content panels and information structure",
+        "body": "## Start with the essentials\n\nStart with the task you repeat most often and outline a short routine. Keep necessary steps and remove repetition that serves no practical purpose.\n\n## Put it into practice\n\nReview the routine after using it for a while. Change the parts that cause difficulty instead of redesigning everything each time. Familiar, clear steps are easier to maintain.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action",
+        "href": "en-build-a-repeatable-routine.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "Abstract illustration of content panels and information structure",
+        "date": "2026-01-18"
+      },
+      {
+        "id": "work-with-others",
+        "slug": "work-with-others",
+        "title": "Build a shared understanding before collaborating",
+        "summary": "Clarify the goal, responsibilities and feedback method before starting.",
+        "category": "Everyday practice",
+        "tags": [
+          "Everyday practice",
+          "Reading tips"
+        ],
+        "author": "Editorial team",
+        "publishedAt": "2026-01-17",
+        "cover": "shared-cover.svg",
+        "coverAlt": "Abstract illustration of content panels and information structure",
+        "body": "## Start with the essentials\n\nMake sure everyone understands the shared goal and their responsibilities. Keep important information in an accessible place to reduce omissions caused by relying on verbal updates.\n\n## Put it into practice\n\nAgree when to share progress, how to raise questions and which decisions require joint confirmation. Keep the rules short and focused on helping everyone understand the next step.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action",
+        "href": "en-work-with-others.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "Abstract illustration of content panels and information structure",
+        "date": "2026-01-17"
+      },
+      {
+        "id": "read-updates",
+        "slug": "read-updates",
+        "title": "Read updates and decide what to do",
+        "summary": "Separate additions, improvements and fixes, then focus on relevant changes.",
+        "category": "Review and support",
+        "tags": [
+          "Review and support",
+          "Practical guide"
+        ],
+        "author": "Editorial team",
+        "publishedAt": "2026-01-16",
+        "cover": "shared-cover.svg",
+        "coverAlt": "Abstract illustration of content panels and information structure",
+        "body": "## Start with the essentials\n\nWhen reading an update, check its date and scope before reviewing the changes. Focus first on changes that directly affect how you work.\n\n## Put it into practice\n\nComplete any preparation, compatibility or migration steps that apply. Keep a note of your current setup so you can describe it clearly when requesting help.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action",
+        "href": "en-read-updates.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "Abstract illustration of content panels and information structure",
+        "date": "2026-01-16"
+      },
+      {
+        "id": "describe-a-problem",
+        "slug": "describe-a-problem",
+        "title": "Describe a problem clearly",
+        "summary": "Explain where it happened, what you did and what you observed.",
+        "category": "Review and support",
+        "tags": [
+          "Review and support",
+          "Reading tips"
+        ],
+        "author": "Editorial team",
+        "publishedAt": "2026-01-15",
+        "cover": "shared-cover.svg",
+        "coverAlt": "Abstract illustration of content panels and information structure",
+        "body": "## Start with the essentials\n\nIdentify the page or step where the problem occurred, then list your actions in order. Describe the expected result separately from what you actually observed.\n\n## Put it into practice\n\nInclude the time, environment and relevant images without sharing passwords or sensitive information. Once you have enough detail, avoid repeating the same attempt while awaiting guidance.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action",
+        "href": "en-describe-a-problem.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "Abstract illustration of content panels and information structure",
+        "date": "2026-01-15"
+      },
+      {
+        "id": "review-the-result",
+        "slug": "review-the-result",
+        "title": "Take a moment to review the result",
+        "summary": "Compare the result with your goal and identify one improvement.",
+        "category": "Review and support",
+        "tags": [
+          "Review and support",
+          "Practical guide"
+        ],
+        "author": "Editorial team",
+        "publishedAt": "2026-01-14",
+        "cover": "shared-cover.svg",
+        "coverAlt": "Abstract illustration of content panels and information structure",
+        "body": "## Start with the essentials\n\nA review does not need to be a long report. Check whether you reached the goal, then note what worked and what got in the way.\n\n## Put it into practice\n\nChoose one practice to keep and one area to improve. Test that improvement in the next round rather than changing so many things that the effect becomes unclear.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action",
+        "href": "en-review-the-result.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "Abstract illustration of content panels and information structure",
+        "date": "2026-01-14"
+      },
+      {
+        "id": "plan-the-next-step",
+        "slug": "plan-the-next-step",
+        "title": "Make the next step clear",
+        "summary": "Turn a broad intention into a concrete action you can start.",
+        "category": "Review and support",
+        "tags": [
+          "Review and support",
+          "Reading tips"
+        ],
+        "author": "Editorial team",
+        "publishedAt": "2026-01-13",
+        "cover": "shared-cover.svg",
+        "coverAlt": "Abstract illustration of content panels and information structure",
+        "body": "## Start with the essentials\n\nWhen there is a lot to consider, identify the most important action now. State what input it needs, who will handle it and what it will produce.\n\n## Put it into practice\n\nIf something is missing, specify what you need and how work can resume. Complete the independent parts first instead of letting one unresolved issue stop everything.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action",
+        "href": "en-plan-the-next-step.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "Abstract illustration of content panels and information structure",
+        "date": "2026-01-13"
+      },
+      {
+        "id": "return-with-a-question",
+        "slug": "return-with-a-question",
+        "title": "Make your next visit easier",
+        "summary": "Keep useful pages and one next step together so it is easy to return.",
+        "category": "Review and support",
+        "tags": [
+          "Review and support",
+          "Reading tips"
+        ],
+        "author": "Editorial team",
+        "publishedAt": "2026-01-12",
+        "cover": "shared-cover.svg",
+        "coverAlt": "Abstract illustration of content panels and information structure",
+        "body": "## Keep the useful point\n\nBefore you finish reading, choose one useful idea and note the question it answered.\n\n## Find it again\n\nOrganize useful pages with short titles and keep a topic you would like to explore next.\n\n- Save a relevant page.\n- Write down one open question.\n- Start with that question next time.",
+        "href": "en-return-with-a-question.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "Abstract illustration of content panels and information structure",
+        "date": "2026-01-12"
+      }
+    ],
+    "summaryLabel": "{from}–{to} of {total} articles",
+    "pageLabel": "Page {page}",
+    "pageNavLabel": "Article pages",
+    "searchLabel": "Search articles",
+    "categoryLabel": "Category",
+    "tagLabel": "Tag",
+    "allLabel": "All",
+    "searchButton": "Search",
+    "resetButton": "Clear filters",
+    "noContentLabel": "No articles yet. Check back soon.",
+    "emptyLabel": "No matching articles. Try another search."
+  },
+  "downloads": {
+    "label": "Choose a platform",
+    "platforms": [
+      {
+        "title": "Windows",
+        "requirement": "Windows 10 / 11",
+        "version": "1.0.0",
+        "date": "2026-01-24",
+        "detailsLabel": "Requirements and installation",
+        "fileInfo": "Standard installer · About 120 MB of disk space",
+        "installation": "Close the previous version, install, then open from your applications.",
+        "actions": [
+          {
+            "label": "Download for x64",
+            "href": "en-windows.html"
+          }
+        ]
+      },
+      {
+        "title": "macOS",
+        "requirement": "macOS 13+",
+        "version": "1.0.0",
+        "date": "2026-01-24",
+        "detailsLabel": "Requirements and installation",
+        "fileInfo": "Standard installer · About 120 MB of disk space",
+        "installation": "Close the previous version, install, then open from your applications.",
+        "actions": [
+          {
+            "label": "Download for Apple silicon",
+            "href": "en-mac-arm.html"
+          },
+          {
+            "label": "Download for Intel",
+            "href": "en-mac-intel.html"
+          }
+        ]
+      }
+    ],
+    "installation": {
+      "title": "Install and get started",
+      "steps": [
+        "Choose the version for your device and processor.",
+        "Open the installer and follow its instructions.",
+        "Open the application and follow the first-use guide."
+      ]
+    },
+    "resources": [
+      {
+        "label": "Getting started",
+        "href": "en-first-visit-checklist.html"
+      },
+      {
+        "label": "Read about updates",
+        "href": "en-read-updates.html"
+      }
+    ],
+    "historyTitle": "Release history",
+    "history": [
+      {
+        "version": "1.0.0",
+        "date": "2026-01-24",
+        "summary": "Refined first-use guidance and category navigation.",
+        "links": [
+          {
+            "label": "Read release notes",
+            "href": "en-release-1-0-0.html"
+          }
+        ]
+      },
+      {
+        "version": "0.9.0",
+        "date": "2026-01-10",
+        "summary": "Added content organization and export entry points.",
+        "links": [
+          {
+            "label": "Read release notes",
+            "href": "en-release-0-9-0.html"
+          }
+        ]
+      },
+      {
+        "version": "0.8.0",
+        "date": "2025-12-20",
+        "summary": "Introduced basic workspaces and reading features.",
+        "links": [
+          {
+            "label": "Read release notes",
+            "href": "en-release-0-8-0.html"
+          }
+        ]
+      }
+    ],
+    "licenseNote": "Read the license supplied with your chosen version and keep a backup of your content."
+  },
+  "pricing": {
+    "label": "Choose your plan",
+    "plans": [
+      {
+        "name": "Starter",
+        "price": "¥0",
+        "period": "/ month",
+        "description": "Start with personal use",
+        "features": [
+          "Personal workspace",
+          "Essential content tools"
+        ],
+        "href": "en-index.html#downloads",
+        "actionLabel": "Get started",
+        "prices": [
+          {
+            "period": "month",
+            "amount": "¥0",
+            "unit": "/ month",
+            "note": "Free to use"
+          },
+          {
+            "period": "year",
+            "amount": "¥0",
+            "unit": "/ month",
+            "note": "Free to use"
+          }
+        ]
+      },
+      {
+        "name": "Plus",
+        "price": "¥49",
+        "period": "/ month",
+        "description": "For regular use",
+        "features": [
+          "Five workspaces",
+          "Custom categories",
+          "Content export"
+        ],
+        "href": "en-index.html#downloads",
+        "actionLabel": "Get started",
+        "prices": [
+          {
+            "period": "month",
+            "amount": "¥49",
+            "unit": "/ month",
+            "note": "Billed monthly"
+          },
+          {
+            "period": "year",
+            "amount": "¥39",
+            "unit": "/ month",
+            "note": "Billed yearly at ¥468"
+          }
+        ]
+      },
+      {
+        "name": "Team",
+        "price": "¥149",
+        "period": "/ month",
+        "description": "For small teams",
+        "features": [
+          "Shared workspaces",
+          "Member permissions",
+          "Priority support"
+        ],
+        "href": "en-index.html#downloads",
+        "actionLabel": "Get started",
+        "prices": [
+          {
+            "period": "month",
+            "amount": "¥149",
+            "unit": "/ month",
+            "note": "Billed monthly"
+          },
+          {
+            "period": "year",
+            "amount": "¥119",
+            "unit": "/ month",
+            "note": "Billed yearly at ¥1428"
+          }
+        ]
+      }
+    ],
+    "id": "plans",
+    "periodsLabel": "Billing period",
+    "defaultPeriod": "month",
+    "periodStatus": "Selected: {label}",
+    "periods": [
+      {
+        "id": "month",
+        "label": "Monthly"
+      },
+      {
+        "id": "year",
+        "label": "Yearly"
+      }
+    ],
+    "billingNote": "Prices are in CNY. Annual plans show the monthly equivalent and yearly total.",
+    "comparison": {
+      "title": "Compare features",
+      "featureLabel": "Feature",
+      "rows": [
+        {
+          "label": "Workspaces",
+          "values": [
+            "1",
+            "5",
+            "Shared with team"
+          ]
+        },
+        {
+          "label": "Content export",
+          "values": [
+            "Basic formats",
+            "Multiple formats",
+            "Multiple formats"
+          ]
+        },
+        {
+          "label": "Support",
+          "values": [
+            "Help center",
+            "Email support",
+            "Priority support"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "title": "Plan questions",
+      "headingLevel": 3,
+      "items": [
+        {
+          "question": "Can I start with the free plan?",
+          "answer": "Yes. Starter provides one personal workspace for exploring the core features."
+        },
+        {
+          "question": "How does annual billing work?",
+          "answer": "Annual plans are paid once per year. Each card shows the monthly equivalent and total annual charge."
+        },
+        {
+          "question": "Which plan should I choose?",
+          "answer": "Start with Starter for personal use, choose Plus for more workspaces, or compare Team for shared work and permissions."
+        }
+      ]
+    }
+  }
+}

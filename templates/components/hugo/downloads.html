@@ -1,0 +1,12 @@
+{{/* 平台卡只是页面主区；安装、帮助、历史与许可在主下载入口之后。 */}}
+<section class="wh-stack" aria-label="{{ .label }}"><div class="wh-downloads">{{ range .platforms }}
+<article class="wh-download-card"><h3>{{ .title }}</h3><p>{{ .requirement }}</p><p class="wh-muted">{{ .version }} · {{ .date }}</p>
+<div class="wh-actions">{{ range .actions }}<a class="wh-action" href="{{ .href }}">{{ .label }}</a>{{ end }}</div>
+<details><summary>{{ .detailsLabel }}</summary><p>{{ .fileInfo }}</p><p>{{ .installation }}</p></details></article>{{ end }}</div>
+{{ with .installation }}<section class="wh-prose"><h3>{{ .title }}</h3><ol>{{ range .steps }}<li>{{ . }}</li>{{ end }}</ol></section>{{ end }}
+{{ with .resources }}<div class="wh-actions">{{ range . }}<a href="{{ .href }}">{{ .label }}</a>{{ end }}</div>{{ end }}
+{{ with .history }}<section class="wh-stack"><h3>{{ $.historyTitle }}</h3>
+{{ range . }}<details class="wh-release"><summary>{{ .version }} · <time datetime="{{ .date }}">{{ .date }}</time></summary><div class="wh-stack">
+<p>{{ .summary }}</p><div class="wh-actions">{{ range .links }}<a href="{{ .href }}">{{ .label }}</a>{{ end }}</div></div></details>{{ end }}</section>{{ end }}
+{{ with .licenseNote }}<p class="wh-prose">{{ . }}</p>{{ end }}
+</section>

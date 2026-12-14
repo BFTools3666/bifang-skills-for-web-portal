@@ -1,0 +1,38 @@
+/* 组件复用 wh tokens；品牌在本站覆盖，不引入第二套 reset 或默认动效。 */
+.wh-collection-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; padding: 0; list-style: none; }
+.wh-collection-grid > li { min-inline-size: 0; }
+.wh-collection-card { display: grid; gap: .75rem; align-content: start; }
+.wh-collection-cover { display: block; border-radius: var(--wh-radius); }
+.wh-collection-cover:focus-visible { outline: 2px solid var(--wh-action); outline-offset: 4px; }
+.wh-collection-card img { inline-size: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--wh-radius); }
+.wh-collection-card h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); }
+.wh-collection-meta { color: var(--wh-muted); font-size: .875rem; display: flex; gap: .4rem 1rem; flex-wrap: wrap; }
+.wh-collection-tags { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
+.wh-collection-tags li { font-size: .8rem; padding: .15rem .5rem; border: 1px solid var(--wh-line); border-radius: var(--wh-radius); }
+.wh-collection-form { display: flex; gap: 1rem; align-items: end; flex-wrap: wrap; }
+.wh-collection-form .wh-field { flex: 1 1 12rem; min-inline-size: 0; }
+.wh-pagination { display: flex; gap: .5rem; flex-wrap: wrap; }
+.wh-pagination a { display: inline-flex; align-items: center; justify-content: center; min-inline-size: 2.75rem; min-block-size: 2.75rem; border: 1px solid var(--wh-line); border-radius: var(--wh-radius); text-decoration: none; }
+.wh-pagination a[aria-current] { background: var(--wh-action); color: var(--wh-on-action); font-weight: 700; }
+.wh-pricing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.wh-plan { border: 1px solid var(--wh-line); border-radius: var(--wh-radius); padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; min-inline-size: 0; }
+.wh-plan h3 { font-size: 1.5rem; }
+.wh-plan__price { font-size: 2rem; font-weight: 700; }
+.wh-plan .wh-action { margin-block-start: auto; }
+@media (min-width: 80rem) { .wh-collection-grid[data-columns="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 59.999rem) { .wh-collection-grid, .wh-pricing { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 39.999rem) { .wh-collection-grid, .wh-pricing { grid-template-columns: minmax(0, 1fr); } }
+
+/* 原生问答、周期选择和可横向阅读的比较表，不让整页溢出。 */
+.wh-faq details, .wh-release { border-block-end: 1px solid var(--wh-line); padding-block: .75rem; }
+.wh-faq summary, .wh-release summary { min-block-size: 2.75rem; padding-block: .5rem; cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+.wh-faq details > div, .wh-release > div { padding-block: .75rem; }
+.wh-billing { display: flex; flex-wrap: wrap; gap: .5rem 1rem; border: 1px solid var(--wh-line); border-radius: var(--wh-radius); padding: .75rem 1rem; }
+.wh-billing label { display: inline-flex; align-items: center; gap: .5rem; min-block-size: 2.75rem; cursor: pointer; }
+.wh-billing input { inline-size: 1.2rem; block-size: 1.2rem; accent-color: var(--wh-action); }
+.wh-comparison { max-inline-size: 100%; overflow-x: auto; border: 1px solid var(--wh-line); border-radius: var(--wh-radius); }
+.wh-comparison table { inline-size: 100%; min-inline-size: 32rem; border-collapse: collapse; }
+.wh-comparison caption { text-align: start; padding: 1rem; font-size: 1.25rem; font-weight: 700; }
+.wh-comparison th, .wh-comparison td { text-align: start; padding: 1rem; border-block-start: 1px solid var(--wh-line); vertical-align: top; }
+.wh-missing-cover { aspect-ratio: 16 / 9; display: block; background: var(--wh-surface, #eef2f4); border: 1px solid var(--wh-line); border-radius: var(--wh-radius); }
+.wh-collection-card h3, .wh-plan, .wh-download-card { overflow-wrap: anywhere; }

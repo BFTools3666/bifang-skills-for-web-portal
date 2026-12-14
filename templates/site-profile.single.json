@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 3,
+  "status": "configured",
+  "siteType": "marketing",
+  "method": "plain-static",
+  "defaultLanguage": "zh-CN",
+  "multilingual": false,
+  "languages": [
+    "zh-CN"
+  ],
+  "urlStrategy": "single",
+  "translationWorkflow": "not-applicable",
+  "templateId": "marketing-standard",
+  "pageStructure": "multi-page"
+}

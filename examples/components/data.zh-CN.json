@@ -1,0 +1,562 @@
+{
+  "navigation": {
+    "id": "primary",
+    "title": "组件参考",
+    "home": "index.html",
+    "label": "主导航",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "links": [
+      {
+        "label": "文章",
+        "href": "index.html#articles"
+      },
+      {
+        "label": "方案",
+        "href": "index.html#pricing"
+      }
+    ],
+    "cta": {
+      "label": "下载",
+      "href": "index.html#downloads"
+    },
+    "languageCode": "ZH",
+    "languageLabel": "选择语言，当前为简体中文",
+    "languages": [
+      {
+        "label": "简体中文",
+        "lang": "zh-CN",
+        "href": "index.html",
+        "current": true
+      },
+      {
+        "label": "English",
+        "lang": "en",
+        "href": "en-index.html",
+        "current": false
+      }
+    ]
+  },
+  "collection": {
+    "id": "articles",
+    "title": "博客",
+    "mode": "compact",
+    "pageSize": 12,
+    "columns": 3,
+    "items": [
+      {
+        "id": "define-your-goal",
+        "slug": "define-your-goal",
+        "title": "明确目标，让每一步都有方向",
+        "summary": "先把希望解决的问题写清楚，再选择合适的内容和行动。",
+        "category": "开始使用",
+        "tags": [
+          "开始使用",
+          "实用指南"
+        ],
+        "author": "编辑部",
+        "publishedAt": "2026-01-24",
+        "cover": "shared-cover.svg",
+        "coverAlt": "内容面板与信息结构的抽象插图",
+        "body": "## 先明确重点\n\n开始前，写下一件最希望完成的事。目标越具体，越容易判断哪些信息值得关注，也能避免在无关选项上花费时间。\n\n## 付诸行动\n\n把目标拆成一个能立即执行的小动作，并留下简单的判断标准。完成后回看结果，再决定是否扩大范围。\n\n- 明确当前目标\n- 保留有用记录\n- 确定下一步行动",
+        "href": "define-your-goal.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "内容面板与信息结构的抽象插图",
+        "date": "2026-01-24"
+      },
+      {
+        "id": "first-visit-checklist",
+        "slug": "first-visit-checklist",
+        "title": "第一次访问，可以从这里开始",
+        "summary": "用一份简短清单，快速了解内容、适用范围与下一步。",
+        "category": "开始使用",
+        "tags": [
+          "开始使用",
+          "阅读方法"
+        ],
+        "author": "编辑部",
+        "publishedAt": "2026-01-23",
+        "cover": "shared-cover.svg",
+        "coverAlt": "内容面板与信息结构的抽象插图",
+        "body": "## 先明确重点\n\n先阅读概览，确认这里提供的内容是否符合你的需要。再浏览主要栏目，记下想进一步了解的问题，不必一次读完全部页面。\n\n## 付诸行动\n\n准备继续时，查看相关说明和行动入口。涉及费用、文件或具体条件的信息，应以对应页面的当前说明为准。\n\n- 明确当前目标\n- 保留有用记录\n- 确定下一步行动",
+        "href": "first-visit-checklist.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "内容面板与信息结构的抽象插图",
+        "date": "2026-01-23"
+      },
+      {
+        "id": "find-relevant-information",
+        "slug": "find-relevant-information",
+        "title": "更快找到真正需要的信息",
+        "summary": "结合分类、关键词和摘要，减少反复寻找的时间。",
+        "category": "开始使用",
+        "tags": [
+          "开始使用",
+          "实用指南"
+        ],
+        "author": "编辑部",
+        "publishedAt": "2026-01-22",
+        "cover": "shared-cover.svg",
+        "coverAlt": "内容面板与信息结构的抽象插图",
+        "body": "## 先明确重点\n\n从最接近问题的分类开始，先看标题和摘要，再决定打开哪些内容。需要检索时，使用具体任务或关键词，比宽泛描述更容易缩小范围。\n\n## 付诸行动\n\n找到合适内容后，可以沿着相关主题继续阅读。保留真正有帮助的入口，避免把大量尚未阅读的内容当成已掌握的信息。\n\n- 明确当前目标\n- 保留有用记录\n- 确定下一步行动",
+        "href": "find-relevant-information.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "内容面板与信息结构的抽象插图",
+        "date": "2026-01-22"
+      },
+      {
+        "id": "understand-the-options",
+        "slug": "understand-the-options",
+        "title": "比较选项时，先看适用范围",
+        "summary": "从使用目标出发比较差异，而不只关注名称或价格。",
+        "category": "开始使用",
+        "tags": [
+          "开始使用",
+          "阅读方法"
+        ],
+        "author": "编辑部",
+        "publishedAt": "2026-01-21",
+        "cover": "shared-cover.svg",
+        "coverAlt": "内容面板与信息结构的抽象插图",
+        "body": "## 先明确重点\n\n列出自己真正需要的条件，再逐项查看可选内容是否满足。名称相似的选项可能面向不同场景，先确认范围能减少后续调整。\n\n## 付诸行动\n\n把必要条件与偏好分开。如果仍有不确定的信息，先查看说明或联系相应渠道，不把没有写明的内容当作默认包含。\n\n- 明确当前目标\n- 保留有用记录\n- 确定下一步行动",
+        "href": "understand-the-options.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "内容面板与信息结构的抽象插图",
+        "date": "2026-01-21"
+      },
+      {
+        "id": "start-small",
+        "slug": "start-small",
+        "title": "从一个小范围开始",
+        "summary": "先完成一个具体任务，再逐步增加复杂度。",
+        "category": "日常实践",
+        "tags": [
+          "日常实践",
+          "实用指南"
+        ],
+        "author": "编辑部",
+        "publishedAt": "2026-01-20",
+        "cover": "shared-cover.svg",
+        "coverAlt": "内容面板与信息结构的抽象插图",
+        "body": "## 先明确重点\n\n第一次尝试时，选择一个容易观察结果的场景。减少同时变化的因素，可以更快发现哪些做法有效、哪些地方需要调整。\n\n## 付诸行动\n\n记录本次尝试的目标、步骤与结果。积累一轮经验后，再增加新的内容或参与者，让扩展建立在已有理解上。\n\n- 明确当前目标\n- 保留有用记录\n- 确定下一步行动",
+        "href": "start-small.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "内容面板与信息结构的抽象插图",
+        "date": "2026-01-20"
+      },
+      {
+        "id": "organize-your-notes",
+        "slug": "organize-your-notes",
+        "title": "把零散记录整理成可用信息",
+        "summary": "按主题整理记录，保留来源、日期和下一步。",
+        "category": "日常实践",
+        "tags": [
+          "日常实践",
+          "阅读方法"
+        ],
+        "author": "编辑部",
+        "publishedAt": "2026-01-19",
+        "cover": "shared-cover.svg",
+        "coverAlt": "内容面板与信息结构的抽象插图",
+        "body": "## 先明确重点\n\n记录不在于数量，而在于以后能否找到并理解。给每条记录一个清楚的标题，把事实、想法与待确认问题分开，回看时会更轻松。\n\n## 付诸行动\n\n定期合并重复内容，补上来源与日期。需要行动的事项写明下一步，单纯参考的资料保留简短摘要即可。\n\n- 明确当前目标\n- 保留有用记录\n- 确定下一步行动",
+        "href": "organize-your-notes.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "内容面板与信息结构的抽象插图",
+        "date": "2026-01-19"
+      },
+      {
+        "id": "build-a-repeatable-routine",
+        "slug": "build-a-repeatable-routine",
+        "title": "建立简单、可重复的使用习惯",
+        "summary": "让常用步骤保持稳定，把精力留给真正需要判断的部分。",
+        "category": "日常实践",
+        "tags": [
+          "日常实践",
+          "实用指南"
+        ],
+        "author": "编辑部",
+        "publishedAt": "2026-01-18",
+        "cover": "shared-cover.svg",
+        "coverAlt": "内容面板与信息结构的抽象插图",
+        "body": "## 先明确重点\n\n从最常重复的任务入手，整理一个短流程。保留必要步骤，去掉没有实际作用的重复检查，让流程能够在日常使用中自然完成。\n\n## 付诸行动\n\n使用一段时间后再回顾流程。只调整确实造成困扰的部分，不必每次从头设计；熟悉且清楚的路径通常更容易坚持。\n\n- 明确当前目标\n- 保留有用记录\n- 确定下一步行动",
+        "href": "build-a-repeatable-routine.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "内容面板与信息结构的抽象插图",
+        "date": "2026-01-18"
+      },
+      {
+        "id": "work-with-others",
+        "slug": "work-with-others",
+        "title": "协作开始前，先对齐共同理解",
+        "summary": "明确目标、分工和反馈方式，让合作更顺畅。",
+        "category": "日常实践",
+        "tags": [
+          "日常实践",
+          "阅读方法"
+        ],
+        "author": "编辑部",
+        "publishedAt": "2026-01-17",
+        "cover": "shared-cover.svg",
+        "coverAlt": "内容面板与信息结构的抽象插图",
+        "body": "## 先明确重点\n\n参与者应先了解共同目标，以及各自负责的范围。把重要信息放在容易找到的位置，减少依赖口头转述造成的遗漏。\n\n## 付诸行动\n\n约定何时汇总进展、如何提出问题、哪些决定需要共同确认。规则保持简短，重点是让每个人都知道下一步。\n\n- 明确当前目标\n- 保留有用记录\n- 确定下一步行动",
+        "href": "work-with-others.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "内容面板与信息结构的抽象插图",
+        "date": "2026-01-17"
+      },
+      {
+        "id": "read-updates",
+        "slug": "read-updates",
+        "title": "读懂更新说明，判断是否需要行动",
+        "summary": "区分新增、改进与修正，优先关注与你有关的变化。",
+        "category": "回顾与支持",
+        "tags": [
+          "回顾与支持",
+          "实用指南"
+        ],
+        "author": "编辑部",
+        "publishedAt": "2026-01-16",
+        "cover": "shared-cover.svg",
+        "coverAlt": "内容面板与信息结构的抽象插图",
+        "body": "## 先明确重点\n\n阅读更新时，先看日期与适用范围，再查看具体变化。不是每项更新都与你当前的使用方式相关，可以优先处理直接影响自己的部分。\n\n## 付诸行动\n\n如果说明中包含迁移、兼容或准备事项，先完成这些步骤。保留当前使用信息，方便在需要帮助时准确描述问题。\n\n- 明确当前目标\n- 保留有用记录\n- 确定下一步行动",
+        "href": "read-updates.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "内容面板与信息结构的抽象插图",
+        "date": "2026-01-16"
+      },
+      {
+        "id": "describe-a-problem",
+        "slug": "describe-a-problem",
+        "title": "怎样把遇到的问题描述清楚",
+        "summary": "说清发生位置、操作过程和实际结果，更容易获得有效帮助。",
+        "category": "回顾与支持",
+        "tags": [
+          "回顾与支持",
+          "阅读方法"
+        ],
+        "author": "编辑部",
+        "publishedAt": "2026-01-15",
+        "cover": "shared-cover.svg",
+        "coverAlt": "内容面板与信息结构的抽象插图",
+        "body": "## 先明确重点\n\n先说明问题出现在哪个页面或环节，再按发生顺序记录操作。把你期待的结果和实际看到的结果分开描述，避免只说不能用。\n\n## 付诸行动\n\n补充相关时间、环境和必要画面，但不要发送密码或其他敏感资料。信息足够后停止重复尝试，等待针对性的处理建议。\n\n- 明确当前目标\n- 保留有用记录\n- 确定下一步行动",
+        "href": "describe-a-problem.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "内容面板与信息结构的抽象插图",
+        "date": "2026-01-15"
+      },
+      {
+        "id": "review-the-result",
+        "slug": "review-the-result",
+        "title": "完成之后，留一点时间回顾",
+        "summary": "把目标与实际结果放在一起，找到下一次可以改进的地方。",
+        "category": "回顾与支持",
+        "tags": [
+          "回顾与支持",
+          "实用指南"
+        ],
+        "author": "编辑部",
+        "publishedAt": "2026-01-14",
+        "cover": "shared-cover.svg",
+        "coverAlt": "内容面板与信息结构的抽象插图",
+        "body": "## 先明确重点\n\n回顾不需要长篇报告。先检查目标是否达成，再记下有效的做法与遇到的阻碍，重点关注能帮助下一次行动的信息。\n\n## 付诸行动\n\n选择一个值得保留的习惯和一个需要改进的环节。下一轮先验证这项改进，避免同时改变太多内容而难以判断效果。\n\n- 明确当前目标\n- 保留有用记录\n- 确定下一步行动",
+        "href": "review-the-result.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "内容面板与信息结构的抽象插图",
+        "date": "2026-01-14"
+      },
+      {
+        "id": "plan-the-next-step",
+        "slug": "plan-the-next-step",
+        "title": "让下一步足够明确",
+        "summary": "把模糊想法变成一个具体、可开始的动作。",
+        "category": "回顾与支持",
+        "tags": [
+          "回顾与支持",
+          "阅读方法"
+        ],
+        "author": "编辑部",
+        "publishedAt": "2026-01-13",
+        "cover": "shared-cover.svg",
+        "coverAlt": "内容面板与信息结构的抽象插图",
+        "body": "## 先明确重点\n\n当信息较多时，先写出眼下最重要的一件事。说明需要什么输入、由谁处理，以及完成后会得到什么，下一步就会更容易开始。\n\n## 付诸行动\n\n如果暂时缺少条件，明确需要补充的内容与恢复方式。把当前可以完成的部分先做好，减少因为一个未决问题停下全部工作。\n\n- 明确当前目标\n- 保留有用记录\n- 确定下一步行动",
+        "href": "plan-the-next-step.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "内容面板与信息结构的抽象插图",
+        "date": "2026-01-13"
+      },
+      {
+        "id": "return-with-a-question",
+        "slug": "return-with-a-question",
+        "title": "为下一次访问留一个清晰入口",
+        "summary": "整理常用内容和下一步，让下次阅读更容易继续。",
+        "category": "回顾与支持",
+        "tags": [
+          "回顾与支持",
+          "阅读方法"
+        ],
+        "author": "编辑部",
+        "publishedAt": "2026-01-12",
+        "cover": "shared-cover.svg",
+        "coverAlt": "内容面板与信息结构的抽象插图",
+        "body": "## 留下重点\n\n结束阅读前，选出最有帮助的一条信息，记录它解决了什么问题。\n\n## 方便再次找到\n\n用简短标题整理常用页面，保留你希望继续了解的主题。\n\n- 保存相关页面。\n- 写下一个待解决的问题。\n- 下次从这个问题开始。",
+        "href": "return-with-a-question.html",
+        "image": "../../assets/demo/shared-cover.svg",
+        "alt": "内容面板与信息结构的抽象插图",
+        "date": "2026-01-12"
+      }
+    ],
+    "summaryLabel": "第 {from}–{to} 篇，共 {total} 篇",
+    "pageLabel": "第 {page} 页",
+    "pageNavLabel": "文章分页",
+    "searchLabel": "搜索文章",
+    "categoryLabel": "分类",
+    "tagLabel": "标签",
+    "allLabel": "全部",
+    "searchButton": "搜索",
+    "resetButton": "清除筛选",
+    "noContentLabel": "还没有文章，欢迎稍后再来。",
+    "emptyLabel": "没有找到匹配文章，试试其他关键词。"
+  },
+  "downloads": {
+    "label": "选择下载平台",
+    "platforms": [
+      {
+        "title": "Windows",
+        "requirement": "Windows 10 / 11",
+        "version": "1.0.0",
+        "date": "2026-01-24",
+        "detailsLabel": "系统要求与安装说明",
+        "fileInfo": "标准安装版 · 安装空间约 120 MB",
+        "installation": "关闭旧版本后安装，完成后从应用列表打开。",
+        "actions": [
+          {
+            "label": "下载 x64 版",
+            "href": "windows.html"
+          }
+        ]
+      },
+      {
+        "title": "macOS",
+        "requirement": "macOS 13+",
+        "version": "1.0.0",
+        "date": "2026-01-24",
+        "detailsLabel": "系统要求与安装说明",
+        "fileInfo": "标准安装版 · 安装空间约 120 MB",
+        "installation": "关闭旧版本后安装，完成后从应用列表打开。",
+        "actions": [
+          {
+            "label": "下载 Apple silicon 版",
+            "href": "mac-arm.html"
+          },
+          {
+            "label": "下载 Intel 版",
+            "href": "mac-intel.html"
+          }
+        ]
+      }
+    ],
+    "installation": {
+      "title": "安装与开始使用",
+      "steps": [
+        "选择与你设备和处理器相符的版本。",
+        "打开安装程序，并按提示完成安装。",
+        "启动应用，按首次使用指引创建工作空间。"
+      ]
+    },
+    "resources": [
+      {
+        "label": "首次使用帮助",
+        "href": "first-visit-checklist.html"
+      },
+      {
+        "label": "了解版本更新",
+        "href": "read-updates.html"
+      }
+    ],
+    "historyTitle": "历史版本与说明",
+    "history": [
+      {
+        "version": "1.0.0",
+        "date": "2026-01-24",
+        "summary": "整理首次使用引导与分类入口。",
+        "links": [
+          {
+            "label": "查看版本说明",
+            "href": "release-1-0-0.html"
+          }
+        ]
+      },
+      {
+        "version": "0.9.0",
+        "date": "2026-01-10",
+        "summary": "增加内容整理和导出入口。",
+        "links": [
+          {
+            "label": "查看版本说明",
+            "href": "release-0-9-0.html"
+          }
+        ]
+      },
+      {
+        "version": "0.8.0",
+        "date": "2025-12-20",
+        "summary": "提供基础工作空间与阅读功能。",
+        "links": [
+          {
+            "label": "查看版本说明",
+            "href": "release-0-8-0.html"
+          }
+        ]
+      }
+    ],
+    "licenseNote": "使用前请阅读所选版本的许可说明，并保留自己的内容备份。"
+  },
+  "pricing": {
+    "label": "选择适合的方案",
+    "plans": [
+      {
+        "name": "入门",
+        "price": "¥0",
+        "period": "/ 月",
+        "description": "从个人使用开始",
+        "features": [
+          "个人工作空间",
+          "基础内容整理"
+        ],
+        "href": "index.html#downloads",
+        "actionLabel": "开始使用",
+        "prices": [
+          {
+            "period": "month",
+            "amount": "¥0",
+            "unit": "/ 月",
+            "note": "长期免费"
+          },
+          {
+            "period": "year",
+            "amount": "¥0",
+            "unit": "/ 月",
+            "note": "长期免费"
+          }
+        ]
+      },
+      {
+        "name": "Plus",
+        "price": "¥49",
+        "period": "/ 月",
+        "description": "适合持续使用",
+        "features": [
+          "五个工作空间",
+          "自定义分类",
+          "内容导出"
+        ],
+        "href": "index.html#downloads",
+        "actionLabel": "开始使用",
+        "prices": [
+          {
+            "period": "month",
+            "amount": "¥49",
+            "unit": "/ 月",
+            "note": "每月支付"
+          },
+          {
+            "period": "year",
+            "amount": "¥39",
+            "unit": "/ 月",
+            "note": "按年支付 ¥468"
+          }
+        ]
+      },
+      {
+        "name": "Team",
+        "price": "¥149",
+        "period": "/ 月",
+        "description": "适合小团队协作",
+        "features": [
+          "共享工作空间",
+          "成员权限管理",
+          "优先支持"
+        ],
+        "href": "index.html#downloads",
+        "actionLabel": "开始使用",
+        "prices": [
+          {
+            "period": "month",
+            "amount": "¥149",
+            "unit": "/ 月",
+            "note": "每月支付"
+          },
+          {
+            "period": "year",
+            "amount": "¥119",
+            "unit": "/ 月",
+            "note": "按年支付 ¥1428"
+          }
+        ]
+      }
+    ],
+    "id": "plans",
+    "periodsLabel": "计费周期",
+    "defaultPeriod": "month",
+    "periodStatus": "当前选择：{label}",
+    "periods": [
+      {
+        "id": "month",
+        "label": "月付"
+      },
+      {
+        "id": "year",
+        "label": "年付"
+      }
+    ],
+    "billingNote": "价格以人民币计。按年支付的套餐显示折合月价和全年总额。",
+    "comparison": {
+      "title": "比较方案权益",
+      "featureLabel": "权益",
+      "rows": [
+        {
+          "label": "工作空间",
+          "values": [
+            "1",
+            "5",
+            "团队共享"
+          ]
+        },
+        {
+          "label": "内容导出",
+          "values": [
+            "基础格式",
+            "多种格式",
+            "多种格式"
+          ]
+        },
+        {
+          "label": "支持方式",
+          "values": [
+            "帮助中心",
+            "邮件支持",
+            "优先支持"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "title": "方案常见问题",
+      "headingLevel": 3,
+      "items": [
+        {
+          "question": "可以先使用免费方案吗？",
+          "answer": "可以，入门方案提供一个个人工作空间，适合先熟悉基础功能。"
+        },
+        {
+          "question": "年付价格如何计算？",
+          "answer": "年付方案一次支付全年费用，套餐卡同时列出折合月价和全年总额。"
+        },
+        {
+          "question": "如何选择合适的方案？",
+          "answer": "个人初次使用可从入门开始；需要更多工作空间可选 Plus；多人共用时查看 Team 的权限与协作权益。"
+        }
+      ]
+    }
+  }
+}

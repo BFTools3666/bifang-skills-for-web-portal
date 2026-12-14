@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 3,
+  "kind": "local-acceptance",
+  "reportId": null,
+  "status": "not-run",
+  "source": {
+    "commit": null,
+    "sha256": null
+  },
+  "inputs": {
+    "siteProfileSha256": null,
+    "analyticsSha256": null,
+    "structureSha256": null,
+    "runtimeSha256": null
+  },
+  "build": {
+    "command": null,
+    "environment": null,
+    "exitCode": null
+  },
+  "artifact": {
+    "path": null,
+    "sha256": null
+  },
+  "previewOrigin": "http://localhost:1313",
+  "pages": [],
+  "checks": [],
+  "deferred": [
+    {
+      "id": "production-delivery",
+      "reason": "说明本项为何后置或不适用，不表示通过。"
+    },
+    {
+      "id": "deployment",
+      "reason": "说明本项为何后置或不适用，不表示通过。"
+    },
+    {
+      "id": "analytics-provider-receipt",
+      "reason": "说明本项为何后置或不适用，不表示通过。"
+    },
+    {
+      "id": "external-integrations",
+      "reason": "说明本项为何后置或不适用，不表示通过。"
+    }
+  ],
+  "remainingRisks": [],
+  "note": "仅用于本地验收，不是 candidate 或上线授权。所有本地必检必须有真实独立证据：content、page-coverage、module-components、visual-design、navigation、responsive、accessibility、seo、system-outputs、analytics、performance、build，多语言另加 multilingual。pages 为每个已选栏目和语言登记 familyId、language、产物相对 HTML path、anchor(null 或真实唯一 id)；同页不同区块使用不同锚点。checks 沿用 id/status/environment/observation/evidence，evidence 每项含 path/sha256。源码、产物和四项输入需绑定真实字节；Demo 仅允许内部模拟台账关联的真实材料替换项保持开放；其余问题阻断。正式内容禁止无适用明确例外的未处理模拟条目。blockCoverage 逐个计划区块及语言登记 familyId/blockId/language/path/anchor（必填唯一实际锚点）。脚本不代跑浏览器，不判断文案/设计/移动体验或证据是否充分。用户实际操作可按 VERIFICATION 留存人工证据并注明执行者及反馈来源；仅选择人工不等于检查通过，未测保留未完成，浏览器默认内置，按 WORKFLOW 沿用已保存的长期/本次方式，工具受阻集中处理，不逐块询问。previewOrigin 只接受精确 localhost 或回环 HTTP(S) origin，正式域名可尚未确定。 模拟资料的逐项用户例外按 DEMO_CONTENT：内容验收与 publication 用途分开，绑定真实原话来源和当前内容快照；有效例外仍保留 simulated/open，结论与 remainingRisks 必须点名保留项，不冒充全部真实。除此以外的内容问题及未测项继续阻断。 page-coverage 必须绑定 block-review.json：逐区块/语言记录最低内容在当前HTML中的真实片段、媒体/控件位置，及引用 visual-design 已绑定证据的桌面/窄屏观察、设计偏差。脚手架仅生成 not-run，不自动填通过。旧schema 1/2需按当前标准重验，不直接改版本号。",
+  "contentMode": "demo",
+  "blockCoverage": []
+}

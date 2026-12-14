@@ -1,0 +1,18 @@
+{{/* 小集合完整 HTML + 渐进增强；不同时接入 Hugo Paginator，防止两套分页。 */}}
+<section class="wh-stack" data-wh-collection="{{ .id }}" data-page-size="{{ .pageSize | default 12 }}" data-summary="{{ .summaryLabel }}" data-page-label="{{ .pageLabel }}" data-no-results="{{ .emptyLabel }}" data-no-content="{{ .noContentLabel }}">
+<h2 tabindex="-1" data-collection-heading>{{ .title }}</h2>
+<form class="wh-collection-form" data-collection-form hidden role="search" aria-label="{{ .searchLabel }}">
+<label class="wh-field">{{ .searchLabel }}<input name="q" type="search"></label>
+{{ if eq (.mode | default "compact") "complete" }}
+<label class="wh-field">{{ .categoryLabel }}<select name="category"><option value="">{{ .allLabel }}</option>{{ $categories := slice }}{{ range .items }}{{ $categories = $categories | append .category }}{{ end }}{{ range sort (uniq $categories) }}<option value="{{ . }}">{{ . }}</option>{{ end }}</select></label>
+<label class="wh-field">{{ .tagLabel }}<select name="tag"><option value="">{{ .allLabel }}</option>{{ $tags := slice }}{{ range .items }}{{ range .tags }}{{ $tags = $tags | append . }}{{ end }}{{ end }}{{ range sort (uniq $tags) }}<option value="{{ . }}">{{ . }}</option>{{ end }}</select></label>
+{{ end }}
+<button class="wh-action" type="submit">{{ .searchButton }}</button><button class="wh-action wh-action--secondary" type="button" data-collection-reset>{{ .resetButton }}</button></form>
+<p role="status" data-collection-status hidden></p><div class="wh-stack" data-collection-empty{{ if .items }} hidden{{ end }}><p data-collection-empty-text>{{ if .items }}{{ .emptyLabel }}{{ else }}{{ .noContentLabel }}{{ end }}</p><button class="wh-action wh-action--secondary" type="button" data-collection-reset{{ if not .items }} hidden{{ end }}>{{ .resetButton }}</button></div>
+<ul class="wh-collection-grid" data-columns="{{ .columns | default 3 }}">{{ range .items }}
+<li data-collection-item data-item-id="{{ .id }}" data-category="{{ .category }}" data-tags="{{ .tags | jsonify }}">
+<article class="wh-collection-card">{{ $item := . }}{{ with .image }}<a class="wh-collection-cover" href="{{ $item.href }}" aria-label="{{ $item.title }}"><img src="{{ . }}" width="960" height="540" loading="lazy" alt="{{ $item.alt }}"></a>{{ end }}
+<p class="wh-collection-meta">{{ .category }}</p><h3><a href="{{ .href }}">{{ .title }}</a></h3><p>{{ .summary }}</p>
+<p class="wh-collection-meta"><span>{{ .author }}</span><time datetime="{{ .date }}">{{ .dateLabel | default .date }}</time></p>
+<ul class="wh-collection-tags">{{ range .tags }}<li>{{ . }}</li>{{ end }}</ul></article></li>{{ end }}</ul>
+<nav class="wh-pagination" aria-label="{{ .pageNavLabel }}" data-collection-pages hidden></nav></section>

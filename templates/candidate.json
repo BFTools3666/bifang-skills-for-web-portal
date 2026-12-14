@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "candidateId": null,
+  "status": "not-run",
+  "source": {
+    "commit": null,
+    "sha256": null
+  },
+  "inputs": {
+    "siteProfileSha256": null,
+    "analyticsSha256": null,
+    "structureSha256": null,
+    "runtimeSha256": null
+  },
+  "build": {
+    "command": null,
+    "environment": null,
+    "exitCode": null
+  },
+  "artifact": {
+    "path": null,
+    "sha256": null,
+    "deploymentId": null
+  },
+  "checks": [],
+  "remainingRisks": [],
+  "note": "填写真实结果后使用并保留模板声明的精确字段集合。source.sha256 使用阶段审计的源码树算法；artifact.path 必须精确采用 runtime 机器块绑定的目录（Hugo=public，plain-static=dist），且该独立输出目录含根 index.html；deploymentId 只能是 null 或非空字符串。每项检查包含 id、status、environment、observation、evidence；每个 evidence 项含候选目录相对 path 与 sha256。证据按物理文件身份独占，大小写别名和硬链接不能规避复用限制。必检 content、module-components、navigation、responsive、accessibility、seo、system-outputs、analytics、performance、delivery、build 必须 passed，多语言另要求 multilingual passed。不适用和未执行均须说明原因。content readiness 中无适用发布例外的追问、必须修改项及全部预览调整项在候选前不得保持 open；产物中无意义占位、Lorem ipsum 等必须修改或删除；明确保留的模拟内容只按 DEMO_CONTENT 精确例外处理，.invalid 邮箱仍不得成为可发送联系动作。审计尾部会复读 manifest、输入、产物、源码和证据；复读时仍存在的差异会失败，但审计不是文件系统事务。此模板不是候选证据。 模拟资料的逐项用户例外按 DEMO_CONTENT：内容验收与 publication 用途分开，绑定真实原话来源和当前内容快照；有效例外仍保留 simulated/open，结论与 remainingRisks 必须点名保留项，不冒充全部真实。除此以外的内容问题及未测项继续阻断。"
+}

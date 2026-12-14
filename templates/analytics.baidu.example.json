@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "loadPolicy": "after-consent",
+  "environments": ["production"],
+  "productionOrigins": ["REPLACE_WITH_PRODUCTION_HTTPS_ORIGIN"],
+  "providers": [
+    {"type": "baidu-analytics", "siteId": "REPLACE_WITH_32_HEX_CHARACTERS"}
+  ],
+  "events": [
+    {"name": "page_view", "parameters": ["page_path"]},
+    {"name": "cta_click", "parameters": ["cta_id", "page_id"]}
+  ]
+}

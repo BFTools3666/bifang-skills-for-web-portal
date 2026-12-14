@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "families": {
+    "products-services": {
+      "overview": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "offering": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "scenarios": {"minimum": [{"id": "content", "kind": "body", "requirement": "至少三个具体任务，各有对象、情境、关联能力与结果"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "场景分组/图文/选项卡，不把三个场景压成一段话"},
+      "mechanism": {"minimum": [{"id": "content", "kind": "body", "requirement": "输入、处理/交付过程、输出及必要前提分别说明"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "图文关系/结构化过程面板，有实际先后才用步骤编号"},
+      "conditions": {"minimum": [{"id": "content", "kind": "body", "requirement": "适用范围、依赖/前提、排除项与获取条件有可读具体信息"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "规格表或分项说明，条件在本区展示，链接只供深入"},
+      "action": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "comparison": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"}
+    },
+    "features": {
+      "overview": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "demonstration": {"minimum": [{"id": "content", "kind": "body", "requirement": "至少三项不同能力，每项有场景、操作/机制、结果；已知更少服从事实并记录范围"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "交替图文或分组演示；共用媒体须有不同重点，不只功能名称"},
+      "fit": {"minimum": [{"id": "content", "kind": "body", "requirement": "适用任务、兼容/集成、输入要求及不包含范围"}], "layoutRule": "适配对照或分组规格，不能用一段泛泛提醒替代"},
+      "action": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "details": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"}
+    },
+    "pricing": {
+      "intro": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "plans": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "comparison": {"minimum": [{"id": "content", "kind": "body", "requirement": "同口径权益、限额、服务范围及适用对象对照，差异可辨；已知免费不造收费"}], "layoutRule": "语义比较表/分组对照，窄屏保留项目与字段关联"},
+      "conditions": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "faq": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "action": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "billing": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"}
+    },
+    "articles": {
+      "intro": {"minimum": [{"id": "content", "kind": "heading", "requirement": "可见且有明确含义的短栏目标题；本区只要求标题，不添加简介、段落、图片或CTA"}], "layoutRule": "紧凑单一页头，直接连接搜索和网格，不增加简介或重复标题"},
+      "discovery": {"minimum": [{"id": "content", "kind": "control", "requirement": "可实际检索全量文章的搜索框、搜索/清除动作、结果数及无结果恢复；精简版只显示搜索，不显示分类/标签筛选"}], "layoutRule": "搜索栏在短标题下、网格前；精简无分类/标签选择器，完善按已选范围在同组扩展，不重复搜索或生成主题说明"},
+      "listing": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}, {"id": "action", "kind": "control", "requirement": "每张有效封面及标题均为可用详情链接，指向同一对应文章路由；键盘可达，图片失效后链接仍有可识别名称，不使用假锚点"}], "layoutRule": "桌面3或4列、平板2列、手机1列，统一封面比例与元信息层级。默认1440×900和390×844、100%缩放下，主列表第一排至少一张卡的封面及标题应在首屏可见；不以独立精选卡充数。列表前只保留短标题和搜索，不插入顶部简介、重复导读、主题说明或劝读模块，不靠缩小正文/触控区满足可见要求"},
+      "pagination": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "detail": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "正文与完整元信息放在实际详情路由，列表只展示摘要和详情入口；不将详情内容责任复制为列表前的介绍区"},
+      "reading": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "目录/阅读信息跟随详情正文，相关文章位于文后，作者入口就近安排；列表页前置这些区块不得算延伸阅读完成"},
+      "search": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "仅完善版/明确增选时扩展discovery的搜索组，增加分类/标签筛选及归档；不另造搜索区或简介"}
+    },
+    "case-studies": {
+      "intro": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "listing": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "detail": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"},
+      "action": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "filters": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"}
+    },
+    "news": {
+      "intro": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "listing": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "pagination": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "detail": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"},
+      "archive": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"}
+    },
+    "partners": {
+      "intro": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"},
+      "directory": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "program": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "action": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "finder": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"}
+    },
+    "about": {
+      "identity": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"},
+      "story": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"},
+      "approach": {"minimum": [{"id": "content", "kind": "body", "requirement": "至少三项具体原则，每项对应实际做法"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "原则和做法成对分项，与场景/结构化说明搭配"},
+      "people": {"minimum": [{"id": "content", "kind": "body", "requirement": "角色、各自职责及团队协作关系；模拟身份内部登记"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "团队图文/角色面板，不把所有角色压成一段话"},
+      "action": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "history": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"}
+    },
+    "contact": {
+      "intro": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "channels": {"minimum": [{"id": "content", "kind": "body", "requirement": "至少两个适用联系方向及渠道、用途、服务时间、地区/地址；不虚造实体办公地址"}], "layoutRule": "按用途分项，字段可扫读；模拟邮箱纯文本登记"},
+      "action": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "form": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "locations": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"}
+    },
+    "faq": {
+      "intro": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "answers": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "support": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "search": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"}
+    },
+    "help-center": {
+      "intro": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "categories": {"minimum": [{"id": "content", "kind": "body", "requirement": "至少三个主题，各有任务摘要或文章数量，并对应真实文章入口"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "主题卡/目录，不能仅三个分类文字链接"},
+      "articles": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "support": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "search": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "versions": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"}
+    },
+    "downloads": {
+      "intro": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "platforms": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "installation": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "requirements": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "support": {"minimum": [{"id": "content", "kind": "body", "requirement": "至少两个具体下载/使用故障的解答与处理方法"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "短问答和关联入口，不能只给帮助链接"},
+      "history": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"}
+    },
+    "changelog": {
+      "intro": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "releases": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "pagination": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "upgrade": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "filter": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"}
+    },
+    "careers": {
+      "intro": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"},
+      "roles": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "detail": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "process": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "culture": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"}
+    },
+    "privacy": {
+      "identity": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "collection": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "handling": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "choices": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "changes": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "navigation": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"}
+    },
+    "terms": {
+      "identity": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "usage": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "commercial": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "rights": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "responsibility": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "contact": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "navigation": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"}
+    },
+    "submission-result": {
+      "status": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "next": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "recovery": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"}
+    }
+  },
+  "homes": {
+    "marketing": {
+      "hero": {"minimum": [{"id": "content", "kind": "body", "requirement": "副标题/导语具体解释产品类别、对象、工作方式及收益；不能只有抽象口号。影响能否开始的已知系统、资格或自备资源条件在主行动附近可见"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "首屏主标题、说明、解释性画面和主行动层级清晰；条件说明与按钮成组，桌面与窄屏均不被装饰/大图挤走"},
+      "value": {"minimum": [{"id": "content", "kind": "body", "requirement": "3项不同的核心收益，每项写清原有任务负担与使用后的具体改善；已确认单一价值可按真实范围展开并记录，不编造节省比例"}, {"id": "basis", "kind": "body", "requirement": "每项收益说明对应能力或做法，能与后续机制/演示对应；不能把“强大、高效、专业”或功能名称当作收益解释"}], "layoutRule": "桌面紧凑收益分组或前后对照，窄屏顺序堆叠；平行收益不用步骤序号。可嵌入首屏/能力区但有独立内容锚点，不重复同一句口号"},
+      "needs": {"minimum": [{"id": "content", "kind": "body", "requirement": "至少3个具体场景，按一种主要维度分类，各有对象、情境/问题、关联能力与期望结果；不混排人群、行业、功能名充数，已确认单一用途按事实展开并记录"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "分项场景图文/结构化任务面板，平行场景不编号，不挤在一段话里"},
+      "solution": {"minimum": [{"id": "content", "kind": "body", "requirement": "围绕关键用户任务说明输入、操作/交付与输出，逐项兑现收益；重点能力展开解释，补充能力可短列，不重复收益区或只列功能名"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "解释性图文或演示面板，不能退化为功能标题链接"},
+      "demonstration": {"minimum": [{"id": "content", "kind": "body", "requirement": "至少一个完整任务示例包含起始输入/准备、关键操作或交付过程、可辨识输出及细节说明；复用首屏图须有不同视角/重点"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "大图细节或可读演示面板，不原样重复首屏占位"},
+      "comparison": {"minimum": [{"id": "content", "kind": "body", "requirement": "至少2种方案及3个一致比较维度，逐格展示具体差异（如投入、操作方式、能力范围、限制）；可比较人工/现有方式与本方案，不需要虚构竞品事实"}, {"id": "basis", "kind": "body", "requirement": "说明每种方案适合谁及至少一个实际取舍；数值对比写口径/条件，不用全勾全叉或“全面领先”替代依据。模拟比较记录替换项"}], "layoutRule": "语义比较表或按维度成对的任务面板；窄屏用带方案名的分组对照，表格需要横滑时只在局部容器滑动。所有维度和限制可读，不截掉不利项"},
+      "proof": {"minimum": [{"id": "content", "kind": "body", "requirement": "至少一个展开案例含背景、原有问题、使用过程及结果口径；或同等具体的可体验示例/团队实践证据。不能只有客户Logo、评价口号和案例标题；模拟事实按DEMO_CONTENT内部登记"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}, {"id": "relationship", "kind": "body", "requirement": "说明证据属于哪个对象/场景及证明什么；兼容平台、客户、伙伴不得混称。引用数值应呈现指标含义与范围/时间，不以无口径大数字撑场面"}], "layoutRule": "重点案例/成果图文含过程与结果；Logo条仅为辅助且有准确关系标题。窄屏保留证据说明，不能用装饰徽章替代事实"},
+      "conditions": {"minimum": [{"id": "content", "kind": "body", "requirement": "直接展示起步方案/报价依据、主要包含与排除条件；收费写金额/币种/周期或计价方式，免费区分免费使用/免费下载/限时试用，试用说明期限、范围与到期处理。不以价格页链接代替本区摘要"}, {"id": "fit", "kind": "body", "requirement": "按业务列出支持系统/平台/集成或服务地区/对象、必要自备资源及主要限制；确定能否采用的条件前置在首屏、方案或开始动作旁，不能只放页底FAQ；非软件不强加操作系统"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "成本方案与适用条件分别成组，字段可扫读；不需复制完整套餐表。窄屏保留金额/周期/限制关联，重要条件不用微小字或默认隐藏"},
+      "assurance": {"minimum": [{"id": "content", "kind": "body", "requirement": "按本产品/服务说明数据对象/来源、保存位置或流向、谁可访问、保留/删除及用户可控制的事项；适用性取自Brief，不能只链接隐私政策"}, {"id": "mechanism", "kind": "body", "requirement": "用具体做法解释至少一项与采用决策有关的权限/隔离/传输/恢复措施及适用边界；不得用“绝对安全”或认证图标替代。未知项按DEMO_CONTENT做一致的模拟方案并登记，不能违背已知事实或伪造真实认证"}], "layoutRule": "简洁数据流配事实说明，或按数据/权限/控制分组的可读面板；不强制独立图片。窄屏保留对象与责任关联，政策链接只是补充，不把内部待核实记录写进访客页面"},
+      "process": {"minimum": [{"id": "content", "kind": "body", "requirement": "说明准备什么、怎样开始、之后会得到什么；多步按真实先后且每步有完成标志，单步也写准备/结果而不硬凑步骤。表单场景写必要资料、后续处理和联系/查看方式；Demo不捏造真实送达或成功"}], "layoutRule": "简短开始说明可与方案/CTA共享区域并独立定位；多步用流程线/列表、窄屏纵排，不要求逐步配图，不为短流程占用整屏"},
+      "faq": {"minimum": [{"id": "content", "kind": "body", "requirement": "至少6个不同的行动前问题与直接答案，按实际业务覆盖适用条件、前提资源、费用、数据、支持及退出/升级等顾虑；不能重复产品介绍，决定能否采用的限制须在前文同时可见"}], "layoutRule": "分组问答，不能用六条重复产品介绍凑数"},
+      "resources": {"minimum": [{"id": "content", "kind": "body", "requirement": "至少三条不同精选内容，每条有标题和实际摘要"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "桌面内容网格、窄屏纵排；每条带图可共享同一张，不能只有标题"},
+      "action": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"}
+    },
+    "corporate": {
+      "hero": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "business": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "capability": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"},
+      "proof": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"},
+      "identity": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"},
+      "contact": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "news": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "history": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"}
+    },
+    "product": {
+      "hero": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "demonstration": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"},
+      "features": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"},
+      "scenarios": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"},
+      "compatibility": {"minimum": [{"id": "content", "kind": "body", "requirement": "平台/规格/依赖、获取条件及主要限制直接可读"}], "layoutRule": "兼容/规格表，链接只作补充"},
+      "getting-started": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"},
+      "faq": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "action": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "proof": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"}
+    },
+    "blog": {
+      "hero": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "topics": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "articles": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "pagination": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "author": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "reading": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "subscribe": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"}
+    },
+    "landing": {
+      "hero": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}, {"id": "action", "kind": "control", "requirement": "本区约定的入口/控件真实可达或打开完整下一界面；Demo不伪造业务成功，人工检查实际操作"}], "layoutRule": "$layout"},
+      "scenario": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"},
+      "offer": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"},
+      "proof": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}, {"id": "media", "kind": "media", "requirement": "展示与本区具体内容对应的有效图像、界面或结构化示意；共享图可复用，不接受装饰图标或空图片框"}], "layoutRule": "$layout"},
+      "conditions": {"minimum": [{"id": "content", "kind": "body", "requirement": "价格/免费范围、参与前提与主要约定直接展示"}], "layoutRule": "本页方案/条件列表，不以其他页面链接替代"},
+      "faq": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"},
+      "action": {"minimum": [{"id": "content", "kind": "control", "requirement": "$display"}], "layoutRule": "$layout"},
+      "process": {"minimum": [{"id": "content", "kind": "body", "requirement": "$display"}], "layoutRule": "$layout"}
+    }
+  }
+}

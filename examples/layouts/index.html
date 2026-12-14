@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>页面构成参考 · Harness 工程资料</title>
+  <meta name="description" content="用于选择、改写和实测页面构成的工程参考，不是可直接发布的品牌网站。">
+  <link rel="stylesheet" href="../../assets/website-base/responsive.css">
+  <link rel="stylesheet" href="layouts.css">
+  <script src="../../assets/website-base/interactions.js" defer></script>
+</head>
+<body>
+  <a class="wh-skip" href="#main-content">跳到布局参考</a>
+  <header class="lab-header wh-site-header" id="top">
+    <nav class="wh-container wh-nav" data-wh-nav aria-label="参考页导航">
+      <a class="wh-nav__brand" href="#top">页面构成参考</a>
+      <button class="wh-action wh-action--secondary wh-nav__toggle" type="button"
+              data-wh-nav-toggle aria-controls="reference-navigation" aria-expanded="false" hidden>
+        <span class="wh-sr-only" data-wh-nav-label data-open-label="打开菜单" data-close-label="关闭菜单">打开菜单</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none"
+             stroke="currentColor" stroke-width="1.5">
+          <path class="wh-nav__icon--open" d="M3 5h14M3 10h14M3 15h14"/>
+          <path class="wh-nav__icon--close" d="m4 4 12 12M16 4 4 16"/>
+        </svg>
+      </button>
+      <div class="wh-nav__panel" id="reference-navigation">
+        <ul class="wh-nav__list">
+          <li><a href="#hero-text">首屏</a></li>
+          <li><a href="#feature">功能叙述</a></li>
+          <li><a href="#articles">文章</a></li>
+          <li><a href="#resources">资源</a></li>
+        </ul>
+        <div class="wh-nav__tools">
+          <a class="wh-action wh-nav__cta" href="../../docs/LAYOUT_PATTERNS.md">打开构成指南</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1" class="wh-container">
+    <div class="lab-intro wh-stack">
+      <h1>内容有结构，设计才有依据。</h1>
+      <p class="wh-prose">这是 Harness 的工程参考集。七种构成分别展示阅读任务、布局关系与窄屏变化，帮助选择适合本站内容的结构。示例说明、资源文章和视觉参数不直接发布到品牌网站。</p>
+      <p class="wh-prose wh-muted">先使用已确认的品牌与正文；挑选有用结构后改写，再以真实页面复核。这里不强制分栏首屏、卡片数量、配色或每节媒体，也不代表所有已选栏目已交付。</p>
+      <nav aria-label="全部布局参考">
+        <ul class="lab-index">
+          <li><a href="#hero-text">文字首屏</a></li>
+          <li><a href="#hero-split">图文首屏</a></li>
+          <li><a href="#feature">功能叙述</a></li>
+          <li><a href="#access">费用与获取条件</a></li>
+          <li><a href="#articles">文章列表</a></li>
+          <li><a href="#resources">下载资源</a></li>
+          <li><a href="#footer-pattern">页脚</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <section class="lab-specimen" id="hero-text" aria-labelledby="note-hero-text">
+      <div class="lab-note">
+        <h2 id="note-hero-text">文字首屏 · 用准确主张建立焦点</h2>
+        <p>适用：媒体不能增加有用信息时。窄屏：控制阅读宽度，行动自然换行。落地：替换为真实价值与目的地，主标题改为页面 h1；不为填满一屏强加图片或固定高度。</p>
+      </div>
+      <div class="lab-stage">
+        <div class="pattern-hero pattern-hero--center">
+          <div class="pattern-heading">
+            <h3>让每一段内容，<br>都有合适的位置。</h3>
+            <p>从首屏、功能到文章与下载，根据访客要解决的问题组织页面。用可阅读、可响应的结构，让有用信息自然地被找到。</p>
+          </div>
+          <div class="wh-actions">
+            <a class="wh-action" href="#feature">查看叙述结构</a>
+            <a class="wh-action wh-action--secondary" href="#hero-split">比较图文构成</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-specimen" id="hero-split" aria-labelledby="note-hero-split">
+      <div class="lab-note">
+        <h2 id="note-hero-split">图文首屏 · 让媒体解释主张</h2>
+        <p>适用：截图、照片或关系图能补充正文。窄屏：先文字后媒体，内容不裁切。落地：使用真实素材；本例是具有等价文字的概念构成，不是产品界面。</p>
+      </div>
+      <div class="lab-stage lab-stage--tint pattern-split">
+        <div class="pattern-hero">
+          <div class="pattern-heading">
+            <h3>看懂内容之间的关系。</h3>
+            <p>先说明页面要回答的问题，再选择支撑解释的媒体，最后把下一步行动放在读者需要的位置。</p>
+          </div>
+          <div class="wh-actions">
+            <a class="wh-action" href="../../docs/LAYOUT_PATTERNS.md">阅读构成指南</a>
+          </div>
+        </div>
+        <figure class="pattern-diagram">
+          <div class="pattern-diagram__item">
+            <strong>页面的主要问题</strong>
+            <p>访客希望在这里了解什么？</p>
+          </div>
+          <div class="pattern-diagram__row">
+            <div class="pattern-diagram__item">
+              <strong>文字</strong><p>说明价值、机制和适用条件。</p>
+            </div>
+            <div class="pattern-diagram__item">
+              <strong>媒体</strong><p>呈现文字不易说清的关系。</p>
+            </div>
+          </div>
+          <div class="pattern-diagram__item">
+            <strong>有依据的下一步</strong>
+            <p>继续了解、对比或执行已准备好的动作。</p>
+          </div>
+          <figcaption>内容关系示意</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="lab-specimen" id="feature" aria-labelledby="note-feature">
+      <div class="lab-note">
+        <h2 id="note-feature">功能叙述 · 说明机制，而不只排列卖点</h2>
+        <p>适用：需要解释作用与原因的内容。窄屏：标题说明在前，能力条目随后。落地：每一项连接真实能力和场景；平行能力不加装饰性步骤编号。</p>
+      </div>
+      <div class="lab-stage pattern-narrative">
+        <div class="pattern-heading">
+          <h3>用阅读顺序，<br>引导下一步。</h3>
+          <p>少一点重复口号，多一点明确解释。让首屏、正文和行动共同完成一件事。</p>
+          <p><a href="#article-flow">阅读相关说明</a></p>
+        </div>
+        <ul class="pattern-rows">
+          <li>
+            <h4>先回答访客的问题</h4>
+            <p>把“提供什么、适合谁、为什么值得继续了解”放到读者能找到的位置，再展开必要细节。</p>
+          </li>
+          <li>
+            <h4>让不同信息使用合适结构</h4>
+            <p>过程保留顺序，比较保持同一维度，文章提供阅读线索。结构差异来自内容用途。</p>
+          </li>
+          <li>
+            <h4>把行动接到真实目的地</h4>
+            <p>看完解释后，让访客顺畅地进入详情、查看文件或完成已接通的动作。</p>
+          </li>
+        </ul>
+      </div>
+      <div class="lab-note pattern-extension-note">
+        <p>下面把场景、过程、条件分别排出来。它们属于功能叙述的构成变体；迁移时保留任务与信息，品牌和文案按本站更换。</p>
+      </div>
+      <div class="lab-stage pattern-task-set">
+        <section class="pattern-task-block" aria-labelledby="pattern-scenarios">
+          <div class="pattern-heading"><h3 id="pattern-scenarios">按阅读任务选择结构</h3><p>同一份资料可以支持不同的访客目标。</p></div>
+          <ul class="pattern-scenarios">
+            <li><h4>快速了解</h4><p>首次访问者先看定位、用途和关键区别，判断是否继续深入。</p><a href="#hero-split">查看图文构成</a></li>
+            <li><h4>对比选择</h4><p>已有明确需求时，将费用、包含项和限制放在同一比较维度。</p><a href="#access">查看获取条件</a></li>
+            <li><h4>解决问题</h4><p>带着具体问题回来时，从任务入口直达说明和相关资源。</p><a href="#articles">查找阅读资料</a></li>
+          </ul>
+        </section>
+        <section class="pattern-task-block" aria-labelledby="pattern-process">
+          <div class="pattern-heading"><h3 id="pattern-process">从问题到可用页面</h3><p>过程有先后关系，使用顺序列表帮助理解。</p></div>
+          <ol class="pattern-process">
+            <li><h4>明确问题</h4><p>整理受众想知道的事，复用已有事实和素材。</p></li>
+            <li><h4>安排信息</h4><p>让场景、机制和条件各自形成清楚的构成。</p></li>
+            <li><h4>实际查看</h4><p>打开桌面与手机页面，核对顺序、密度和操作。</p></li>
+          </ol>
+        </section>
+        <section class="pattern-task-block pattern-conditions" aria-labelledby="pattern-conditions">
+          <div class="pattern-heading"><h3 id="pattern-conditions">采用前了解使用范围</h3><p>具体条件与对应说明并排，短信息保持紧凑。</p></div>
+          <dl class="pattern-facts">
+            <div><dt>适用项目</dt><dd>Hugo 或纯静态网站。</dd></div>
+            <div><dt>资源依赖</dt><dd>结构示例只使用本地 HTML 与 CSS，无外部图片请求。</dd></div>
+            <div><dt>采用方式</dt><dd>迁移需要的结构，替换本站内容与品牌参数。</dd></div>
+            <div><dt>继续查看</dt><dd><a href="../../docs/LAYOUT_PATTERNS.md">阅读完整构成指南</a></dd></div>
+          </dl>
+        </section>
+      </div>
+    </section>
+
+    <section class="lab-specimen" id="access" aria-labelledby="note-access">
+      <div class="lab-note">
+        <h2 id="note-access">费用与获取条件 · 单一条件也值得说清</h2>
+        <p>适用：一个方案或获取条件。窄屏：一列自然排布；宽屏：单项保持阅读宽度。落地：收费产品填真实金额、周期和条件，多方案才比较；此处只说明本参考页的真实阅读方式。</p>
+      </div>
+      <div class="pattern-heading">
+        <h3>先了解，再选择需要的结构。</h3>
+        <p>布局参考页可直接阅读，相关指南与基线文件也可以保存在本地。</p>
+      </div>
+      <div class="pattern-grid" data-card-count="1">
+        <article class="pattern-card">
+          <h4>公开阅读</h4>
+          <p>不需要注册或提交联系资料。按内容任务查看布局，然后在独立项目中改写。</p>
+          <dl class="pattern-keyvalue">
+            <div><dt>包含</dt><dd>七种构成、说明文章和本地资源。</dd></div>
+            <div><dt>适用范围</dt><dd>结构选型与布局观察，本站内容和功能仍需落实。</dd></div>
+          </dl>
+          <a class="wh-action" href="#articles">开始阅读</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="lab-specimen" id="articles" aria-labelledby="note-articles">
+      <div class="lab-note">
+        <h2 id="note-articles">文章列表 · 保留选择阅读所需的线索</h2>
+        <p>适用：同类文章。窄屏：单列；宽屏：五项的末排保留前排列宽。落地：改为真实封面、分类、标签、作者、时间、摘要与详情；本页复用一张原创主题图演示比例，不代替本站配图选取。</p>
+      </div>
+      <div class="pattern-heading">
+        <h3>让结构服务阅读。</h3>
+        <p>以下短文说明参考页的布局选择。展开正文可检查详情阅读宽度与长文案。</p>
+      </div>
+      <div class="pattern-grid" data-card-count="5">
+        <article class="pattern-card pattern-card--article">
+          <img class="pattern-card__cover" src="editorial-cover.svg" width="800" height="480" alt="" loading="lazy">
+          <div class="pattern-card__body">
+            <p class="pattern-meta"><span>构成笔记</span><time datetime="2026-10-12">2026 年 10 月 12 日</time></p>
+            <h4><a href="#article-flow">组织一页内容，从读者的问题开始</a></h4>
+            <p>先明确访客要了解什么，再安排解释、证明和行动。</p>
+            <p class="pattern-meta">编写：Harness 参考集</p>
+            <ul class="pattern-tags" aria-label="文章标签"><li><a href="#feature">内容结构</a></li></ul>
+          </div>
+        </article>
+        <article class="pattern-card pattern-card--article">
+          <img class="pattern-card__cover" src="editorial-cover.svg" width="800" height="480" alt="" loading="lazy">
+          <div class="pattern-card__body">
+            <p class="pattern-meta"><span>构成笔记</span><time datetime="2026-10-12">2026 年 10 月 12 日</time></p>
+            <h4><a href="#article-type">标题、导语和正文，怎样保持清楚的关系</a></h4>
+            <p>字号只是其中一项，阅读宽度、段间距和信息密度同样影响理解。</p>
+            <p class="pattern-meta">编写：Harness 参考集</p>
+            <ul class="pattern-tags" aria-label="文章标签"><li><a href="#hero-text">文字排版</a></li></ul>
+          </div>
+        </article>
+        <article class="pattern-card pattern-card--article">
+          <img class="pattern-card__cover" src="editorial-cover.svg" width="800" height="480" alt="" loading="lazy">
+          <div class="pattern-card__body">
+            <p class="pattern-meta"><span>构成笔记</span><time datetime="2026-10-12">2026 年 10 月 12 日</time></p>
+            <h4><a href="#article-media">图片什么时候比文字更有用</a></h4>
+            <p>优先呈现需要被看见的关系，而不是为了装饰填满空白。</p>
+            <p class="pattern-meta">编写：Harness 参考集</p>
+            <ul class="pattern-tags" aria-label="文章标签"><li><a href="#hero-split">媒体</a></li></ul>
+          </div>
+        </article>
+        <article class="pattern-card pattern-card--article">
+          <img class="pattern-card__cover" src="editorial-cover.svg" width="800" height="480" alt="" loading="lazy">
+          <div class="pattern-card__body">
+            <p class="pattern-meta"><span>构成笔记</span><time datetime="2026-10-12">2026 年 10 月 12 日</time></p>
+            <h4><a href="#article-grid">一项、两项和奇数项，如何保持一致</a></h4>
+            <p>项目数量变化后，卡片宽度与末行排列也应保持合理。</p>
+            <p class="pattern-meta">编写：Harness 参考集</p>
+            <ul class="pattern-tags" aria-label="文章标签"><li><a href="#resources">响应式</a></li></ul>
+          </div>
+        </article>
+        <article class="pattern-card pattern-card--article">
+          <img class="pattern-card__cover" src="editorial-cover.svg" width="800" height="480" alt="" loading="lazy">
+          <div class="pattern-card__body">
+            <p class="pattern-meta"><span>构成笔记</span><time datetime="2026-10-12">2026 年 10 月 12 日</time></p>
+            <h4><a href="#article-locale">让长标题与不同语言都能自然排版</a></h4>
+            <p>Responsive content remains readable when a translated heading becomes considerably longer.</p>
+            <p class="pattern-meta">编写：Harness 参考集</p>
+            <ul class="pattern-tags" aria-label="文章标签"><li><a href="#hero-text">本地化</a></li></ul>
+          </div>
+        </article>
+      </div>
+      <details class="lab-reader" id="article-flow">
+        <summary>组织一页内容，从读者的问题开始</summary>
+        <p>把每个区块写成一个访客问题，再检查问题之间的顺序。重复回答同一问题的段落可以整合；尚未解释就出现的行动需要补足上下文。过程内容可按先后表达，平行能力无需编号。</p>
+        <p><a href="#feature">回看对应构成</a></p>
+      </details>
+      <details class="lab-reader" id="article-type">
+        <summary>标题、导语和正文，怎样保持清楚的关系</summary>
+        <p>页面主标题说明核心主题，区块标题建立阅读路标，正文承担解释。只有在提供额外语义时才增加上级标签。避免每段同时拥有小标签、小标题、巨型标题和重复副标题。</p>
+        <p><a href="#hero-text">回看对应构成</a></p>
+      </details>
+      <details class="lab-reader" id="article-media">
+        <summary>图片什么时候比文字更有用</summary>
+        <p>真实界面能说明产品操作，照片能展示真实对象，关系图能整理信息。没有合适媒体时可采用文字构图。图片使用稳定项目路径与正确尺寸；截图中的关键文字不能在窄屏被裁掉。</p>
+        <p><a href="#hero-split">回看对应构成</a></p>
+      </details>
+      <details class="lab-reader" id="article-grid">
+        <summary>一项、两项和奇数项，如何保持一致</summary>
+        <p>同类内容保持共同列宽，让少量条目自然留白。不要为了填满最后一排而拉伸最后一个卡片，也不要让单项在宽屏突然变得巨大。检查真实最长标题与摘要，并观察断点附近的变化。</p>
+        <p><a href="#resources">回看对应构成</a></p>
+      </details>
+      <details class="lab-reader" id="article-locale">
+        <summary>让长标题与不同语言都能自然排版</summary>
+        <p>保留自然换行、流式宽度和足够行高。标题和按钮不要固定高度；重要词句不靠截断消失。检查每个启用语言的最长真实文本，并在连续改变视口宽度时观察导航与主行动。</p>
+        <p><a href="#hero-text">回看对应构成</a></p>
+      </details>
+    </section>
+
+    <section class="lab-specimen" id="resources" aria-labelledby="note-resources">
+      <div class="lab-note">
+        <h2 id="note-resources">下载资源 · 文件事实与行动放在一起</h2>
+        <p>适用：需要获取具体文件。窄屏：文件名和信息可换行，行动独立；两项时不过度拉宽。落地：软件文件还须填真实版本、平台、大小、校验值和系统要求。以下动作下载真实包内文档与 CSS，不模拟软件发布。</p>
+      </div>
+      <div class="pattern-heading">
+        <h3>把参考带到实际项目。</h3>
+        <p>先阅读构成与使用边界，再按本站内容挑选样式积木。</p>
+      </div>
+      <div class="pattern-grid" data-card-count="2">
+        <article class="pattern-card">
+          <h4>页面构成指南</h4>
+          <p>包含七种构成的适用条件、组件约束和实际检查方法。</p>
+          <dl class="pattern-keyvalue">
+            <div><dt>文件</dt><dd>LAYOUT_PATTERNS.md</dd></div>
+            <div><dt>格式</dt><dd>Markdown · UTF-8 文本</dd></div>
+          </dl>
+          <a class="wh-action" href="../../docs/LAYOUT_PATTERNS.md" download>保存指南文件</a>
+        </article>
+        <article class="pattern-card">
+          <h4>中性响应式样式</h4>
+          <p>流式容器、阅读宽度、导航和基础交互状态的样式起点。</p>
+          <dl class="pattern-keyvalue">
+            <div><dt>文件</dt><dd>assets/website-base/responsive.css</dd></div>
+            <div><dt>格式</dt><dd>CSS · UTF-8 文本</dd></div>
+          </dl>
+          <a class="wh-action wh-action--secondary" href="../../assets/website-base/responsive.css" download>保存样式文件</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="lab-specimen" id="footer-pattern" aria-labelledby="note-footer">
+      <div class="lab-note">
+        <h2 id="note-footer">页脚 · 稳定地补充导航与身份</h2>
+        <p>适用：多页站补充栏目入口与必要资料。窄屏：语义分组纵向排列。落地：保留实际品牌、联系和需要的法律信息；不复制工程注记，也不把所有栏目塞入顶部菜单。</p>
+      </div>
+      <div class="pattern-footer" role="group" aria-label="页脚构成样例">
+        <div class="pattern-footer__grid">
+          <div class="wh-stack">
+            <h3 class="pattern-footer__brand">页面构成参考</h3>
+            <p>选择适合内容的结构，<br>在真实页面里检验设计。</p>
+          </div>
+          <nav aria-label="页脚中的布局参考">
+            <h4>构成</h4>
+            <ul>
+              <li><a href="#hero-text">文字首屏</a></li>
+              <li><a href="#hero-split">图文首屏</a></li>
+              <li><a href="#feature">功能叙述</a></li>
+              <li><a href="#access">费用与获取条件</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="页脚中的阅读与资源">
+            <h4>阅读与资源</h4>
+            <ul>
+              <li><a href="#articles">构成笔记</a></li>
+              <li><a href="#resources">本地资源</a></li>
+              <li><a href="../../docs/LAYOUT_PATTERNS.md">完整指南</a></li>
+            </ul>
+          </nav>
+        </div>
+        <p class="pattern-footer__bottom"><a href="#top">返回参考页顶部</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="wh-container lab-footer">
+    <p>工程参考资料 · 采用后仍需检查本站真实内容、浏览器画面与交互。</p>
+  </footer>
+</body>
+</html>

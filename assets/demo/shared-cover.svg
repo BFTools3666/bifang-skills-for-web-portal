@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480">
+  <title>版式主题抽象插图</title>
+  <desc>由标题线条、正文行和三个不同大小的内容区域构成。</desc>
+  <rect width="800" height="480" fill="#edf3f5"/>
+  <rect x="70" y="55" width="660" height="370" rx="12" fill="#fff" stroke="#cbd2d9" stroke-width="2"/>
+  <rect x="110" y="100" width="220" height="22" rx="5" fill="#193f5b"/>
+  <rect x="110" y="142" width="400" height="9" rx="4" fill="#495663"/>
+  <rect x="110" y="162" width="330" height="9" rx="4" fill="#495663"/>
+  <rect x="110" y="210" width="260" height="170" rx="6" fill="#d5e6e9"/>
+  <path d="M145 320h190M145 343h135" fill="none" stroke="#1c5a66" stroke-width="8" stroke-linecap="round"/>
+  <rect x="400" y="210" width="290" height="75" rx="6" fill="#edf3f5"/>
+  <rect x="400" y="305" width="290" height="75" rx="6" fill="#edf3f5"/>
+  <path d="M425 237h115m-115 20h210m-210 75h115m-115 20h180" fill="none" stroke="#495663" stroke-width="7" stroke-linecap="round"/>
+</svg>

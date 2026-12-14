@@ -1,0 +1,12 @@
+{{/* 输入显式本地化 dict；URL 由页面 RelPermalink 或 relURL 产生，语言来自同页译文。 */}}
+<header class="wh-site-header"><nav class="wh-nav wh-container" data-wh-nav aria-label="{{ .label }}">
+<a class="wh-nav__brand" href="{{ .home }}">{{ .title }}</a>
+<button class="wh-nav__toggle wh-action wh-action--secondary" type="button" hidden data-wh-nav-toggle aria-expanded="false" aria-controls="{{ .id }}-panel">
+<span class="wh-sr-only" data-wh-nav-label data-open-label="{{ .openMenu }}" data-close-label="{{ .closeMenu }}">{{ .openMenu }}</span>
+<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><path class="wh-nav__icon--open" d="M3 5h14M3 10h14M3 15h14"/><path class="wh-nav__icon--close" d="m4 4 12 12M16 4 4 16"/></svg></button>
+<div id="{{ .id }}-panel" class="wh-nav__panel"><ul class="wh-nav__list">{{ range .links }}
+<li><a href="{{ .href }}"{{ if .current }} aria-current="page"{{ end }}>{{ .label }}</a></li>{{ end }}</ul>
+<div class="wh-nav__tools">{{ with .cta }}<a class="wh-action wh-nav__cta" href="{{ .href }}">{{ .label }}</a>{{ end }}
+{{ if gt (len .languages) 1 }}<details class="wh-language" data-wh-language><summary aria-label="{{ .languageLabel }}"><span aria-hidden="true">{{ .languageCode }}</span><svg class="wh-language__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor"/></svg></summary>
+<ul class="wh-nav__languages">{{ range .languages }}<li><a href="{{ .href }}" lang="{{ .lang }}" hreflang="{{ .lang }}"{{ if .current }} aria-current="true"{{ end }}>{{ .label }}</a></li>{{ end }}</ul></details>{{ end }}
+</div></div></nav></header>

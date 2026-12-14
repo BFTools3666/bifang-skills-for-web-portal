@@ -1,0 +1,114 @@
+/* 工程参考的说明层与可迁移的内容构成分开。颜色只是本页取值。 */
+:root {
+  --pattern-reading: 64ch;
+  --pattern-card-max: 24rem;
+  --pattern-tint: #edf3f5;
+  --pattern-accent: #1c5a66;
+  --pattern-border: #cbd2d9;
+}
+html { scroll-behavior: auto; }
+.lab-header { border-block-end: 1px solid var(--wh-line); }
+.lab-header .wh-nav__brand { text-decoration: none; }
+.lab-intro { padding-block: 3rem; }
+.lab-intro h1 { font-size: clamp(2rem, 1.5rem + 2vw, 3.5rem); max-inline-size: 19ch; }
+.lab-index { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding: 0; list-style: none; }
+.lab-index a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+.lab-specimen { border-block-start: 1px solid var(--wh-line); padding-block: clamp(2.5rem, 6vw, 5rem); }
+.lab-note { display: grid; gap: .5rem; max-inline-size: 85ch; margin-block-end: 2rem; padding-inline-start: 1rem; border-inline-start: .2rem solid var(--pattern-accent); }
+.lab-note h2 { font-size: 1.15rem; line-height: 1.4; }
+.lab-note p { color: var(--wh-muted); font-size: .9375rem; }
+.lab-stage { padding: clamp(1rem, 3vw, 2.5rem); border: 1px solid var(--pattern-border); border-radius: var(--wh-radius); }
+.lab-stage--tint { background: var(--pattern-tint); }
+.lab-reader { margin-block-start: 2rem; max-inline-size: var(--pattern-reading); }
+.lab-reader summary { min-block-size: 2.75rem; padding-block: .6rem; cursor: pointer; font-weight: 650; }
+.lab-reader > :not(summary) { margin-block-start: 1rem; }
+.lab-reader + .lab-reader { margin-block-start: 1rem; }
+
+/* 可迁移的有限组件角色；页面落地时映射为本站 tokens/模板。 */
+.pattern-heading { display: grid; gap: 1rem; max-inline-size: var(--pattern-reading); }
+.pattern-heading > h3 { font-size: clamp(1.75rem, 1.35rem + 2vw, 3rem); max-inline-size: 20ch; }
+.pattern-kicker { font-weight: 650; color: var(--pattern-accent); }
+.pattern-hero { display: grid; gap: 1.5rem; max-inline-size: 55rem; }
+.pattern-hero .pattern-heading > h3 { font-size: clamp(2rem, 1.35rem + 3vw, 4rem); }
+.pattern-hero p { max-inline-size: var(--pattern-reading); }
+.pattern-hero--center { margin-inline: auto; text-align: center; justify-items: center; }
+.pattern-hero--center .pattern-heading { justify-items: center; }
+.pattern-hero--center .wh-actions { justify-content: center; }
+.pattern-split { display: grid; gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+.pattern-split > * { min-inline-size: 0; }
+.pattern-diagram { display: grid; gap: 1rem; margin: 0; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--pattern-border); background: var(--wh-surface); border-radius: var(--wh-radius); }
+.pattern-diagram__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+.pattern-diagram__item { padding: 1rem; border: 1px solid var(--pattern-border); border-radius: var(--wh-radius); }
+.pattern-diagram__item strong { display: block; }
+.pattern-diagram__item p { font-size: .9375rem; color: var(--wh-muted); }
+.pattern-diagram figcaption { font-size: .875rem; color: var(--wh-muted); }
+.pattern-narrative { display: grid; gap: 2rem; align-items: start; }
+.pattern-narrative > * { min-inline-size: 0; }
+.pattern-rows { padding: 0; list-style: none; }
+.pattern-rows li { padding-block: 1.25rem; border-block-start: 1px solid var(--pattern-border); }
+.pattern-rows li:first-child { padding-block-start: 0; border-block-start: 0; }
+.pattern-rows h4 { margin: 0 0 .5rem; font-size: 1.15rem; line-height: 1.4; }
+.pattern-rows p { max-inline-size: var(--pattern-reading); }
+.pattern-grid {
+  display: grid;
+  gap: 1.5rem;
+  /* auto-fill 保留空轨道，避免单项和最后一排自动拉成巨卡。 */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  margin-block-start: 2rem;
+  align-items: start;
+}
+.pattern-grid > * { min-inline-size: 0; inline-size: 100%; max-inline-size: var(--pattern-card-max); }
+.pattern-card { display: grid; gap: 1rem; border: 1px solid var(--pattern-border); border-radius: var(--wh-radius); padding: 1.5rem; }
+.pattern-card h4 { font-size: 1.25rem; line-height: 1.4; margin: 0; }
+.pattern-card .wh-action { justify-self: start; }
+.pattern-card--article { padding: 0; border: 0; gap: 0; }
+.pattern-card__body { display: grid; gap: .75rem; padding-block: 1rem; }
+.pattern-card__body h4 { font-size: 1.25rem; }
+.pattern-card__cover { inline-size: 100%; block-size: auto; border: 1px solid var(--pattern-border); border-radius: var(--wh-radius); background: var(--pattern-tint); }
+.pattern-meta { display: flex; flex-wrap: wrap; gap: .35rem .85rem; color: var(--wh-muted); font-size: .875rem; }
+.pattern-tags { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+.pattern-tags a { font-size: .875rem; }
+.pattern-keyvalue { display: grid; gap: .75rem; margin: 0; }
+.pattern-keyvalue > div { display: grid; gap: .2rem; }
+.pattern-keyvalue dt { font-weight: 650; }
+.pattern-keyvalue dd { margin: 0; color: var(--wh-muted); overflow-wrap: anywhere; }
+.pattern-footer { padding: clamp(1rem, 3vw, 2.5rem); background: var(--pattern-tint); }
+.pattern-footer__grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.pattern-footer__grid > * { min-inline-size: 0; }
+.pattern-footer__brand { font-size: 1.35rem; font-weight: 700; }
+.pattern-footer h4 { font-size: 1rem; margin: 0 0 .5rem; }
+.pattern-footer ul { list-style: none; padding: 0; }
+.pattern-footer li a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+.pattern-footer__bottom { padding-block-start: 1.5rem; margin-block-start: 1.5rem; border-block-start: 1px solid var(--pattern-border); font-size: .875rem; }
+.lab-footer { padding-block: 2rem; color: var(--wh-muted); }
+@media (min-width: 40rem) {
+  .pattern-diagram__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 60rem) {
+  .pattern-split { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .pattern-narrative { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+}
+
+/* 场景并列、过程有序、条件紧凑；不靠每节大内边距凑长度。 */
+.pattern-extension-note { margin-block-start: 2rem; }
+.pattern-task-set { display: grid; gap: 2rem; }
+.pattern-task-block { display: grid; gap: 1.25rem; min-inline-size: 0; }
+.pattern-task-block + .pattern-task-block { border-block-start: 1px solid var(--pattern-border); padding-block-start: 2rem; }
+.pattern-task-block h3 { font-size: clamp(1.4rem, 2.5vw, 2rem); max-inline-size: none; }
+.pattern-task-block h4 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.pattern-scenarios, .pattern-process { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); padding: 0; list-style: none; }
+.pattern-scenarios > li { min-inline-size: 0; border-inline-start: .2rem solid var(--pattern-accent); padding-inline-start: 1rem; }
+.pattern-scenarios a { display: inline-flex; align-items: center; min-block-size: 2.75rem; margin-block-start: .5rem; }
+.pattern-process { list-style: decimal; padding-inline-start: 1.5rem; }
+.pattern-process > li { min-inline-size: 0; padding-inline-start: .5rem; }
+.pattern-process li::marker { color: var(--pattern-accent); font-weight: 700; }
+.pattern-facts { display: grid; gap: 0; margin: 0; min-inline-size: 0; }
+.pattern-facts > div { display: grid; grid-template-columns: minmax(5rem, 1fr) minmax(0, 3fr); gap: 1rem; padding-block: .75rem; border-block-end: 1px solid var(--pattern-border); }
+.pattern-facts dt { font-weight: 650; }
+.pattern-facts dd { margin: 0; overflow-wrap: anywhere; }
+.pattern-facts a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+@media (min-width: 60rem) {
+  .pattern-scenarios, .pattern-process { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pattern-process { column-gap: 2.5rem; }
+  .pattern-conditions { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 2rem; align-items: start; }
+}

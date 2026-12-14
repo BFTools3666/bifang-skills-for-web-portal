@@ -1,0 +1,24 @@
+{{/* 周期与价格均为已确认或登记模拟的显式数据；不自行计算年费或折扣。 */}}
+{{ $data := . }}{{ $periods := .periods }}{{ $default := .defaultPeriod }}{{ $keys := slice }}
+{{ range $periods }}{{ $keys = $keys | append .id }}{{ end }}
+{{ if $periods }}
+{{ if or (lt (len $periods) 2) (ne (len (uniq $keys)) (len $keys)) (not (in $keys $default)) }}{{ errorf "Invalid pricing periods/defaultPeriod" }}{{ end }}
+{{ range .plans }}{{ $planKeys := slice }}{{ range .prices }}{{ $planKeys = $planKeys | append .period }}{{ end }}
+{{ if ne (sort $planKeys) (sort $keys) }}{{ errorf "Each plan must cover every pricing period exactly once" }}{{ end }}{{ end }}
+{{ end }}
+<section class="wh-stack" data-wh-pricing aria-label="{{ .label }}" data-period-status="{{ .periodStatus }}">
+{{ with .billingNote }}<p class="wh-prose">{{ . }}</p>{{ end }}
+{{ with $periods }}<fieldset class="wh-billing" data-pricing-periods hidden><legend>{{ $data.periodsLabel }}</legend>
+{{ range . }}<label><input type="radio" name="{{ $data.id }}-period" value="{{ .id }}" data-label="{{ .label }}"{{ if eq .id $default }} checked{{ end }}> {{ .label }}</label>{{ end }}</fieldset>
+<p role="status" data-pricing-status hidden></p>{{ end }}
+<div class="wh-pricing">{{ range .plans }}<article class="wh-plan" data-pricing-plan>
+<h3>{{ .name }}</h3><p>{{ .description }}</p>
+{{ if $periods }}{{ range .prices }}<div data-plan-price="{{ .period }}"><p><span class="wh-plan__price">{{ .amount }}</span> {{ .unit }}</p><p class="wh-muted">{{ .note }}</p></div>{{ end }}
+{{ else }}<p><span class="wh-plan__price">{{ .price }}</span> {{ .period }}</p>{{ end }}
+<ul>{{ range .features }}<li>{{ . }}</li>{{ end }}</ul><a class="wh-action" href="{{ .href }}">{{ .actionLabel }}</a></article>{{ end }}</div>
+{{ with .comparison }}<div class="wh-comparison" tabindex="0" role="region" aria-label="{{ .title }}"><table><caption>{{ .title }}</caption>
+<thead><tr><th scope="col">{{ .featureLabel }}</th>{{ range $data.plans }}<th scope="col">{{ .name }}</th>{{ end }}</tr></thead>
+<tbody>{{ range .rows }}{{ if ne (len .values) (len $data.plans) }}{{ errorf "Comparison cells must match plan count" }}{{ end }}
+<tr><th scope="row">{{ .label }}</th>{{ range .values }}<td>{{ . }}</td>{{ end }}</tr>{{ end }}</tbody></table></div>{{ end }}
+{{ with .faq }}{{ partial "components/faq.html" . }}{{ end }}
+</section>

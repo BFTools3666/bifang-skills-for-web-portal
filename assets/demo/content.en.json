@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "collections": {
+    "articles": {
+      "pageSize": 12,
+      "items": [
+        {
+          "id": "define-your-goal",
+          "slug": "define-your-goal",
+          "title": "Define a goal before you begin",
+          "summary": "Describe the problem first, then choose the information and action that address it.",
+          "category": "Getting started",
+          "tags": [
+            "Getting started",
+            "Practical guide"
+          ],
+          "author": "Editorial team",
+          "publishedAt": "2026-01-24",
+          "cover": "shared-cover.svg",
+          "coverAlt": "Abstract illustration of content panels and information structure",
+          "body": "## Start with the essentials\n\nBefore you begin, name one thing you want to accomplish. A specific goal helps you decide which information matters and which options can wait.\n\n## Put it into practice\n\nTurn that goal into one small action and decide what a useful result would look like. Review the result before expanding the scope.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action"
+        },
+        {
+          "id": "first-visit-checklist",
+          "slug": "first-visit-checklist",
+          "title": "A checklist for your first visit",
+          "summary": "Use a short checklist to understand the offering, its scope and your next step.",
+          "category": "Getting started",
+          "tags": [
+            "Getting started",
+            "Reading tips"
+          ],
+          "author": "Editorial team",
+          "publishedAt": "2026-01-23",
+          "cover": "shared-cover.svg",
+          "coverAlt": "Abstract illustration of content panels and information structure",
+          "body": "## Start with the essentials\n\nStart with the overview and check whether the offering fits your needs. Browse the main sections and note questions you want to explore. You do not need to read every page in one visit.\n\n## Put it into practice\n\nWhen you are ready to continue, review the relevant guidance and action link. Check the current page for prices, files or conditions that affect your decision.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action"
+        },
+        {
+          "id": "find-relevant-information",
+          "slug": "find-relevant-information",
+          "title": "Find the information that matters",
+          "summary": "Use categories, keywords and summaries to reduce repeated searching.",
+          "category": "Getting started",
+          "tags": [
+            "Getting started",
+            "Practical guide"
+          ],
+          "author": "Editorial team",
+          "publishedAt": "2026-01-22",
+          "cover": "shared-cover.svg",
+          "coverAlt": "Abstract illustration of content panels and information structure",
+          "body": "## Start with the essentials\n\nBegin with the category closest to your question. Read titles and summaries before opening an article. Specific task words usually narrow a search more effectively than broad descriptions.\n\n## Put it into practice\n\nFollow related topics when you find something useful. Keep a small set of helpful links instead of treating a large collection of unread pages as knowledge you already have.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action"
+        },
+        {
+          "id": "understand-the-options",
+          "slug": "understand-the-options",
+          "title": "Compare options by their scope",
+          "summary": "Compare choices against your goal, not just their names or prices.",
+          "category": "Getting started",
+          "tags": [
+            "Getting started",
+            "Reading tips"
+          ],
+          "author": "Editorial team",
+          "publishedAt": "2026-01-21",
+          "cover": "shared-cover.svg",
+          "coverAlt": "Abstract illustration of content panels and information structure",
+          "body": "## Start with the essentials\n\nList the conditions you actually need, then compare how each choice meets them. Similar names can describe different use cases. Checking scope first can prevent unnecessary changes later.\n\n## Put it into practice\n\nSeparate requirements from preferences. If something remains unclear, consult the relevant guidance or contact channel. Do not assume that an unlisted feature is included.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action"
+        },
+        {
+          "id": "start-small",
+          "slug": "start-small",
+          "title": "Start with a small scope",
+          "summary": "Complete one clear task before adding complexity.",
+          "category": "Everyday practice",
+          "tags": [
+            "Everyday practice",
+            "Practical guide"
+          ],
+          "author": "Editorial team",
+          "publishedAt": "2026-01-20",
+          "cover": "shared-cover.svg",
+          "coverAlt": "Abstract illustration of content panels and information structure",
+          "body": "## Start with the essentials\n\nFor your first attempt, choose a situation with an easy-to-observe result. Limiting the number of things that change at once makes it easier to identify what works and what needs attention.\n\n## Put it into practice\n\nRecord the goal, steps and result of the attempt. After reviewing one round, add new content or participants so that expansion builds on what you have learned.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action"
+        },
+        {
+          "id": "organize-your-notes",
+          "slug": "organize-your-notes",
+          "title": "Turn scattered notes into useful information",
+          "summary": "Organize notes by topic and keep the source, date and next action.",
+          "category": "Everyday practice",
+          "tags": [
+            "Everyday practice",
+            "Reading tips"
+          ],
+          "author": "Editorial team",
+          "publishedAt": "2026-01-19",
+          "cover": "shared-cover.svg",
+          "coverAlt": "Abstract illustration of content panels and information structure",
+          "body": "## Start with the essentials\n\nGood notes are useful because you can find and understand them later. Give each note a clear title and separate observations, ideas and open questions.\n\n## Put it into practice\n\nMerge duplicates regularly and add sources and dates. Write a next action for items that need follow-up; keep a short summary for material intended only as reference.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action"
+        },
+        {
+          "id": "build-a-repeatable-routine",
+          "slug": "build-a-repeatable-routine",
+          "title": "Build a simple, repeatable routine",
+          "summary": "Keep routine steps consistent and save attention for decisions.",
+          "category": "Everyday practice",
+          "tags": [
+            "Everyday practice",
+            "Practical guide"
+          ],
+          "author": "Editorial team",
+          "publishedAt": "2026-01-18",
+          "cover": "shared-cover.svg",
+          "coverAlt": "Abstract illustration of content panels and information structure",
+          "body": "## Start with the essentials\n\nStart with the task you repeat most often and outline a short routine. Keep necessary steps and remove repetition that serves no practical purpose.\n\n## Put it into practice\n\nReview the routine after using it for a while. Change the parts that cause difficulty instead of redesigning everything each time. Familiar, clear steps are easier to maintain.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action"
+        },
+        {
+          "id": "work-with-others",
+          "slug": "work-with-others",
+          "title": "Build a shared understanding before collaborating",
+          "summary": "Clarify the goal, responsibilities and feedback method before starting.",
+          "category": "Everyday practice",
+          "tags": [
+            "Everyday practice",
+            "Reading tips"
+          ],
+          "author": "Editorial team",
+          "publishedAt": "2026-01-17",
+          "cover": "shared-cover.svg",
+          "coverAlt": "Abstract illustration of content panels and information structure",
+          "body": "## Start with the essentials\n\nMake sure everyone understands the shared goal and their responsibilities. Keep important information in an accessible place to reduce omissions caused by relying on verbal updates.\n\n## Put it into practice\n\nAgree when to share progress, how to raise questions and which decisions require joint confirmation. Keep the rules short and focused on helping everyone understand the next step.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action"
+        },
+        {
+          "id": "read-updates",
+          "slug": "read-updates",
+          "title": "Read updates and decide what to do",
+          "summary": "Separate additions, improvements and fixes, then focus on relevant changes.",
+          "category": "Review and support",
+          "tags": [
+            "Review and support",
+            "Practical guide"
+          ],
+          "author": "Editorial team",
+          "publishedAt": "2026-01-16",
+          "cover": "shared-cover.svg",
+          "coverAlt": "Abstract illustration of content panels and information structure",
+          "body": "## Start with the essentials\n\nWhen reading an update, check its date and scope before reviewing the changes. Focus first on changes that directly affect how you work.\n\n## Put it into practice\n\nComplete any preparation, compatibility or migration steps that apply. Keep a note of your current setup so you can describe it clearly when requesting help.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action"
+        },
+        {
+          "id": "describe-a-problem",
+          "slug": "describe-a-problem",
+          "title": "Describe a problem clearly",
+          "summary": "Explain where it happened, what you did and what you observed.",
+          "category": "Review and support",
+          "tags": [
+            "Review and support",
+            "Reading tips"
+          ],
+          "author": "Editorial team",
+          "publishedAt": "2026-01-15",
+          "cover": "shared-cover.svg",
+          "coverAlt": "Abstract illustration of content panels and information structure",
+          "body": "## Start with the essentials\n\nIdentify the page or step where the problem occurred, then list your actions in order. Describe the expected result separately from what you actually observed.\n\n## Put it into practice\n\nInclude the time, environment and relevant images without sharing passwords or sensitive information. Once you have enough detail, avoid repeating the same attempt while awaiting guidance.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action"
+        },
+        {
+          "id": "review-the-result",
+          "slug": "review-the-result",
+          "title": "Take a moment to review the result",
+          "summary": "Compare the result with your goal and identify one improvement.",
+          "category": "Review and support",
+          "tags": [
+            "Review and support",
+            "Practical guide"
+          ],
+          "author": "Editorial team",
+          "publishedAt": "2026-01-14",
+          "cover": "shared-cover.svg",
+          "coverAlt": "Abstract illustration of content panels and information structure",
+          "body": "## Start with the essentials\n\nA review does not need to be a long report. Check whether you reached the goal, then note what worked and what got in the way.\n\n## Put it into practice\n\nChoose one practice to keep and one area to improve. Test that improvement in the next round rather than changing so many things that the effect becomes unclear.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action"
+        },
+        {
+          "id": "plan-the-next-step",
+          "slug": "plan-the-next-step",
+          "title": "Make the next step clear",
+          "summary": "Turn a broad intention into a concrete action you can start.",
+          "category": "Review and support",
+          "tags": [
+            "Review and support",
+            "Reading tips"
+          ],
+          "author": "Editorial team",
+          "publishedAt": "2026-01-13",
+          "cover": "shared-cover.svg",
+          "coverAlt": "Abstract illustration of content panels and information structure",
+          "body": "## Start with the essentials\n\nWhen there is a lot to consider, identify the most important action now. State what input it needs, who will handle it and what it will produce.\n\n## Put it into practice\n\nIf something is missing, specify what you need and how work can resume. Complete the independent parts first instead of letting one unresolved issue stop everything.\n\n- Define the current goal\n- Keep useful notes\n- Decide the next action"
+        },
+        {
+          "id": "return-with-a-question",
+          "slug": "return-with-a-question",
+          "title": "Make your next visit easier",
+          "summary": "Keep useful pages and one next step together so it is easy to return.",
+          "category": "Review and support",
+          "tags": [
+            "Review and support",
+            "Reading tips"
+          ],
+          "author": "Editorial team",
+          "publishedAt": "2026-01-12",
+          "cover": "shared-cover.svg",
+          "coverAlt": "Abstract illustration of content panels and information structure",
+          "body": "## Keep the useful point\n\nBefore you finish reading, choose one useful idea and note the question it answered.\n\n## Find it again\n\nOrganize useful pages with short titles and keep a topic you would like to explore next.\n\n- Save a relevant page.\n- Write down one open question.\n- Start with that question next time."
+        }
+      ]
+    },
+    "help-center": {
+      "items": [
+        {
+          "id": "getting-started",
+          "slug": "getting-started",
+          "title": "Where should I start?",
+          "category": "Getting started",
+          "version": "1.2.0",
+          "body": "Read the overview, then open the section relevant to your goal. Begin with one task and consult the relevant guidance when a condition is unclear."
+        },
+        {
+          "id": "choose-content",
+          "slug": "choose-content",
+          "title": "How do I choose relevant content?",
+          "category": "Getting started",
+          "version": "1.2.0",
+          "body": "Narrow the scope with categories, then use titles and summaries to choose what to read. Explore related topics without trying to read everything at once."
+        },
+        {
+          "id": "use-search",
+          "slug": "use-search",
+          "title": "What if a search returns no results?",
+          "category": "Everyday practice",
+          "version": "1.2.0",
+          "body": "Try fewer keywords or a more familiar term. Clear filters and search again. If you still cannot find the item, return to the section directory."
+        },
+        {
+          "id": "switch-language",
+          "slug": "switch-language",
+          "title": "How do I change the language?",
+          "category": "Everyday practice",
+          "version": "1.2.0",
+          "body": "Open the language menu and choose a language. Check the page title after switching and continue reading the corresponding topic."
+        },
+        {
+          "id": "report-issue",
+          "slug": "report-issue",
+          "title": "What should an issue report include?",
+          "category": "Review and support",
+          "version": "1.2.0",
+          "body": "Include the page, your steps, the expected result and what happened. Add browser or device details when relevant, but do not share passwords."
+        },
+        {
+          "id": "check-changes",
+          "slug": "check-changes",
+          "title": "How can I review recent changes?",
+          "category": "Review and support",
+          "version": "1.2.0",
+          "body": "Check the date, scope and summary in the changelog. Read changes relevant to your current use first, then consult linked guidance as needed."
+        }
+      ]
+    },
+    "changelog": {
+      "presentationByMode": {
+        "compact": {
+          "pagination": false,
+          "pageSize": null
+        },
+        "complete": {
+          "pagination": true,
+          "pageSize": 2
+        }
+      },
+      "items": [
+        {
+          "id": "v1.2.0",
+          "version": "1.2.0",
+          "publishedAt": "2026-01-24",
+          "title": "Reading and usability update",
+          "changes": [
+            "Improved navigation groups for easier access.",
+            "Added help topics and related content links."
+          ]
+        },
+        {
+          "id": "v1.1.0",
+          "version": "1.1.0",
+          "publishedAt": "2026-01-17",
+          "title": "Reading and usability update",
+          "changes": [
+            "Improved reading spacing and text wrapping on narrow screens.",
+            "Refined categories and filter labels."
+          ]
+        },
+        {
+          "id": "v1.0.0",
+          "version": "1.0.0",
+          "publishedAt": "2026-01-10",
+          "title": "Initial release",
+          "changes": [
+            "Introduced core content, section navigation and help.",
+            "Established consistent categories and release records."
+          ]
+        }
+      ]
+    }
+  }
+}

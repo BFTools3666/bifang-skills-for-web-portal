@@ -1,0 +1,8 @@
+{{/* 原生 disclosure 无需 JS；标题级别由实际页面层级指定。 */}}
+{{ $level := .headingLevel | default 2 }}
+{{ if not (in (slice 2 3) $level) }}{{ errorf "FAQ headingLevel must be 2 or 3" }}{{ end }}
+<section class="wh-faq wh-stack">
+{{ if eq $level 3 }}<h3>{{ .title }}</h3>{{ else }}<h2>{{ .title }}</h2>{{ end }}
+{{ range .items }}<details><summary>{{ .question }}</summary><div class="wh-stack"><p>{{ .answer }}</p>
+{{ with .links }}<div class="wh-actions">{{ range . }}<a href="{{ .href }}">{{ .label }}</a>{{ end }}</div>{{ end }}
+</div></details>{{ end }}</section>
