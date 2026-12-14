@@ -13,8 +13,9 @@ description: 对真实网站执行本地内容、视觉、响应式、交互与�
 2. 对照 PAGE_BLUEPRINTS 和 structure 检查每个栏目 × 语言的正文、必备/条件区块、列表/详情、元信息、入口与分页。blockCoverage 定位全部计划区块；再按 minimum/layoutRule 填写 block-review.json 的实际片段、桌面/窄屏观察及计划差异并绑定证据，不能用锚点统计代替内容完成；默认样本量以 DEMO_CONTENT 为准，短文/共享图不构成缺陷，边界状态用隔离夹具。
 3. 先按 WORKFLOW 读取已保存的长期/本次检查方式；默认用内置浏览器，首次未选择才统一询问，不逐块重问。按 DESIGN_STANDARDS 的实际浏览器矩阵和 VISUAL_DECISIONS 的观察方法复核；检查 design 中的构成、关键词落点、参数和修正记录。命中组件按 COMPONENT_LIBRARY 的 checklist 执行 Required 和适用 Conditional，并入原证据。截图证明视觉、操作证明行为，不能用无溢出或脚本通过代替视觉质量。
 4. 按 LOCAL_ACCEPTANCE schema 3 检查导航、资源、SEO、系统输出、本地统计隔离、性能和真实构建。形成新产物时按 BUILD_ARTIFACTS 保留旧输出、从空目录生成；身份一致的现有产物可只读检查。真实外部接入只有当前范围具备测试端时才验证，否则如实后置；本地必要行为不能改后置。
-5. 从 templates/local-acceptance.json 形成 release/<report-id>/manifest.json，绑定源码、配置、独立产物及每项检查独占的非空证据。冻结前先更新 status；报告形成后只读结论，源/产物/证据改变则复查并重新绑定，不能手改摘要。
-6. 运行 python -B scripts/audit_site.py --stage local --candidate release/<report-id>/manifest.json。真实缺陷修复后复测影响范围。工具受阻按 WORKFLOW 沿用有效检查方式并集中处理；未测和失败不能靠人工选择或批准改判。
+5. 冻结前先更新 status。在站点根执行 `python -X utf8 -B scripts/block_review.py --draft <报告 ID> --preview-origin <实际本地地址>`，将输出保存为新的 `release/<报告 ID>/manifest.json`。按实际产物核对页面、区块和锚点，再用 `--scaffold <报告路径>` 生成区块复核草稿。两份草稿均为未检查状态。按 LOCAL_ACCEPTANCE 填写实际结果并绑定每项检查独占的非空证据。源、产物或证据改变后复查并重新绑定。
+6. 按 [从实测记录整理证据](../../../docs/LOCAL_ACCEPTANCE.md#从实测记录整理证据) 拆分原始记录，逐项填写具体观察。先把截图绑定到 visual-design，再让每个区块引用这两种视口的已绑定路径。最后把填写完的 `block-review.json` 绑定到 page-coverage。
+7. 运行 `python -B scripts/audit_site.py --stage local --candidate release/<report-id>/manifest.json`。检查失败时读取对应的 observation，修复并复测影响范围。按 WORKFLOW 处理受阻项，保留未测和失败状态。
 
 ## 收口
 

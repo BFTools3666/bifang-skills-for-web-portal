@@ -89,7 +89,7 @@ def require_writable_target(inspection: dict) -> None:
                          + ", ".join(inspection["conflicts"]))
 
 
-def plan_files(source: Path, name: str, slug: str, profile: dict | None) -> dict[str, bytes]:
+def plan_files(source: Path, name: str, slug: str, profile: dict | None, *, bifang_member: bool = False) -> dict[str, bytes]:
     """先完整验证源并在内存构造文件，使坏源在首次写入前失败。"""
     if not name.strip() or len(name) > 120 or any(ord(char) < 32 for char in name):
         raise ValueError("name must be a nonempty single line of at most 120 characters")
@@ -106,9 +106,15 @@ def plan_files(source: Path, name: str, slug: str, profile: dict | None) -> dict
         raise ValueError("terminal website projects cannot initialize another project")
     files = {relative: (source / relative).read_bytes() for relative in COMMON_FILES}
     mapped_sources = {relative: relative for relative in COMMON_FILES}
-    for target, template in (("AGENTS.md", "templates/project-agents.txt"),
+    routing = "WEBSITE.md" if bifang_member else "AGENTS.md"
+    for target, template in ((routing, "templates/project-agents.txt"),
                              ("README.md", "templates/project-readme.txt")):
         content = (source / template).read_text(encoding="utf-8")
+        content = content.replace("{{ROUTING}}", routing)
+        content = content.replace("{{OPEN_PROJECT}}", "在毕方门户成员的 site/ 目录中，" if bifang_member
+                                  else "把本目录拖入 Codex，作为独立项目打开，")
+        content = content.replace("{{PROJECT_POLICY}}", "Git 由外层 Harness 管理。网站版本来源为本站 package.json。"
+                                  if bifang_member else "不管理 Git。")
         # 展示名称仅进入 Markdown 标题，转义语法字符以免生成链接或 HTML。
         escaped_name = re.sub(r"([\\`*_{}\[\]()#+.!<>|])", r"\\\1", name.strip())
         files[target] = content.replace("{{NAME}}", escaped_name).encode("utf-8")
@@ -124,6 +130,7 @@ def plan_files(source: Path, name: str, slug: str, profile: dict | None) -> dict
     files["harness.json"] = json_bytes({
         "schemaVersion": 1, "kind": "project", "name": name.strip(),
         "slug": slug, "initialized": True,
+        **({"bifangMember": True} if bifang_member else {}),
     })
     files[".harness/site-profile.json"] = json_bytes(profile)
     files[".harness/analytics.json"] = json_bytes(initial_analytics())
@@ -136,11 +143,11 @@ def plan_files(source: Path, name: str, slug: str, profile: dict | None) -> dict
 
 
 def initialize(source: Path, target: Path, name: str, slug: str, apply: bool, *,
-               profile: dict | None = None, allow_nonempty: bool = False) -> dict:
+               profile: dict | None = None, allow_nonempty: bool = False, bifang_member: bool = False) -> dict:
     """空目录直接复用，非空目录确认后只新增文件；预览始终零写入。"""
     source = source.absolute()
     target = check_target(source, target)
-    files = plan_files(source, name, slug, profile)
+    files = plan_files(source, name, slug, profile, bifang_member=bifang_member)
     check_target(source, target)
     inspection = inspect_target(target, files, allow_nonempty)
     if apply:
@@ -181,12 +188,13 @@ def main() -> int:
     parser.add_argument("--slug")
     parser.add_argument("--profile", type=Path, help="optional draft JSON containing choices already provided")
     parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--bifang-member", action="store_true", help="use WEBSITE.md under a Bifang member")
     parser.add_argument("--allow-nonempty", action="store_true",
                         help="use an existing nonempty directory after user confirmation; never overwrite files")
     args = parser.parse_args()
     source = Path(__file__).resolve().parents[1]
     try:
-        creation_requested = args.apply or args.allow_nonempty or any(value is not None for value in
+        creation_requested = args.apply or args.allow_nonempty or args.bifang_member or any(value is not None for value in
                                               (args.target, args.name, args.slug, args.profile))
         if args.questionnaire or not sys.argv[1:]:
             if creation_requested:
@@ -202,7 +210,7 @@ def main() -> int:
             ensure_plain_path(args.profile.absolute())
             profile = json.loads(args.profile.read_text(encoding="utf-8-sig"))
         result = initialize(source, args.target, args.name, args.slug, args.apply,
-                            profile=profile, allow_nonempty=args.allow_nonempty)
+                            profile=profile, allow_nonempty=args.allow_nonempty, bifang_member=args.bifang_member)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     except (OSError, ValueError) as exc:

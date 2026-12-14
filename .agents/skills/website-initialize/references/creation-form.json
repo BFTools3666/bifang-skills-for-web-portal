@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "title": "门户网站",
+  "targetPlatforms": {
+    "label": "目标平台",
+    "options": [{ "value": "web", "label": "浏览器" }]
+  },
+  "fields": [
+    {
+      "id": "siteType",
+      "label": "要建哪一类网站？",
+      "type": "choice",
+      "required": false,
+      "default": "marketing",
+      "options": [
+        { "value": "marketing", "label": "营销型网站" },
+        { "value": "corporate", "label": "企业官网" },
+        { "value": "product", "label": "产品网站" },
+        { "value": "blog", "label": "博客站" },
+        { "value": "landing", "label": "营销单页" }
+      ]
+    },
+    {
+      "id": "method",
+      "label": "网站用什么方式维护？",
+      "type": "choice",
+      "required": false,
+      "options": [
+        { "value": "hugo", "label": "Hugo，适合持续更新栏目和文章" },
+        { "value": "plain-static", "label": "纯静态 HTML、CSS 和 JavaScript，适合少量固定页面" }
+      ],
+      "help": "尚未决定时可略过，进入站点后按维护需求再选。"
+    }
+  ],
+  "notes": [
+    "建站工具需要 Python 3.10 或更高版本。已确认选项写入草稿，统计默认关闭。创建后进入成员的 site/，从 WEBSITE.md 继续确认语言、栏目和内容。"
+  ]
+}

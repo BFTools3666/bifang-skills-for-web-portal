@@ -25,6 +25,7 @@ LOCAL_CHECKS = frozenset({
 DEFERRED_CHECKS = frozenset({
     "production-delivery", "deployment", "analytics-provider-receipt", "external-integrations",
 })
+REPORT_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}")
 
 
 def _object(value: object, fields: set[str], label: str) -> dict:
@@ -219,7 +220,9 @@ def _deferred(value: object) -> None:
         if not isinstance(key, str) or key not in DEFERRED_CHECKS or key in seen:
             raise ValueError("only external validation may be deferred, with unique supported IDs")
         seen.add(key)
-        _text(item["reason"], "local deferred reason")
+        reason = _text(item["reason"], f"local deferred reason for {key}")
+        if reason.strip() == "说明本项为何后置或不适用，不表示通过。":
+            raise ValueError(f"replace template deferred reason for {key} with the actual reason")
     if seen != DEFERRED_CHECKS:
         raise ValueError("local report must explicitly defer every external validation category")
 
@@ -242,7 +245,8 @@ def local_errors(root: Path, profile: dict, runtime: dict, system_outputs: dict,
         report = _read_json(report_path)
         schema = report.get("schemaVersion") if isinstance(report, dict) else None
         if type(schema) is not int or schema != 3:
-            raise ValueError("local report requires schemaVersion 3 with actual block review; old reports must be rechecked")
+            raise ValueError("local report requires schemaVersion 3 with actual block review; "
+                             "use block_review.py --draft, not the candidate or audit output schema")
         _object(report, {"schemaVersion", "kind", "reportId", "status", "source", "inputs", "build",
                          "artifact", "previewOrigin", "pages", "checks", "deferred", "remainingRisks", "note",
                          "contentMode", "blockCoverage"}, "local report")
@@ -252,7 +256,7 @@ def local_errors(root: Path, profile: dict, runtime: dict, system_outputs: dict,
         if mode not in ("demo", "formal"):
             raise ValueError("local contentMode must be demo or formal")
         report_id = report["reportId"]
-        if (not isinstance(report_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", report_id)
+        if (not isinstance(report_id, str) or not REPORT_ID.fullmatch(report_id)
                 or report_id != report_path.parent.name):
             raise ValueError("local reportId must match its release directory")
         _text(report["note"], "local note")

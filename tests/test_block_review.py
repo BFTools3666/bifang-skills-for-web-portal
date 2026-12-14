@@ -162,5 +162,32 @@ class ActualBlockReviewTests(unittest.TestCase):
         self.assertEqual(scaffold['entries'][0]['criteria']['content']['observation'],'')
         self.assertEqual(self.review_path.read_bytes(),before)
 
+    def test_draft_binds_real_bytes_and_rejects_empty_scaffold(self):
+        """初次使用不要求手算摘要，也不能把空模板当作有效的页面覆盖。"""
+        command = [sys.executable, "-X", "utf8", "-B", str(self.root / "scripts/block_review.py")]
+        blank = subprocess.run([*command, "--scaffold", str(self.root / "templates/local-acceptance.json")],
+                               capture_output=True, encoding="utf-8")
+        self.assertNotEqual(blank.returncode, 0)
+        self.assertIn("--draft", blank.stderr)
+        self.assertNotIn("Traceback", blank.stderr)
+        invalid = subprocess.run([*command, "--draft", "../x", "--preview-origin", "http://127.0.0.1:1313"],
+                                 capture_output=True, encoding="utf-8")
+        self.assertNotEqual(invalid.returncode, 0)
+        self.assertIn("invalid report ID", invalid.stderr)
+        original = self.path.read_bytes()
+        report = json.loads(original)
+        result = subprocess.run([*command, "--draft", "next", "--preview-origin", "http://127.0.0.1:1313"],
+                                capture_output=True, encoding="utf-8")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        draft = json.loads(result.stdout)
+        for key in ("source", "inputs", "artifact"):
+            self.assertEqual(draft[key], report[key])
+        self.assertEqual(draft["status"], "not-run")
+        self.assertTrue(all(not entry["reason"] for entry in draft["deferred"]))
+        self.assertEqual(len(draft["blockCoverage"]), len(report["blockCoverage"]))
+        self.assertEqual({c["id"] for c in draft["checks"]}, {c["id"] for c in report["checks"]})
+        self.assertTrue(all(c["status"] == "not-run" and not c["evidence"] for c in draft["checks"]))
+        self.assertEqual(self.path.read_bytes(), original)
+
 
 if __name__=='__main__':unittest.main()

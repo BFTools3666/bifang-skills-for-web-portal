@@ -7,12 +7,37 @@
 1. configured、content、implemented 的事实已形成；首版默认完整 Demo，模拟替换事项按 DEMO_CONTENT 登记可开放，其他必改与预览问题关闭。
 2. 从空 public（Hugo）或 dist（纯静态）构建/打包，使用 localhost 或 loopback HTTP 服务预览该同一产物；记录真实命令与端口。不要为了验收安装生产服务或请求域名/DNS。
 3. 逐页检查内容与布局、栏目覆盖、移动端和真实交互，集中审稿，修复失败项；采集每项独立证据。
-4. 从 [本地报告模板](../templates/local-acceptance.json) 填写 release/<report-id>/manifest.json。先更新 status 的恢复入口，再固定源码、产物与证据字节。
+4. 先更新 status 的恢复入口，再固定源码、产物与证据字节。用下方命令生成 [本地报告模板](../templates/local-acceptance.json) 的草稿，将输出保存到新的 `release/<report-id>/manifest.json`。把地址换成本次实测的精确 origin。草稿自动绑定源码、输入与产物摘要。它保留 `not-run`，不执行浏览器检查，也不填入成功结论。
+
+       python -X utf8 -B scripts/block_review.py --draft <report-id> --preview-origin http://127.0.0.1:1313
+
+   核对 `pages` 和 `blockCoverage`。单语言首页的区块若有唯一同名 HTML id，草稿会预填锚点。其他路径或锚点留空，按产物补齐。然后按照下方的逐区块检查生成 `block-review.json`，填写实测结果、构建命令、后置原因和各项独立证据。只在实测通过时写入相应的 passed。
 5. 执行：
 
     python -B scripts/audit_site.py --stage local --candidate release/<report-id>/manifest.json
 
-命令的 --candidate 参数在 local 模式只是报告路径，报告的 kind 必须是 local-acceptance。它不会生成生产 candidate。失败后修复受影响内容并重新绑定摘要，不能只改 passed。
+命令的 `--candidate` 在 local 模式只指定报告路径。始终保留草稿的 `schemaVersion: 3`、`kind: "local-acceptance"` 和 `reportId`。审计命令自己的输出版本为 1，不能把它写回报告。失败时先读最后一个失败检查的 `observation`，修复对应问题后重新取证。
+
+- `pages`、`blockCoverage` 和模拟资料的 `artifactPaths` 相对产物目录。例如 `dist/index.html` 在这三处都填 `index.html`。逐个核对浏览器中图片加载成功。
+- `evidence[].path` 和区块布局的 `evidence` 相对报告目录。把截图放进当前报告目录并绑定到 `visual-design`，由区块复核引用同一路径。`page-coverage` 单独绑定 `block-review.json`。
+- 变更源码、文档、图片或输出后，用新报告 ID 再跑 `--draft`，复测受影响部分。保留未执行状态，直到有对应的实测记录。
+
+### 从实测记录整理证据
+
+一次浏览器运行可以覆盖多项检查。保留原始记录，按 [验收矩阵](VERIFICATION.md) 从中分别提取每项的动作、环境、时间、页面和结果。不同检查使用各自的文件。原始记录缺项时先补测。每项的 `observation` 都要写出针对该检查的具体发现，避免整表重复“已核对”。
+
+| 检查 | 应保留的观测 |
+| --- | --- |
+| navigation / accessibility | 分别保存点击目标、菜单开合及返回路径，和按键顺序、焦点位置、隐藏状态及可访问名称 |
+| responsive / visual-design | 前者记录实际视口和溢出尺寸。后者绑定真实桌面、窄屏截图与构图观察。区块复核中的两处布局分别说明该区块在对应画面如何排布 |
+| page-coverage | 在报告目录放置填完的 `block-review.json`，把这个文件自身加入本项的 `evidence`。它的布局字段直接引用 visual-design 已绑定的截图路径，无需再绑定一遍截图 |
+| performance / build | 前者保留加载时序、资源、偏移和交互记录。后者保留空输出、命令、退出码与实际文件清单 |
+
+每个 `evidence` 元素写入报告目录内的相对 `path` 和对应字节的 `sha256`。使用正斜杠，路径不能含 `..`。安装了 Node.js 时可在报告目录对已保存的文件取值，将末尾文件名换成对应证据路径。
+
+    node -e "const path=process.argv[1],sha256=require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync(path)).digest('hex');console.log(JSON.stringify({path,sha256}))" block-review.json
+
+先保存证据，再计算摘要。逐一填写四个 `deferred[].reason` 的实际原因，在 `remainingRisks` 点名仍需替换的内容和未覆盖的环境。最后保存报告并执行 local 审计。证据修改后须复查并重新绑定。自动化试跑要注明测试输入来源，不能代用户填写确认记录。
 
 ## 用户最终确认
 
@@ -81,7 +106,7 @@ Demo 的数量与媒体要求采用 DEMO_CONTENT：13篇短文章和共享图、
 
 page-coverage 的 evidence 必须绑定当前报告目录的 block-review.json（同样有 sha256），不能仅提交路由/锚点统计。字段固定：schemaVersion=1、reviewer、method（browser/user-manual/mixed）、recordedAt、entries。
 
-先填写当前 manifest 的真实 blockCoverage，再运行以下只读命令从当前产物提取候选片段、自动列齐未完成检查项；候选片段不代表已满足最低要求，须实际查看后保留/改摘录并填写观察。保存到新的 block-review.json，不覆盖已有检查结果：
+先填写当前 manifest 的真实 blockCoverage，再运行以下只读命令从当前产物提取候选片段、自动列齐未完成检查项。须实际查看后保留或修改摘录并填写观察。保存到新的 block-review.json，保留已有检查结果。
 
     python -B scripts/block_review.py --scaffold release/<report-id>/manifest.json
 

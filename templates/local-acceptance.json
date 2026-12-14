@@ -28,19 +28,19 @@
   "deferred": [
     {
       "id": "production-delivery",
-      "reason": "说明本项为何后置或不适用，不表示通过。"
+      "reason": ""
     },
     {
       "id": "deployment",
-      "reason": "说明本项为何后置或不适用，不表示通过。"
+      "reason": ""
     },
     {
       "id": "analytics-provider-receipt",
-      "reason": "说明本项为何后置或不适用，不表示通过。"
+      "reason": ""
     },
     {
       "id": "external-integrations",
-      "reason": "说明本项为何后置或不适用，不表示通过。"
+      "reason": ""
     }
   ],
   "remainingRisks": [],
