@@ -38,7 +38,7 @@
 
 价格数据带 faq 时需同时复制 faq.html；价格 partial 会自动调用，不再重复渲染一次。
 
-变量为上表 dict，可由 .Site.Data 的语言数据及 .Pages 转换，读取真实 .RelPermalink/.AllTranslations 形成 URL 与语言映射；不把范例 index.html 路径当本站路由。单语言传空/单元素 languages；当前页由本站页面判断，不硬编码首页 current。
+变量为上表 dict，可由 [hugo.Data](https://gohugo.io/functions/hugo/data/) 的语言数据及 .Pages 转换。读取真实 .RelPermalink/.AllTranslations 形成 URL 与语言映射，按本站路由确定当前页。单语言传空或单元素 languages。
 
 资源复制到 static/assets 下；引用使用 relURL 等本站正确 URL helper，字体/素材保持本地。该方案不需要 npm、React 或 Hugo Modules。Hugo 版本与环境仍走已有 hugo.md；复制模板后实际构建并检查输出，源码存在不能证明接线成功。
 

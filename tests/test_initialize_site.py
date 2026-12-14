@@ -138,6 +138,22 @@ class InitializationTests(unittest.TestCase):
         for relative in ("LICENSE.zh-CN.md", "LICENSE.en.md"):
             self.assertEqual((SOURCE / relative).read_bytes(), (self.target / relative).read_bytes())
 
+    def test_bifang_member_routes_without_a_nested_agent_policy(self) -> None:
+        """门户模式只更换站点路由文件，独立站仍保留自己的 AGENTS.md。"""
+        standalone = self.parent / "standalone"
+        initialize(SOURCE, standalone, "站点", "standalone", True)
+        self.assertIn("](AGENTS.md)", (standalone / "README.md").read_text(encoding="utf-8"))
+        initialize(SOURCE, self.target, "门户", "portal", True, bifang_member=True)
+        self.assertFalse((self.target / "AGENTS.md").exists())
+        self.assertIn("](WEBSITE.md)", (self.target / "README.md").read_text(encoding="utf-8"))
+        lock = json.loads((self.target / ".harness/upstream-lock.json").read_bytes())
+        entry = lock["files"]["WEBSITE.md"]
+        self.assertEqual(entry["sourcePath"], "templates/project-agents.txt")
+        routing = self.target / "WEBSITE.md"
+        self.assertEqual(entry["installedSha256"], hashlib.sha256(routing.read_bytes()).hexdigest())
+        routing.write_text("# Missing skills", encoding="utf-8")
+        self.assertTrue(any("website-verify" in error for error in validate(self.target)))
+
     def test_existing_target_is_preserved(self) -> None:
         """已有目录及其用户文件不可被覆盖，即使名称与新项目相同。"""
         self.target.mkdir()

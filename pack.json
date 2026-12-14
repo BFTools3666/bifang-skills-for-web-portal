@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "web-portal",
+  "title": "门户网站",
+  "repository": {
+    "url": "https://github.com/BFTools3666/bifang-skills-for-web-portal",
+    "branch": "main"
+  },
+  "scanProbes": [
+    "node"
+  ],
+  "capabilities": [
+    {
+      "id": "web-portal.adapter",
+      "title": "门户网站项目适配器",
+      "phase": "implement",
+      "keywords": [
+        "门户网站",
+        "企业官网",
+        "营销型网站",
+        "产品网站",
+        "博客站",
+        "营销单页",
+        "Hugo",
+        "纯静态",
+        "Web Portal",
+        "SEO"
+      ],
+      "skill": ".agents/skills/website-initialize/SKILL.md",
+      "creationForm": "references/creation-form.json",
+      "downstreamSkill": "references/downstream.md",
+      "omitFromDownstream": [
+        "references/downstream.md"
+      ],
+      "requires": [
+        "ui.identity"
+      ],
+      "includes": [
+        "web-portal.define",
+        "web-portal.content",
+        "web-portal.design",
+        "web-portal.implement",
+        "web-portal.navigation",
+        "web-portal.content-list",
+        "web-portal.download",
+        "web-portal.seo",
+        "web-portal.contact",
+        "web-portal.connect",
+        "web-portal.verify",
+        "web-portal.launch",
+        "web-portal.update-content",
+        "web-portal.maintain"
+      ],
+      "projectEntry": true,
+      "memberSuffix": "portal",
+      "workspaceLayout": "nested",
+      "hooks": {
+        "initialize": "scripts/workspace.mjs",
+        "check": "scripts/workspace.mjs",
+        "detect": "scripts/workspace.mjs",
+        "version": "scripts/workspace.mjs",
+        "renderVersion": "scripts/workspace.mjs"
+      }
+    },
+    {
+      "id": "web-portal.define",
+      "title": "确定门户需求、建站方式与语言",
+      "phase": "prepare",
+      "skill": ".agents/skills/website-define/SKILL.md"
+    },
+    {
+      "id": "web-portal.content",
+      "title": "规划门户栏目、区块与内容素材",
+      "phase": "prepare",
+      "skill": ".agents/skills/website-content/SKILL.md"
+    },
+    {
+      "id": "web-portal.design",
+      "title": "门户视觉与响应式设计",
+      "phase": "prepare",
+      "skill": ".agents/skills/website-design/SKILL.md"
+    },
+    {
+      "id": "web-portal.implement",
+      "title": "实现 Hugo 或纯静态网站",
+      "phase": "implement",
+      "skill": ".agents/skills/website-implement/SKILL.md"
+    },
+    {
+      "id": "web-portal.navigation",
+      "title": "共享导航、移动菜单与语言选择",
+      "phase": "implement",
+      "skill": ".agents/skills/website-navigation/SKILL.md"
+    },
+    {
+      "id": "web-portal.content-list",
+      "title": "内容列表、搜索和分页",
+      "phase": "implement",
+      "skill": ".agents/skills/website-content-list/SKILL.md"
+    },
+    {
+      "id": "web-portal.download",
+      "title": "下载页与安装指引",
+      "phase": "implement",
+      "skill": ".agents/skills/website-download/SKILL.md"
+    },
+    {
+      "id": "web-portal.seo",
+      "title": "搜索优化与站点地图",
+      "phase": "implement",
+      "skill": ".agents/skills/website-seo/SKILL.md"
+    },
+    {
+      "id": "web-portal.contact",
+      "title": "公开联系方式与展示位置",
+      "phase": "implement",
+      "skill": ".agents/skills/website-contact/SKILL.md"
+    },
+    {
+      "id": "web-portal.connect",
+      "title": "表单、预约与分析接入",
+      "phase": "implement",
+      "skill": ".agents/skills/website-connect/SKILL.md"
+    },
+    {
+      "id": "web-portal.verify",
+      "title": "网站本地与生产候选验收",
+      "phase": "verify",
+      "skill": ".agents/skills/website-verify/SKILL.md"
+    },
+    {
+      "id": "web-portal.launch",
+      "title": "网站上线与回滚",
+      "phase": "deliver",
+      "skill": ".agents/skills/website-launch/SKILL.md"
+    },
+    {
+      "id": "web-portal.update-content",
+      "title": "更新已发布栏目的内容",
+      "phase": "implement",
+      "skill": ".agents/skills/website-update-content/SKILL.md"
+    },
+    {
+      "id": "web-portal.maintain",
+      "title": "网站维护与工程层升级",
+      "phase": "implement",
+      "skill": ".agents/skills/website-maintain/SKILL.md"
+    }
+  ]
+}

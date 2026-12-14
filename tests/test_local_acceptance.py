@@ -129,6 +129,9 @@ class LocalAcceptanceTests(unittest.TestCase):
         path.write_bytes(original)
         self.edit(path, lambda value: value["deferred"].pop())
         self.assert_failed(path, "every external")
+        path.write_bytes(original)
+        self.edit(path, lambda value: value["deferred"][0].update(reason="说明本项为何后置或不适用，不表示通过。"))
+        self.assert_failed(path, "replace template deferred reason")
 
     def test_open_content_items_block_local(self) -> None:
         path = self.make_report()

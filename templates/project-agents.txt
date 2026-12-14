@@ -1,6 +1,6 @@
 # {{NAME}} 的建站入口
 
-本根为已初始化的独立网站，harness.json 应为 kind=project；不继续派生项目。先读 [Agent 策略](docs/AGENT_POLICY.md)，写入前读 [工程规则](docs/ENGINEERING_RULES.md) 并保护现有文件；不管理 Git。
+本目录为已初始化的站点根，harness.json 应为 kind=project。不要继续派生项目。先读 [Agent 策略](docs/AGENT_POLICY.md)，写入前读 [工程规则](docs/ENGINEERING_RULES.md) 并保护现有文件。{{PROJECT_POLICY}}
 
 “开始建站”首次进入阶段2，有进度时按 [WORKFLOW](docs/WORKFLOW.md) 和 docs/site/status.md 恢复，不重跑问卷。按 [标准问答](templates/site-setup-form.md) 只询问未定选择；当前默认完成本地验收，用户暂不上线时不催问部署。
 

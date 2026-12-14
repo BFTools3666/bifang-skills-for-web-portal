@@ -54,7 +54,8 @@ def validate(root: Path, *, replaceable_fact: str | None = None) -> list[str]:
         return [str(exc)]
 
     texts: dict[str, str] = {}
-    for relative in required_files(kind):
+    routing = "WEBSITE.md" if kind == "project" and metadata.get("bifangMember") is True else "AGENTS.md"
+    for relative in required_files(kind, routing):
         path = root / relative
         try:
             ensure_plain_path(path)
@@ -93,8 +94,8 @@ def validate(root: Path, *, replaceable_fact: str | None = None) -> list[str]:
         fields = dict(re.findall(r"^(name|description):\s*([^\r\n]+)$", header[1], re.M))
         if fields.get("name") != name or not fields.get("description", "").strip():
             errors.append(f"{name}: invalid name or description")
-        if f".agents/skills/{name}/SKILL.md" not in texts.get("AGENTS.md", ""):
-            errors.append(f"{name}: absent from AGENTS routing")
+        if f".agents/skills/{name}/SKILL.md" not in texts.get(routing, ""):
+            errors.append(f"{name}: absent from {routing} routing")
 
     for relative, content in texts.items():
         if not relative.endswith(".md"):
@@ -133,7 +134,7 @@ def validate(root: Path, *, replaceable_fact: str | None = None) -> list[str]:
                     or lock.get("schemaVersion") != 1):
                 raise ValueError("invalid upstream lock schema")
             entries = lock.get("files")
-            expected_paths = set(required_files("project")) - {
+            expected_paths = set(required_files("project", routing)) - {
                 "harness.json", ".harness/upstream-lock.json", ".harness/site-profile.json",
                 ".harness/analytics.json",
             }
@@ -145,7 +146,7 @@ def validate(root: Path, *, replaceable_fact: str | None = None) -> list[str]:
                 if not isinstance(entry, dict):
                     raise ValueError(f"invalid lock entry: {relative}")
                 source_path = {
-                    "AGENTS.md": "templates/project-agents.txt",
+                    routing: "templates/project-agents.txt",
                     "README.md": "templates/project-readme.txt",
                 }.get(relative, relative)
                 if entry.get("sourcePath") != source_path:

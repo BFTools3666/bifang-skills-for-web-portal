@@ -123,9 +123,9 @@ SOURCE_ONLY_FILES = (
 )
 
 
-def required_files(kind: str) -> tuple[str, ...]:
+def required_files(kind: str, entry: str = "AGENTS.md") -> tuple[str, ...]:
     """按源或终端角色返回精确清单，不通过递归复制扩大范围。"""
-    base = ("AGENTS.md", "README.md", "harness.json", *COMMON_FILES)
+    base = (entry, "README.md", "harness.json", *COMMON_FILES)
     if kind == "harness":
         # 源可保留忽略配置；下游不要求复制，也不禁止用户自己的同名文件。
         return (*base, ".gitignore", *SOURCE_ONLY_FILES)

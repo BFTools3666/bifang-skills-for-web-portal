@@ -132,18 +132,75 @@ def review_errors(root, artifact, plan, coverage, report, checks):
         raise ValueError("block review must cover all blocks and languages")
 
 
+def draft_report(root, report_id, origin):
+    """复用站点审计的路径和摘要算法，只预填可验证的输入，所有检查仍待实测。"""
+    from audit_site import audit, _candidate_inputs, _read_json, parse_runtime, sha256_artifact, sha256_source
+    from local_acceptance import LOCAL_CHECKS, REPORT_ID, _Anchors, _preview_origin
+
+    if not REPORT_ID.fullmatch(report_id):
+        raise ValueError("invalid report ID")
+    origin = _preview_origin(origin)
+    result = audit(root, "implemented")
+    if result["status"] != "passed":
+        raise ValueError(result["checks"][-1]["observation"])
+    profile = _read_json(root / ".harness/site-profile.json")
+    runtime = parse_runtime((root / "docs/site/runtime.md").read_text(encoding="utf-8-sig"), profile["method"])
+    output = runtime["artifactPath"]
+    index = _safe_file(root, output + "/index.html")
+    plan = marker((root / "docs/site/structure.md").read_text(encoding="utf-8"), "harness-page-blocks:v1")
+    report = _read_json(root / "templates/local-acceptance.json")
+    report.update(reportId=report_id, previewOrigin=origin, status="not-run", pages=[], blockCoverage=[],
+                  inputs=_candidate_inputs(root)[0], source={"commit": None, "sha256": sha256_source(root, output)},
+                  artifact={"path": output, "sha256": sha256_artifact(index.parent)})
+    checks = sorted(LOCAL_CHECKS) + (["multilingual"] if profile["multilingual"] else [])
+    report["checks"] = [{"id": key, "status": "not-run", "environment": "", "observation": "", "evidence": []}
+                        for key in checks]
+    anchors = _Anchors()
+    anchors.feed(index.read_text(encoding="utf-8-sig"))
+    for family, spec in plan["families"].items():
+        for language in profile["languages"]:
+            # 只推导单语言首页的同名唯一锚点，其他栏目和译文必须由实际产物定位。
+            home = family == "home" and not profile["multilingual"]
+            page = {"familyId": family, "language": language, "path": "index.html" if home else None, "anchor": None}
+            report["pages"].append(page)
+            for block in spec["blocks"]:
+                key = block["id"]
+                report["blockCoverage"].append({**page, "blockId": key,
+                                                "anchor": key if home and anchors.anchors[key] == 1 else None})
+    return report
+
+
 def main():
     """输出草稿到标准输出，由调用者保存为新文件，绝不覆盖已有实测证据。"""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--scaffold", type=Path, required=True, help="local manifest with actual blockCoverage")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--draft", metavar="REPORT_ID", help="prepare an unverified local report after building")
+    mode.add_argument("--scaffold", type=Path, help="local manifest with actual blockCoverage")
+    parser.add_argument("--preview-origin", help="exact local origin, required with --draft")
     args = parser.parse_args()
-    ensure_plain_path(args.root.absolute())
-    ensure_plain_path(args.scaffold.absolute())
-    plan = marker((args.root / "docs/site/structure.md").read_text(encoding="utf-8"), "harness-page-blocks:v1")
-    report = json.loads(args.scaffold.read_text(encoding="utf-8-sig"))
-    artifact = _safe_file(args.root, report["artifact"]["path"] + "/index.html").parent
-    print(json.dumps(scaffold(args.root, plan, report["blockCoverage"], artifact), ensure_ascii=False, indent=2))
+    try:
+        ensure_plain_path(args.root.absolute())
+        if args.draft is not None:
+            value = draft_report(args.root, args.draft, args.preview_origin)
+        else:
+            if args.preview_origin:
+                parser.error("--preview-origin requires --draft")
+            ensure_plain_path(args.scaffold.absolute())
+            report = json.loads(args.scaffold.read_text(encoding="utf-8-sig"))
+            output = report["artifact"]["path"]
+            coverage = report["blockCoverage"]
+            if output not in ("dist", "public") or not coverage:
+                parser.error("先构建站点，用 --draft <报告 ID> --preview-origin <本地地址> 生成报告草稿，再核对 artifact.path 和 blockCoverage")
+            for item in coverage:
+                if not item["path"] or not item["anchor"]:
+                    parser.error(f"请核对 blockCoverage 中的实际 HTML 和锚点：{item['familyId']}/{item['blockId']}/{item['language']}")
+            plan = marker((args.root / "docs/site/structure.md").read_text(encoding="utf-8"), "harness-page-blocks:v1")
+            artifact = _safe_file(args.root, output + "/index.html").parent
+            value = scaffold(args.root, plan, coverage, artifact)
+        print(json.dumps(value, ensure_ascii=False, indent=2))
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":
