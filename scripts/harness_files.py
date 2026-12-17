@@ -110,6 +110,10 @@ COMMON_FILES = (
     "templates/site-profile.single.json", "templates/site-profile.multilingual.json",
     "templates/analytics.google.example.json", "templates/analytics.baidu.example.json",
     *(f".agents/skills/{name}/SKILL.md" for name in SKILLS[1:]),
+    ".agents/skills/website-design/references/visual-checks.md",
+    ".agents/skills/website-design/references/task-guides.json",
+    ".agents/skills/website-verify/references/visual-evidence.md",
+    ".agents/skills/website-verify/references/task-guides.json",
 )
 
 SOURCE_ONLY_FILES = (

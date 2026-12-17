@@ -85,7 +85,7 @@ class ConfigureSiteTests(unittest.TestCase):
 
     def test_real_cli_configures_portable_project(self) -> None:
         """在下游根使用实际命令，无需访问源脚本就可选择营销单页配置。"""
-        chosen = Path(self.sandbox.name) / "chosen.json"
+        chosen = self.root.parent / "chosen.json"
         selected = dict(self.profile, siteType="landing", method="plain-static")
         chosen.write_text(json.dumps(selected), encoding="utf-8")
         result = subprocess.run([sys.executable, "-X", "utf8", "-B", "scripts/configure_site.py",

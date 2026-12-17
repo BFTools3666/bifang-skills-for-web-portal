@@ -51,7 +51,7 @@ class IntegrateAnalyticsTests(unittest.TestCase):
         self.addCleanup(self.sandbox.cleanup)
 
     def make_project(self, method: str) -> tuple[Path, str]:
-        root = Path(self.sandbox.name) / method
+        root = Path(self.sandbox.name).resolve() / method
         initialize(SOURCE, root, f"{method} fixture", f"{method}-fixture", True)
         configure_site(root, profile(method), True)
         if method == "hugo":

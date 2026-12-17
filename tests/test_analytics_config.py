@@ -213,7 +213,7 @@ class AnalyticsConfigTests(unittest.TestCase):
 
     def test_real_cli_accepts_baidu_configuration_after_id_is_replaced(self) -> None:
         """下游可通过实际命令预览和保存百度统计配置。"""
-        chosen = Path(self.sandbox.name) / "chosen.json"
+        chosen = self.root.parent / "chosen.json"
         value = dict(self.google, providers=[{
             "type": "baidu-analytics", "siteId": "0123456789abcdef0123456789abcdef",
         }])

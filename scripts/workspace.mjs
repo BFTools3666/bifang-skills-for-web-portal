@@ -34,7 +34,7 @@ export function initialize({ root, identity, options, identityResources }) {
   const site = path.join(root, 'site');
   const slug = identity.projectId.replaceAll('_', '-');
   // 复用原初始化器和来源锁；未选择的技术、语言、栏目保留在草稿中。
-  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'bifang-portal-'));
+  const scratch = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'bifang-portal-'));
   const profile = path.join(scratch, 'draft.json');
   let result;
   try {

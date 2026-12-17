@@ -62,7 +62,7 @@ class SnapshotTests(unittest.TestCase):
         self.write("content.txt", "Later content")
         self.write("dist/index.html", "<h1>Later build</h1>")
         self.write("docs/site/handoff.md", "Actual later handoff")
-        moved = Path(self.sandbox.name) / "offline" / saved.name
+        moved = self.root.parent / "offline" / saved.name
         moved.parent.mkdir()
         shutil.move(saved, moved)
         self.assertEqual(snapshot.verify_snapshot(moved)["status"], "snapshot-verified")
@@ -74,7 +74,7 @@ class SnapshotTests(unittest.TestCase):
         original_root = self.root
         for as_directory in (False, True):
             with self.subTest(directory=as_directory):
-                parent = Path(self.sandbox.name) / ("git-dir-parent" if as_directory else "git-file-parent")
+                parent = self.root.parent / ("git-dir-parent" if as_directory else "git-file-parent")
                 parent.mkdir()
                 copied = parent / "site"
                 shutil.copytree(original_root, copied)
@@ -235,7 +235,7 @@ class SnapshotTests(unittest.TestCase):
 
     def test_symlinks_are_rejected(self) -> None:
         """源、证据、产物及已保存副本都不能借符号链接引用外部字节。"""
-        outside = Path(self.sandbox.name) / "outside.txt"
+        outside = self.root.parent / "outside.txt"
         outside.write_text("external")
         for number, relative in enumerate(("linked.txt", "dist/link.txt", "release/candidate-a/link.txt")):
             link = self.root / relative

@@ -199,10 +199,12 @@ class ComponentTests(unittest.TestCase):
             (project / "content").mkdir()
             (project / "content/_index.md").write_text('---\ntitle: Components\n---\n', encoding="utf-8")
             (project / "layouts/index.html").write_text(
-                '{{ partial "components/navigation.html" hugo.Data.component.navigation }}'
-                '{{ partial "components/content-list.html" hugo.Data.component.collection }}'
-                '{{ partial "components/downloads.html" hugo.Data.component.downloads }}'
-                '{{ partial "components/pricing.html" hugo.Data.component.pricing }}', encoding="utf-8")
+                '{{ $data := dict }}{{ if ge hugo.Version "0.156.0" }}{{ $data = hugo.Data }}'
+                '{{ else }}{{ $data = site.Data }}{{ end }}'
+                '{{ partial "components/navigation.html" $data.component.navigation }}'
+                '{{ partial "components/content-list.html" $data.component.collection }}'
+                '{{ partial "components/downloads.html" $data.component.downloads }}'
+                '{{ partial "components/pricing.html" $data.component.pricing }}', encoding="utf-8")
             for lang, mode in (("zh-CN", "compact"), ("en", "compact"), ("zh-CN", "complete"), ("en", "complete")):
                 data = dict(zip(("navigation", "collection", "downloads", "pricing"), sample_data(lang)))
                 data["collection"]["mode"] = mode

@@ -16,7 +16,7 @@ class DemoContentTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
         (self.root / ".harness").mkdir()
         (self.root / "harness.json").write_text('{"kind":"project"}', encoding="utf-8")
         self.profile = self.root / ".harness/site-profile.json"

@@ -5,6 +5,8 @@ description: 对真实网站执行本地内容、视觉、响应式、交互与�
 
 # 验收实际网站
 
+站点呈现按[画面取证步骤](references/visual-evidence.md)记录。
+
 读取 [VERIFICATION](../../../docs/VERIFICATION.md)、[LOCAL_ACCEPTANCE](../../../docs/LOCAL_ACCEPTANCE.md) 和本次 Brief、profile、structure、content、design、runtime、analytics。按 [WORKFLOW](../../../docs/WORKFLOW.md) 恢复并推进；本地范围不索要生产域名、托管或接收端，也不自动上线。
 
 ## 本地检查与证据
