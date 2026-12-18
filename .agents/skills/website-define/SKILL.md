@@ -13,12 +13,12 @@ description: 在新站点中确定需求、常规类型、Hugo或纯静态及语
 
 必须展示 Hugo 与纯静态两种方式及简短取舍，结合内容维护需求提出建议，等用户选择、明确接受建议或委托后才采用，当前没有其他方式。“偶尔更新”只支持推荐，不能直接写成“用户选择纯静态”；用户回答“请先推荐”时仍须给出建议并等待接受。若用户必须使用后台可视化编辑或当前两种方式不能满足的 CMS 工作流，说明范围缺口；用户未明确接受文件式维护或另行扩展 Harness 前，不强行选择 Hugo/纯静态并把 profile 标成 configured。明确默认网站语言和是否多语言；仅多语言补齐语言列表、URL 与翻译方式。未选择的实际配置不能被默认为已确定，也不能从中文对话推断语言。
 
-根据类型提出唯一基础模板与默认页面结构，并在配置预览中展示派生的 single-page / multi-page，不在只有一个模板时重复选择。内容阶段若实际范围改变该结构，先回到本 Skill 更新完整 profile、预览并保存，再重跑 configured 审计，之后重新物化依赖页面结构的系统输出；不能只改 structure.md 造成两个事实源冲突。用户未选择的技术或语言保持 draft，不得用 Agent 的推荐补成 configured。选择已明确后，把完整目标配置写到临时 JSON，status=configured，使用 `python -B scripts/configure_site.py --profile <json-path>` 预览；选择已明确时加 --apply 保存。工具只更新 profile，返回模板路径，不编写正文。
+根据类型提出唯一基础模板与默认页面结构，并在配置预览中展示派生的 single-page / multi-page，不在只有一个模板时重复选择。内容阶段若实际范围改变该结构，先回到本 Skill 更新完整 profile、预览并保存，再重跑 configured 审计，之后重新物化依赖页面结构的系统输出；不能只改 structure.md 造成两个事实源冲突。用户未选择的技术或语言保持 draft，不得用 Agent 的推荐补成 configured。选择已明确后，把完整目标配置写到临时 JSON，status=configured，使用 `node scripts/configure_site.mjs --profile <json-path>` 预览；选择已明确时加 --apply 保存。工具只更新 profile，返回模板路径，不编写正文。
 
 选择 Hugo 时明确说明：不需要用户事先安装，阶段 6 首次实际使用时由 Codex 按 Hugo 路线检查并补齐必要环境；当前继续需求、栏目与内容流程，不提前安装、不因未安装而把已明确配置降回 draft。
 
 创建或更新 docs/site/brief.md，记录范围、受众、目标、限制、成功口径和真实来源，并记录技术/语言等选型的用户回答、接受建议或委托范围。最终页面与模块清单由下一内容阶段维护于 structure.md，Brief 只引用该清单。
 
-配置和 Brief 都形成后运行 `python -B scripts/audit_site.py --stage configured`。失败表示本阶段事实尚不完整；不能用 `validate_harness.py` 通过替代。
+配置和 Brief 都形成后运行 `node scripts/audit_site.mjs --stage configured`。失败表示本阶段事实尚不完整；不能用 `validate_harness.mjs` 通过替代。
 
 成功配置只完成选型，下一步由 $website-content 展示页面、模块档位和材料选项；尚未回答时必须等待。已有明确选择无需再次批准相同内容，不能把创建网站的授权当成所有选择已确定。既有站点的小修复只读取相关事实，不重跑全部配置。

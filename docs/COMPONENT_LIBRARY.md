@@ -24,18 +24,18 @@
 - [接线与字段](COMPONENT_ADAPTERS.md)：数据入口、运行方式、分页范围、资源路径与模拟登记。
 - 导航仍只有 assets/website-base/interactions.js 一套状态逻辑；列表使用 assets/components/collection-state.js 与 content-list.js；价格周期使用 pricing.js，FAQ/版本展开使用原生 details；样式在 components.css，仅复用既有 wh tokens。
 - [列表边界参考](../examples/components/states.html)：0/1/2/3 条、长标题、无图和四列；默认 Demo 仍为13篇，不为这些边界另写文章。图片加载失败保留标题与中性占位；无 JS 保留全部正文链接。
-- 使用已有本地 HTTP 服务器，或在 Harness 根运行 python -B -m http.server 8765 --bind 127.0.0.1，打开 /examples/components/。终端 Ctrl+C 停止。只证明工程参考，不是已创建的网站。
+- 使用已有本地 HTTP 服务器，或在 Harness 根运行 node scripts/serve.mjs 8765，打开 /examples/components/。终端 Ctrl+C 停止。只证明工程参考，不是已创建的网站。
 
-examples、测试、来源清单与讲解文字不进入网站公开产物。只复制采用组件的 HTML/partial、必要样式/脚本与本站内容。小型集合用渐进增强；规模扩大按接线指南换生成器分页，不要求 React、Tailwind、Node 或新后端。
+examples、测试、来源清单与讲解文字不进入网站公开产物。只复制采用组件的 HTML/partial、必要样式/脚本与本站内容。小型集合用渐进增强；规模扩大按接线指南换生成器分页，访客页面无需 React、Tailwind 或新后端。
 
 ## 视觉落地与效率
 
 先将至少四个已选关键词落成具体版式、密度、字体/颜色角色、媒体和动效约束，复用设计记录。至少两个协调的品牌特征实际出现在代表页；不借组件标准强制同色、同圆角或同一种首页。内容完整与行为稳定是共通要求；外观可以按品牌变化。避免机械使用大空白、连续同构卡片、无目的动效或把所有页面做成后台表格。
 
-样例只生成一套双语短素材，所有文章共享已有插图。源码维护时 scripts/component_examples.py 默认只检查，--refresh 显式重新生成该固定清单；不在每次建站时重新生成示例库。scripts/component_markup.py 可作为纯静态构建渲染起点，已有构建工具可移植同一语义，勿重复引入 Python 构建步骤。
+样例只生成一套双语短素材，所有文章共享已有插图。源码维护时 scripts/component_examples.mjs 默认只检查，--refresh 显式重新生成该固定清单；不在每次建站时重新生成示例库。scripts/component_markup.mjs 可作为纯静态构建渲染起点，已有构建工具可移植同一语义，无需增加额外的构建步骤。
 
 ## 来源与维护边界
 
 本次仅借鉴桌面 Harness 的“按任务路由＋组件资产＋状态契约＋检查清单”组织方法，新组件为本工程实现，沿用工程许可；未复制第三方 React/Mantine/Taste 源码，也不安装第三方技能。原桌面参考版本为202610201054，来源方法记录于 SOURCES。
 
-原始模拟文章/插图仍以 assets/demo 为唯一素材源；本目录参考页由它生成，避免双份手写正文漂移。新增自绘/外部素材沿用 assets 记录与来源许可规则。工程文件由 harness_files.py 精确列入下游，初始化不联网、不覆盖已有修改；网站模拟来源由 content 台账登记，来源说明不渲染到访客页面。
+原始模拟文章/插图仍以 assets/demo 为唯一素材源；本目录参考页由它生成，避免双份手写正文漂移。新增自绘/外部素材沿用 assets 记录与来源许可规则。工程文件由 harness_files.mjs 精确列入下游，初始化不联网、不覆盖已有修改；网站模拟来源由 content 台账登记，来源说明不渲染到访客页面。

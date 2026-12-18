@@ -19,7 +19,7 @@ description: 接入已选择的询盘表单、预约、CRM 或分析事件并验
 
 实现服务端校验、超时、失败反馈及重复提交处理。测试成功响应、无效输入、重复点击、未知/失败响应、网络故障及无有效提交上下文直接访问结果页；测试替身只证明本地契约，真实集成验证需要批准的测试接收端证据。
 
-分析默认关闭。按 ANALYTICS 在设计完成后加入统计待办，按默认语言推荐百度或 GA4，并让用户选择/提供公开代码或ID；初始关闭不等于用户拒绝。已有选择直接复用，明确告诉用户可以跳过、以后再补或始终不接入；选择跳过后保持 `.harness/analytics.json` 的关闭状态，不继续追问提供方、ID、同意策略或事件。公开代码/ID已收到但正式域名未定时记录为待接入，继续本地工作。实际启用 Google Analytics、百度统计或已有自定义适配器时，先确认 runtime 的 productionOrigin，再用 `configure_analytics.py` 预览/保存包含该 origin 的结构化 ID、真实公开 origins 和事件白名单，然后对明确的共享 HTML 入口运行 `integrate_analytics.py --entry <path>` 预览，确认变更后加 `--apply`。Hugo 选择 `layouts/` 内共享模板，纯静态逐一列出实际入口；不得用宽泛扫描猜测写入范围。配置不接收任意脚本；custom adapterId 只有在项目中真实登记到 `window.HarnessAnalyticsAdapters`、已审查并记录后才能接入。
+分析默认关闭。按 ANALYTICS 在设计完成后加入统计待办，按默认语言推荐百度或 GA4，并让用户选择/提供公开代码或ID；初始关闭不等于用户拒绝。已有选择直接复用，明确告诉用户可以跳过、以后再补或始终不接入；选择跳过后保持 `.harness/analytics.json` 的关闭状态，不继续追问提供方、ID、同意策略或事件。公开代码/ID已收到但正式域名未定时记录为待接入，继续本地工作。实际启用 Google Analytics、百度统计或已有自定义适配器时，先确认 runtime 的 productionOrigin，再用 `configure_analytics.mjs` 预览/保存包含该 origin 的结构化 ID、真实公开 origins 和事件白名单，然后对明确的共享 HTML 入口运行 `node scripts/integrate_analytics.mjs --entry <path>` 预览，确认变更后加 `--apply`。Hugo 选择 `layouts/` 内共享模板，纯静态逐一列出实际入口；不得用宽泛扫描猜测写入范围。配置不接收任意脚本；custom adapterId 只有在项目中真实登记到 `window.HarnessAnalyticsAdapters`、已审查并记录后才能接入。
 
 把同意界面连接到 `window.HarnessAnalytics.setConsent`，页面只通过 `window.HarnessAnalytics.track` 发送已配置事件。验证未启用和非正式 origin 零请求，以及同意前、拒绝、允许、撤回的行为。通过网络面板和提供方调试/接收端检查脚本只加载一次、事件是否真正到达与去重；配置保存或 integration manifest 存在都不等于提供方接收，不把按钮点击当成交。
 

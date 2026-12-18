@@ -21,8 +21,8 @@
 复制并编辑 [Google Analytics 示例](../templates/analytics.google.example.json) 或 [百度统计示例](../templates/analytics.baidu.example.json)，替换统计 ID 与正式 HTTPS origin 两类占位值后，在下游项目预览和保存：
 
 ```text
-python -B scripts/configure_analytics.py --config <analytics.json>
-python -B scripts/configure_analytics.py --config <analytics.json> --apply
+node scripts/configure_analytics.mjs --config <analytics.json>
+node scripts/configure_analytics.mjs --config <analytics.json> --apply
 ```
 
 第一条零写入预览，第二条只原子更新 `.harness/analytics.json`。启用配置还需填写一个或多个真实的精确 HTTPS `productionOrigins`，例如项目实际拥有的 `https://www.your-real-domain.com`。主机只接受多标签 ASCII DNS 名称或全球可路由 IP；拒绝 localhost、单标签内网名、私网/回环/链路本地/保留 IP、`.local`、`.localhost`、`.test`、`.invalid`、`.example` 以及保留的 `example.com/.net/.org`。也不接受通配符、下划线主机、路径或查询串，默认 `:443` 会规范化后再检查重复。该检查不访问 DNS，不能证明域名存在、归属正确、证书有效或解析目标公开。配置工具不修改页面、不加载脚本、不创建分析帐号，也不表示事件已经送达。用户可以跳过此项、后续再补或始终不接入；跳过时保持默认关闭，不需要提供统计帐号、ID、同意策略或事件配置。
@@ -56,13 +56,13 @@ Google 官方说明 GA4 Web 数据流的 Measurement ID 使用 `G-` 格式，并
 保存配置后，明确一个或多个实际共享 HTML 入口，再预览和安装受管加载器：
 
 ```text
-python -B scripts/integrate_analytics.py --entry <shared-html-entry>
-python -B scripts/integrate_analytics.py --entry <shared-html-entry> --apply
+node scripts/integrate_analytics.mjs --entry <shared-html-entry>
+node scripts/integrate_analytics.mjs --entry <shared-html-entry> --apply
 ```
 
 `--entry` 可重复。Hugo 入口必须是 `layouts/` 下的共享 HTML 模板，脚本放到 `static/harness/analytics.js` 并通过 Hugo `relURL` 引用；纯静态必须显式列全当前公开源码 HTML，脚本放到 `assets/harness/analytics.js`，嵌套页面使用相对引用。工具只插入或更新一对受管标记，标记外字节保持不变；冲突、残缺、位于外层注释/`template`/`noscript` 等不可执行上下文的标记失败关闭。接入清单写入 `.harness/analytics-integration.json`，绑定当前 analytics 原字节摘要、建站方式、全部入口和受管脚本。配置变化后清单变为 stale，重新预览并应用才恢复 current。
 
-纯静态覆盖检查同时查未登记标记和未接入的新页面：新增页面没有 marker 也会使 `inspect_integration` 失效，不能把旧清单的 current 当作新页面已覆盖。公开源码扫描排除根目录的 `docs/`、`templates/`、`examples/`、`scripts/`、`tests/`、`release/`、`public/`、`dist/` 及工程配置、缓存和依赖目录；普通深层网页（例如 `en/docs/article.html`）仍检查，任意深度的 Git、Harness 配置、虚拟环境与 node_modules 不纳入。工程目录不能作为显式静态入口；部署也必须按真实公开来源打包，不能把这些排除目录误当成已覆盖页面。
+纯静态覆盖检查同时查未登记标记和未接入的新页面：新增页面没有 marker 也会使 `inspectIntegration` 失效，不能把旧清单的 current 当作新页面已覆盖。公开源码扫描排除根目录的 `docs/`、`templates/`、`examples/`、`scripts/`、`tests/`、`release/`、`public/`、`dist/` 及工程配置、缓存和依赖目录；普通深层网页（例如 `en/docs/article.html`）仍检查，任意深度的 Git、Harness 配置与 node_modules 不纳入。工程目录不能作为显式静态入口；部署也必须按真实公开来源打包，不能把这些排除目录误当成已覆盖页面。
 
 复制已接入文章后，检查先报告新页未登记。把当前全部公开 HTML（包括新页）显式列入 `--entry`，预览会仅对与既有受管块精确匹配的复制标记安全重登记，并按新位置修正脚本相对路径；篡改或陌生标记不能借登记覆盖。实际删除/移动的旧页面可以从目标清单撤销；仍存在的旧页面不得漏列。工具返回 `adoptedCopiedEntries` 和 `removedEntries` 供核对，仍不自动决定公开页面范围。
 
@@ -72,7 +72,7 @@ python -B scripts/integrate_analytics.py --entry <shared-html-entry> --apply
 
 自定义适配器必须在加载器执行前由项目代码登记到 `window.HarnessAnalyticsAdapters[adapterId]`，并实现同步的 `setConsent`、`initialize`、`track`；返回 `false` 表示失败，声明为 `async`、generator 或 async generator 的方法会在调用前拒绝，其他返回 Promise/thenable 的方法也会失败关闭。普通函数可能先执行代码再返回 Promise，运行时只能在调用后识别这个返回值，无法撤销此前副作用；因此 custom adapter 属于必须审查的项目可信代码，候选还要验证它没有异步或提前发出的网络行为。运行时捕获首次通过检查的同一对象，注册表后来被替换不会改变撤回对象。适配器导入本身不得发请求，并须在撤回后停止自己的后台行为。页面已有 `gtag/dataLayer`、`_hmt` 或缺失 custom adapter 时，受管层拒绝启动并在 `status().providerError` 报本地冲突，避免静默重复追踪。加载器以 `managedVersion`、`configurationId` 和精确自有 API 字段识别同一实例；同名旧对象、额外字段、继承伪装、读取异常或不同配置不会被覆盖，并会尽力写入 `window.HarnessAnalyticsConflict`。冲突方若封锁该属性，诊断对象也可能无法建立；候选必须直接核对 `HarnessAnalytics` 的精确自有字段、`managedVersion` 与 `configurationId`，不能只依赖冲突对象。
 
-加载器只解决本地运行时接线。严格 CSP 项目需要按真实策略补 nonce/hash 与提供方域名；同意界面、选择持久化、隐私告知和 custom adapter 仍是项目实现。多文件安装把 site profile 与 analytics 原字节也作为只读前置条件，在每次写入前和写入后复读，逐文件原子替换并最后写 manifest；极端宿主 I/O 故障或无法原子锁住多个文件时仍可能留下无有效清单的部分安装，命令不会返回 current，`audit_site.py --stage implemented` 也会拒绝这种状态。
+加载器只解决本地运行时接线。严格 CSP 项目需要按真实策略补 nonce/hash 与提供方域名；同意界面、选择持久化、隐私告知和 custom adapter 仍是项目实现。多文件安装把 site profile 与 analytics 原字节也作为只读前置条件，在每次写入前和写入后复读，逐文件原子替换并最后写 manifest；极端宿主 I/O 故障或无法原子锁住多个文件时仍可能留下无有效清单的部分安装，命令不会返回 current，`node scripts/audit_site.mjs --stage implemented` 也会拒绝这种状态。
 
 验证至少覆盖：未启用时零第三方请求；环境开关；同意前、拒绝、允许、撤回；每个事件一次触发；参数白名单；404 和错误状态是否符合项目决定；网络失败不影响主要内容。使用浏览器网络面板和提供方调试/实时工具核对真实接收，源码存在或配置保存都不算接入成功。
 

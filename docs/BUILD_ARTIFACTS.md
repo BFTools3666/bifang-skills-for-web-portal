@@ -7,8 +7,8 @@
 1. 停止正在向输出目录写文件的构建/预览进程。读取实际 runtime，确认当前目录是独立下游根；不在 Harness 源构建具体网站。
 2. 使用新的 build-id（1—64 位 ASCII 小写字母、数字或短横线）准备空输出。工具默认只读预览；范围清楚且已经授权本地构建时可直接带 --apply，不另加逐次批准。
 
-    python -B scripts/prepare_site_build.py --build-id <本次唯一ID>
-    python -B scripts/prepare_site_build.py --build-id <本次唯一ID> --apply
+    node scripts/prepare_site_build.mjs --build-id <本次唯一ID>
+    node scripts/prepare_site_build.mjs --build-id <本次唯一ID> --apply
 
 工具只接受 runtime 绑定的 public/dist，拒绝链接/重解析路径及重复 ID。已有目录原样保存在 release/build-backups/<build-id>/<artifactPath>，再建立空输出；不删除、不覆盖旧产物、不运行构建。输出中 buildExecuted=false，不能当作构建成功。失败后读取具体保留位置，不在不明状态下继续上传，也不扫描删除未知目录。
 

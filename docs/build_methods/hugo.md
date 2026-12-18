@@ -20,7 +20,7 @@
 
 优先采用适配宿主的官方预编译包，放入新的用户级版本目录并使用明确路径；例如用户工具缓存内的 website-harness/hugo/<version>/<edition>/<os>-<arch>/。目录由实际宿主确定，保留已有文件，不写入网站 public/dist、正文、主题或 Harness 源；不把下载文件带进网站产物。也可复用宿主已经安装且适用的包管理器。不为安装 Hugo 先安装一套新包管理器或默认从源码编译。
 
-按当前官方说明选择版本与 edition：新项目没有约束时解析当时适用的稳定发布并记录确切版本；已有版本约束则先满足约束。一般功能使用 standard 即可，需要额外能力时才选择对应 edition。既有主题确需 LibSass 时按其实际兼容要求使用 extended；不要因为选了 Hugo 就默认安装 Go、Node、Sass 或部署组件。安装包管理器提供的较完整 edition 不自动授权使用其云部署功能。
+按当前官方说明选择版本与 edition：新项目没有约束时解析当时适用的稳定发布并记录确切版本；已有版本约束则先满足约束。一般功能使用 standard 即可，需要额外能力时才选择对应 edition。既有主题确需 LibSass 时按其实际兼容要求使用 extended；不要因为选了 Hugo 就默认安装 Go、Sass 或部署组件。安装包管理器提供的较完整 edition 不自动授权使用其云部署功能。
 
 | 宿主 | 可执行安装路线 | 必须核对 |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ Go 只在实际使用 Hugo Modules/从源码构建等需要时处理；Git、Nod
 
 ## 实现与构建
 
-下游实现阶段建立并观察真实 Hugo 工程，内容、layouts、assets/static 与站点配置各有职责；主题按品牌与维护需要选用，不默认下载任意主题或把主题示例内容当正式网站。确认实际 Hugo 版本和所用模板/资源处理功能，只有真实要求时才加入 Go、Node、Sass 等额外依赖。
+下游实现阶段建立并观察真实 Hugo 工程，内容、layouts、assets/static 与站点配置各有职责；主题按品牌与维护需要选用，不默认下载任意主题或把主题示例内容当正式网站。确认实际 Hugo 版本和所用模板/资源处理功能，只有真实要求时才加入 Go、Sass 等额外依赖。
 
 将 profile.languages 映射为 Hugo languages 配置时，不把带规范大小写的 BCP 47 标签直接当成内部 language key。为兼容不同 Hugo 版本，内部 key 和公开路径使用稳定小写形式（例如 profile 的 `zh-CN` 映射为 key `zh-cn`），`defaultContentLanguage` 指向该 key；同时在当前版本支持的 `locale`，或旧版本的 `languageCode` 字段中保留规范标签 `zh-CN`，供 HTML `lang`、元数据和本地化使用。`defaultContentLanguageInSubdir` 按 profile.urlStrategy 设置，并逐语言核对生成路径与 [语言规范](../I18N.md) 一致。页面翻译使用同一逻辑身份（适用时 translationKey），共享组件文案进入 i18n 资源。不得把 Hugo 的缺少翻译处理直接当成内容审核。
 

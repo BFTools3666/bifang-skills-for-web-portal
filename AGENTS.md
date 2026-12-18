@@ -40,4 +40,4 @@
 
 ## 源验证
 
-运行 python -B scripts/validate_harness.py；脚本行为改变再运行 python -B -m unittest discover -s tests -p "test_*.py"。工程自检只证明文件一致，网站阶段按 STAGE_AUDIT 另验。说明真实变化、检查、未验证范围；不修改历史包或具体网站，除非另有请求。
+运行 `node scripts/validate_harness.mjs`。脚本行为改变时再运行 `node --test`。工程自检只证明文件一致，网站阶段按 STAGE_AUDIT 另验。说明真实变化、检查、未验证范围；不修改历史包或具体网站，除非另有请求。

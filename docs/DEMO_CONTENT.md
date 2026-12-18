@@ -18,8 +18,8 @@
 
 在已配置的独立项目中，按实际选中的集合预览，再添加 --apply 写入：
 
-    python -B scripts/prepare_demo_content.py --collections articles help-center changelog
-    python -B scripts/prepare_demo_content.py --collections articles help-center changelog --apply
+    node scripts/prepare_demo_content.mjs --collections articles help-center changelog
+    node scripts/prepare_demo_content.mjs --collections articles help-center changelog --apply
 
 工具按 profile 的语言取用数据，写到 .harness/demo-content；已有同字节文件复用，冲突拒绝覆盖。默认不产生网页、不接入真实业务。只选博客就仅传 articles；只有帮助/版本时不额外复制图片。已有用户修改的内容保留并直接适配，不删除重生成。
 
@@ -120,7 +120,7 @@ Agent 为 Demo 自行设计、绘制或生成的 Logo、文字标志、品牌/�
 
 先用只读工具取得当前内容快照，再结合真实用户指令填写例外；工具不批准或创建任何授权：
 
-    python -B scripts/content_exceptions.py --snapshot <模拟条目ID>
+    node scripts/content_exceptions.mjs --snapshot <模拟条目ID>
 
 快照绑定条目定义和正文源字节；当正文就在 content.md 时只排除例外块本身并规范首尾空白以避免自引用。新增语言、扩大路径/集合、改变内容源或模拟值后旧快照失效，需展示实际变化并取得适用的新明确决定；仅样式变化且模拟内容和范围未变可复用。不得为了过检查静默刷新摘要。审计只能检查记录完整、范围及字节一致，不能证明人类确实说过这些话，执行者仍须核对来源。
 

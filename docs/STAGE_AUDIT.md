@@ -1,14 +1,14 @@
 # 站点阶段审计
 
-`scripts/validate_harness.py` 只检查工程规则和受管文件；它通过不代表网站已经有正文、运行时或候选。下游项目使用 `scripts/audit_site.py` 明确请求一个阶段：
+`scripts/validate_harness.mjs` 只检查工程规则和受管文件；它通过不代表网站已经有正文、运行时或候选。下游项目使用 `scripts/audit_site.mjs` 明确请求一个阶段：
 
 ```text
-python -B scripts/audit_site.py --stage configured
-python -B scripts/audit_site.py --stage content
-python -B scripts/audit_site.py --stage implemented
-python -B scripts/audit_site.py --stage local --candidate release/<report-id>/manifest.json
+node scripts/audit_site.mjs --stage configured
+node scripts/audit_site.mjs --stage content
+node scripts/audit_site.mjs --stage implemented
+node scripts/audit_site.mjs --stage local --candidate release/<report-id>/manifest.json
 # 以后明确要求上线准备时才使用：
-python -B scripts/audit_site.py --stage candidate --candidate release/<candidate-id>/manifest.json
+node scripts/audit_site.mjs --stage candidate --candidate release/<candidate-id>/manifest.json
 ```
 
 命令只读本地事实，输出一个 JSON 对象。它检查配置和文档的结构，不验证对话中的用户选择来源；不能用通过结果替代标准问答中的技术、页面、档位与视觉方式选择。达到请求阶段时退出 0；正常完成但尚未达到时退出 1；参数解析失败由命令行解析器返回非零。它不执行构建、浏览器、网络、提供方请求或部署，也不判断文案真假、视觉质量、法律结论、搜索排名和真实转化效果。
@@ -40,13 +40,13 @@ local 使用 templates/local-acceptance.json，kind=local-acceptance，报告位
 - `docs/site/structure.md`
 - `docs/site/runtime.md`
 
-`artifact.path` 必须与 `runtime.md` 机器块中的 `artifactPath` 完全相同：Hugo 为 `public`，纯静态为 `dist`。该路径是项目内独立网站输出目录，根下必须有 `index.html`。目录摘要按 POSIX 相对路径排序，对每个普通文件依次写入“相对路径 UTF-8、NUL、该文件 SHA-256 的 32 个原始字节、NUL”，再计算整体 SHA-256。可直接调用 `audit_site.sha256_artifact(path)`，不要手工猜算法。
+`artifact.path` 必须与 `runtime.md` 机器块中的 `artifactPath` 完全相同：Hugo 为 `public`，纯静态为 `dist`。该路径是项目内独立网站输出目录，根下必须有 `index.html`。目录摘要按 POSIX 相对路径排序，对每个普通文件依次写入“相对路径 UTF-8、NUL、该文件 SHA-256 的 32 个原始字节、NUL”，再计算整体 SHA-256。可直接调用 `scripts/audit_records.mjs` 中的 `sha256Artifact(path)`，不要手工猜算法。
 
 候选审计还会把 structure 机器块中路径确定的三项决定与真实产物交叉核对：`notFound` 只接受根 `404.html`，或多语言站中以 profile 语言码小写形成的一级目录 `<language>/404.html`；`sitemap` 同样只接受根或这些一级语言目录的 `sitemap.xml`；`robots` 只查根目录 `robots.txt`。资源目录或其他深层目录中的同名文件不算系统输出。`adopt` 必须存在，`omit` 必须缺席。其余系统输出的文件名或数量依项目而变，仍由 `system-outputs` 候选证据证明，审计器不会从自定义实现猜路径。
 
 审计器会扫描候选产物中的可读文本，拒绝明显组织占位名、替换指令、模板 token、Lorem ipsum、示例或保留域名邮箱/URL 和明显占位电话号码，例如 `example@youremail.com`、“测试的公司名称”、`DemoCompany` 或指向 `example.com` 的链接。发现项必须改成已确认的真实内容或从正式产物删除；保留时不能通过。该机械扫描有意避免把“预约演示”“自动化测试”“示例用法”、`examples@acme.com` 等正常语义或合法地址当作占位内容，也不能识别所有虚构事实，所以 `content` 检查仍须提供人工复核证据。
 
-`source.sha256` 必须用 `audit_site.sha256_source(project_root, artifact.path)` 复算当前项目输入。它采用同一目录摘要编码，排除已单独摘要的 artifact、release 证据（含构建备份、基线快照和部署关联）、Git 元数据、依赖/测试缓存和 Python 缓存；页面源码、样式、脚本、内容与项目事实变化都会使旧候选失效。`source.commit` 为兼容字段，当前流程填 null，不运行 Git 取得提交号；本地字节摘要始终必填。
+`source.sha256` 必须用 `scripts/audit_records.mjs` 中的 `sha256Source(projectRoot, artifact.path)` 复算当前项目输入。它采用同一目录摘要编码，排除已单独摘要的 artifact、release 证据（含构建备份、基线快照和部署关联）、Git 元数据、根目录的 node_modules、test-results 和 playwright-report；页面源码、样式、脚本、内容与项目事实变化都会使旧候选失效。`source.commit` 为兼容字段，当前流程填 null，不运行 Git 取得提交号；本地字节摘要始终必填。
 
 每项检查包含唯一 `id`、`status`、`environment`、`observation` 与 `evidence`。每个 evidence 项包含候选目录内规范 POSIX 相对 `path` 和当前文件 `sha256`；文件必须非空。证据按物理文件身份唯一，Windows 路径大小写别名和硬链接均视为同一文件；manifest 本身及其任何别名或硬链接不能作为证据，其他检查也不能复用同一物理文件。候选通过只接受 `passed` 或有真实理由的 `not-applicable`；任何 `failed`、`not-run` 都不能通过。`passed` 必须至少引用一个证据。所有候选至少需要 `content`、`navigation`、`responsive`、`accessibility`、`seo`、`system-outputs`、`analytics`、`performance`、`build`、`module-components`、`delivery` 通过；`module-components` 证明采用页面族的精简/完善组件及数据模型符合结构选择，`delivery` 证明 HTTPS、安全响应头、缓存压缩、重定向和预览隔离等上线约束。analytics 关闭时该项证明正式候选没有分析请求，启用时还要证明同意、origin、事件与送达边界。多语言另需 `multilingual`。
 

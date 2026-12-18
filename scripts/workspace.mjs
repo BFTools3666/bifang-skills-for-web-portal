@@ -1,22 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
-import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { ROOT as pack } from './io.mjs';
+import { initialize as initializeSite } from './initialize_site.mjs';
+import { validate } from './validate_harness.mjs';
 
-const pack = fileURLToPath(new URL('../', import.meta.url));
 const form = JSON.parse(fs.readFileSync(path.join(pack, '.agents/skills/website-initialize/references/creation-form.json')));
 const read = (root, file) => JSON.parse(fs.readFileSync(path.join(root, 'site', file), 'utf8'));
-
-// 仅运行当前能力包的工具。扫描、预览或核验陌生项目时不执行站点里的脚本。
-function runTool(name, args) {
-  const python = process.platform === 'win32' ? 'python' : 'python3';
-  const result = spawnSync(python, ['-X', 'utf8', '-B', path.join(pack, 'scripts', name), ...args],
-    { encoding: 'utf8', windowsHide: true });
-  if (result.error) throw new Error('门户网站需要 Python 3.10+，无法运行 ' + python + '：' + result.error.message);
-  if (result.status !== 0) throw new Error(name + ' 执行失败：' + (result.stderr || result.stdout).trim());
-  return result.stdout;
-}
 
 export function validateOptions({ options, identity }) {
   if (identity.targetPlatforms.length !== 1 || identity.targetPlatforms[0] !== 'web') {
@@ -34,23 +23,15 @@ export function initialize({ root, identity, options, identityResources }) {
   const site = path.join(root, 'site');
   const slug = identity.projectId.replaceAll('_', '-');
   // 复用原初始化器和来源锁；未选择的技术、语言、栏目保留在草稿中。
-  const scratch = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'bifang-portal-'));
-  const profile = path.join(scratch, 'draft.json');
-  let result;
-  try {
-    fs.writeFileSync(profile, JSON.stringify({ schemaVersion: 3, status: 'draft', ...options }));
-    result = JSON.parse(runTool('initialize_site.py', ['--target', site, '--name=' + identity.nameZh,
-      '--slug', slug, '--profile', profile, '--bifang-member', '--apply']));
-  } finally {
-    fs.rmSync(profile, { force: true });
-    fs.rmdirSync(scratch);
-  }
+  const result = initializeSite({ target: site, name: identity.nameZh, slug, bifangMember: true,
+    profile: { schemaVersion: 3, status: 'draft', ...options }, apply: true });
   fs.writeFileSync(path.join(site, 'assets/logo.png'), identityResources.logo, { flag: 'wx' });
   const manifest = { name: slug, private: true, version: '0.1.0',
     scripts: { dev: 'node scripts/preview.mjs', test: 'node --test --test-reporter=tap scripts/portal.test.mjs' } };
   fs.writeFileSync(path.join(site, 'package.json'), JSON.stringify(manifest, null, 2) + '\n', { flag: 'wx' });
-  for (const file of ['preview.mjs', 'portal.test.mjs']) {
-    fs.copyFileSync(path.join(pack, 'templates/bifang', file), path.join(site, 'scripts', file), fs.constants.COPYFILE_EXCL);
+  // 成员安装后才使用测试文件名，防止源码仓的测试发现机制运行尚未安装的模板。
+  for (const [template, file] of [['preview.mjs', 'preview.mjs'], ['portal-check.mjs', 'portal.test.mjs']]) {
+    fs.copyFileSync(path.join(pack, 'templates/bifang', template), path.join(site, 'scripts', file), fs.constants.COPYFILE_EXCL);
   }
   return { member: 'site', siteProfile: result.siteProfile, websiteRuntime: result.websiteRuntime };
 }
@@ -65,7 +46,9 @@ export function detect({ directory, files }) {
 
 export function check({ root }) {
   const site = path.join(root, 'site');
-  runTool('validate_harness.py', ['--root', site]);
+  // 仅调用能力包内的校验器，不执行待检查站点的脚本。
+  const errors = validate(site);
+  if (errors.length) throw new Error(errors.join('\n'));
   const metadata = read(root, 'harness.json');
   if (metadata.kind !== 'project' || metadata.bifangMember !== true) throw new Error('需要已初始化的毕方门户站点');
   for (const file of ['assets/logo.png', 'scripts/preview.mjs', 'scripts/portal.test.mjs', 'package.json']) {

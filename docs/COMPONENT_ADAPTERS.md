@@ -22,7 +22,7 @@
 
 ## 纯静态
 
-从 templates/components/plain/ 选取片段，替换样例内容、所有 URL、当前页与语言事实。原片段的相对链接针对 examples/components，仅用于示范，不可原样发布。已有静态构建工具优先；可直接借用 scripts/component_markup.py 的五个纯函数，以本站数据构建完整 HTML。
+从 templates/components/plain/ 选取片段，替换样例内容、所有 URL、当前页与语言事实。原片段的相对链接针对 examples/components，仅用于示范，不可原样发布。已有静态构建工具优先；可直接借用 scripts/component_markup.mjs 的五个纯函数，以本站数据构建完整 HTML。
 
 加载顺序：本站选用的 responsive.css → components.css → 品牌样式；脚本 defer 加载 interactions.js，列表再依次 collection-state.js、content-list.js。价格存在周期切换时加载 pricing.js，FAQ/版本 details 不需要脚本；没有对应组件不加载其脚本。图片与上述文件复制到网站的公开资源目录，所有页面按部署基路径生成正确地址。scripts、examples、docs、输入来源说明和检查文件不公开。
 

@@ -2,13 +2,13 @@
 
 本目录已经建立营销网站工程规则与项目 Skills，尚未实现网站页面或运行时。
 
-网站类型默认营销型，已有选择保存在 draft 状态的 `.harness/site-profile.json`。进入本项目后选择 Hugo/纯静态及语言，使用 configure_site.py 预览并保存 configured 状态，再按对应基础内容模板确定结构。这不代表运行工具、页面或正文已经生成。
+网站类型默认营销型，已有选择保存在 draft 状态的 `.harness/site-profile.json`。进入本项目后选择 Hugo/纯静态及语言，使用 configure_site.mjs 预览并保存 configured 状态，再按对应基础内容模板确定结构。这不代表运行工具、页面或正文已经生成。
 
 第 3 阶段对所有多页类型完整列出十七项可选栏目（包括博客、价格、关于我们、合作伙伴等）的用途，再根据类型合理推荐；单页则选择区块及必要辅助页面。推荐会直接列出栏目名称，便于复制增删；你可按名称多选，也可直接采用推荐组合。站内提交功能会自动补齐结果辅助页，不需要额外选这个栏目；推荐页面不是全部可选范围。“资料跳过”不代表采用推荐栏目。系统输出选择可以使用默认，但最小内容输入不能跳过：请至少提供一小段真实的网站功能、业务或服务描述。完整文案、图片、Logo、联系方式、价格和案例可以暂时跳过，Agent 会按已有描述完成文案和版式，必要的设计占位、缺口及预览调整项另列内部清单并继续提醒；页面不显示施工说明。正式内容验收前须替换或删除模拟资料。每个采用页面族还要选择精简版或完善版组件；多页结构默认采用自定义 404、`sitemap.xml`、`robots.txt`，`single-page` 默认不自动加入。最终决定写入 `docs/site/structure.md` 和 `docs/site/content.md`，实现按栏目逐项核对正文、页面或区块及访问入口，精简版不默认缩减栏目。
 
 选择 Hugo 时无需预先安装。首次实际运行时，Codex 会检查已有版本，缺失则按 [Hugo 路线](docs/build_methods/hugo.md) 安装必要工具并验证，再继续预览和构建；需要额外权限时按实际操作请求。安装失败保留已有配置和资料，不要求从头建站；已有兼容版本不自动升级。
 
-分析与事件埋点保存在 `.harness/analytics.json`，基础项目默认关闭，可以跳过、以后再补或始终不接入。需要 Google Analytics、百度统计或项目已有自定义适配器时，编辑随附示例并用 `scripts/configure_analytics.py` 先预览、再保存，再对明确页面入口用 `scripts/integrate_analytics.py` 预览和安装受管加载器；保存配置或安装加载器都不等于提供方已收到事件。
+分析与事件埋点保存在 `.harness/analytics.json`，基础项目默认关闭，可以跳过、以后再补或始终不接入。需要 Google Analytics、百度统计或项目已有自定义适配器时，编辑随附示例并用 `scripts/configure_analytics.mjs` 先预览、再保存，再对明确页面入口用 `scripts/integrate_analytics.mjs` 预览和安装受管加载器；保存配置或安装加载器都不等于提供方已收到事件。
 
 {{OPEN_PROJECT}}发送“开始建站”即可继续。Agent 读取 [建站入口]({{ROUTING}})，首次启动说明当前进入第 2 阶段，已有进度则从未完成处恢复，并按 [标准问答](templates/site-setup-form.md) 展示尚未确定的类型、业务、维护方式、Hugo/纯静态和语言选择；然后依次进行页面与档位选择、内容素材、视觉设计及实现。第 5 阶段会先复用或询问品牌色；颜色名称、色值或已有规范均可，没有或暂不提供时由 Agent 根据内容搭配。随后选择先看视觉方向再选，或直接出一版；品牌色、至少四个已选关键词和方式可以一次回答。已有答案直接复用；第 7 阶段先完成本地验收，第 8 阶段上线与交接以后需要时再启动；暂不上线不影响本地建站交付。
 
@@ -16,19 +16,19 @@
 
 测试默认使用 Codex 内置浏览器。首次检查可选择“始终自动检查 / 始终人工检查 / 本次自动检查 / 本次人工检查”；长期偏好保存在这个网站，跨阶段和对话恢复沿用，直到你修改。本次只覆盖已说明的整批（含反馈和复测），结束后恢复长期设置，无长期设置则恢复自动，不逐块重问。构建和链接等仍由 Agent 完成；工具受阻集中处理，未测不会报通过，最终验收仍需你确认。
 
-工程层检查：
+工程检查和本地预览工具使用 Node.js 标准库。可在站点根运行以下命令检查工程文件。
 
 ```text
-python -B scripts/validate_harness.py
+node scripts/validate_harness.mjs
 ```
 
 网站阶段检查按当前目标运行：
 
 ```text
-python -B scripts/audit_site.py --stage configured
-python -B scripts/audit_site.py --stage content
-python -B scripts/audit_site.py --stage implemented
-python -B scripts/audit_site.py --stage local --candidate release/<report-id>/manifest.json
+node scripts/audit_site.mjs --stage configured
+node scripts/audit_site.mjs --stage content
+node scripts/audit_site.mjs --stage implemented
+node scripts/audit_site.mjs --stage local --candidate release/<report-id>/manifest.json
 ```
 
 阶段审计只读现有事实，不会生成正文、运行构建或代替浏览器验收。

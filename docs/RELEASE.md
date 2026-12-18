@@ -28,10 +28,10 @@
 
 ### 部署前保存
 
-使用新的 ASCII 小写 snapshot-id，将当前源码、独立产物及本次 release/<candidate-or-update-id> 证据保存到 release/snapshots/<snapshot-id>/。工具只复制本地文件、不网络、不部署；没有真实验收证据时也不能因快照创建成功宣称可发布。
+使用新的 ASCII 小写 snapshot-id，将当前源码、独立产物及本次 release/<candidate-or-update-id> 证据保存到 release/snapshots/<snapshot-id>/。工具只复制本地文件，不联网或部署。目标目录排他创建，最后写入 manifest.json。若写入中断，保留临时目录和未完成目录以便排查，缺少清单的目录不可用作基线；没有真实验收证据时也不能因快照创建成功宣称可发布。
 
-    python -B scripts/snapshot_site.py create --snapshot-id <snapshot-id> --evidence release/<candidate-or-update-id>
-    python -B scripts/snapshot_site.py verify --snapshot release/snapshots/<snapshot-id>
+    node scripts/snapshot_site.mjs create --snapshot-id <snapshot-id> --evidence release/<candidate-or-update-id>
+    node scripts/snapshot_site.mjs verify --snapshot release/snapshots/<snapshot-id>
 
 create 输出 snapshot 路径与 manifestSha256。保存内容包含 source/、artifact/、evidence/ 和 manifest.json；源码范围与阶段审计一致，不复制 Git、依赖缓存、当前输出或整个 release。脚本逐文件校验，保存后复读原输入并拒绝检测到的并发变化；目标已存在时失败，不覆盖。失败的临时副本保持隔离并报告位置，不能用于发布。
 
@@ -43,7 +43,7 @@ create 输出 snapshot 路径与 manifestSha256。保存内容包含 source/、a
 
 只有实际部署与正式 URL 复核完成，才用真实平台部署 ID 和与快照 runtime 一致的正式 origin 创建独立关联；工具只记录提供的事实，不能代替线上复核。
 
-    python -B scripts/snapshot_site.py record-deployment --snapshot-id <snapshot-id> --record-id <record-id> --deployment-id <真实部署ID> --production-origin <正式HTTPS-origin>
+    node scripts/snapshot_site.mjs record-deployment --snapshot-id <snapshot-id> --record-id <record-id> --deployment-id <真实部署ID> --production-origin <正式HTTPS-origin>
 
 关联写入 release/snapshot-deployments/<record-id>.json，保存快照清单摘要、部署 ID 和 origin；同 ID 拒绝覆盖，不修改快照。首次交接和后续发布记录引用这个关联及真实线上证据。失败部署的快照保留为失败材料，不能登记为当前生产基线；回滚后记录实际恢复到的部署与原快照关系。
 

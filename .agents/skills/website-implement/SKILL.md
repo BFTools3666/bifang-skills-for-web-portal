@@ -24,6 +24,6 @@ description: 按已确定内容结构和 Hugo 或纯静态方式实现网站并�
 5. 系统输出严格按已物化选择生成，并关闭工具默认生成但用户未采用的输出。SEO 用 website-seo，接收端/统计用 website-connect；分析配置默认关闭，复用设计后统计待办与用户选择，按 ANALYTICS 补代码/ID并接入；后补/不接入不重复询问。没有需要不预装后台、CMS或新框架。
 6. 首版按 DEMO_CONTENT 完成成品正文和模拟下一界面，不串联假业务、不创建假包或假成功。正式内容更新不沿用模拟授权；必须处理项、例外与预览问题分别记原台账。
 7. 对外预览按 SITE_VERSION 显示网站版本并更新本批变化；只有一批实际变化交付时升号，不因构建/保存反复升级。本站真实构建/预览按 BUILD_ARTIFACTS，相关行为检查与设计复核按 DESIGN_STANDARDS、VERIFICATION 和命中组件清单。局部修改只测影响范围；完整新站仍须完整本地验收，构建不能代替真实操作。
-8. 运行 python -B scripts/audit_site.py --stage implemented。它只确认累积事实，不执行网站构建或浏览器；满足条件继续 website-verify，不能仅报“实现通过”结束建站。
+8. 运行 node scripts/audit_site.mjs --stage implemented。它只确认累积事实，不执行网站构建或浏览器；满足条件继续 website-verify，不能仅报“实现通过”结束建站。
 
 工具受阻、人工路径、每轮明确下一步和最终确认均按 WORKFLOW。只有明确上线意图才进入 website-launch，不将本地交付扩展为上线或旧站升级。

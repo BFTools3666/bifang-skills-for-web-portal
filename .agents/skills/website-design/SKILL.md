@@ -15,7 +15,7 @@ description: 将已确认品牌与视觉关键词落实为页面构成、参数�
 
 ## 动作与输出
 
-1. 使用已有 [设计记录](../../../templates/design.md) 保存 docs/site/design.md。保持唯一 harness-visual-intent:v1，记录真实选择来源；运行 python -B scripts/site_quality.py --check-visual docs/site/design.md。结构通过不证明用户确实选过。
+1. 使用已有 [设计记录](../../../templates/design.md) 保存 docs/site/design.md。保持唯一 harness-visual-intent:v1，记录真实选择来源；运行 node scripts/site_quality.mjs --check-visual docs/site/design.md。结构通过不证明用户确实选过。
 2. 按 [视觉决策方法](../../../docs/VISUAL_DECISIONS.md) 把所选风格与关键词转为构图、字体、密度、色彩、媒体/材质和动效决定；在现有表中记录参数、组件变体与页面落点，不只写风格形容词。
 3. 按 minimum/layoutRule 完成逐页区块构成及共享组件契约，明确最低字段/内容如何被实际组件承载，使用 [布局参考](../../../docs/LAYOUT_PATTERNS.md) 和 [组件索引](../../../docs/COMPONENT_LIBRARY.md) 中命中的内容。先落实首屏焦点与阅读顺序，再应用 tokens；计划路径和真实实现分开记录。
 4. choose-first 展示2—3个使用同内容的可比较桌面/窄屏样张，等用户选定；draft-first 只做一版。未选样张留在交付目录外；已有方向不补造备选或重复批准。

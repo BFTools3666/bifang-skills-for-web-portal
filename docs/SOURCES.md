@@ -29,4 +29,4 @@
 
 ## 本地 Harness 方法参考
 
-2026-10-21 对照毕方桌面 Harness 版本202610201054，借鉴 mantine-list-view 的专项技能、组件资产、状态契约与检查清单组织方法，以及设计标准的精确路由。网站组件使用原生 HTML/CSS/JS、Python 纯函数与 Hugo partial 重新实现；未复制或安装 React/Mantine/design-taste-frontend 第三方源码，不继承其桌面技术栈、Git、像素审批或默认动效。工程自身许可与 NOTICE 保持不变。
+2026-10-21 对照毕方桌面 Harness 版本202610201054，借鉴 mantine-list-view 的专项技能、组件资产、状态契约与检查清单组织方法，以及设计标准的精确路由。网站组件使用原生 HTML/CSS/JS、Node.js 纯函数与 Hugo partial 重新实现；未复制或安装 React/Mantine/design-taste-frontend 第三方源码，不继承其桌面技术栈、Git、像素审批或默认动效。工程自身许可与 NOTICE 保持不变。

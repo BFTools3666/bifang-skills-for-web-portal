@@ -4,7 +4,7 @@
 
 ## 流程
 
-1. profile 确定类型、Hugo/纯静态、语言与页面结构；configure_site.py 只保存配置，不生成品牌网站。
+1. profile 确定类型、Hugo/纯静态、语言与页面结构；configure_site.mjs 只保存配置，不生成品牌网站。
 2. 多页展示完整十七项可选栏目及类型推荐；单页展示区块和必要辅助页。推荐和回答用栏目名称，提交结果自动派生。
 3. 栏目/档位/页面安排收到明确选择后，物化 structure.md 的页面族、系统输出、栏目矩阵及 harness-page-blocks:v1。required 固定，顺序可调；complete 按档增加，conditional 记录适用理由。
 4. 复用一小段用户真实描述；详细资料可跳过。按 CONTENT_RULES / DEMO_CONTENT 完成关键页面文案，复用预制短文和共享图，保留所选栏目、分页/详情与下一界面；达到展示目的即进入视觉，不逐篇制作占位长文与图片。

@@ -4,7 +4,7 @@
 
 ## 使用顺序
 
-1. 阶段 3 先完成类型、栏目、档位及页面安排选择。逐项读取所选栏目：例如 `python -B scripts/site_quality.py --type marketing --family pricing`。首页读取 home；其他栏目同时应用该类型 focus 和 overrides，命令已经合并具体区块的类型差异，不能只用通用页面定义。
+1. 阶段 3 先完成类型、栏目、档位及页面安排选择。逐项读取所选栏目：例如 `node scripts/site_quality.mjs --type marketing --family pricing`。首页读取 home；其他栏目同时应用该类型 focus 和 overrides，命令已经合并具体区块的类型差异，不能只用通用页面定义。
 2. 将区块实例化为该网站的内容计划，写入 structure.md 的唯一 `harness-page-blocks:v1` 块。每个区块对照 minimum 的每一项明确展示哪些具体内容、采用什么版式、图像用途与移动变化；不能复制问题当正文，也不能把“按规范”当计划。
 3. 阶段 4 根据计划准备关键页面文案并取用预制短样本和共享图，再进入品牌/关键词收集与视觉设计；不先逐篇生产长文或独立配图。阶段 5 把内容计划转为逐页构成与组件参数；阶段 6 实现；阶段 7 按 blockCoverage 定位，再按 minimum/layoutRule 核对实际内容和布局；完整方法见下文。
 4. 后续改变顺序时同步 structure 和 design；已有必备区块、选中栏目不得在设计时悄悄删除。用户明确改变范围时更新对应选择并重做受影响计划。

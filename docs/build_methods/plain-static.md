@@ -1,6 +1,6 @@
 # 纯静态页面路线
 
-仅在 profile.method=plain-static 时读取。直接维护 HTML、CSS、JavaScript 与本地媒体，不因 Harness 存在而增加 Node、npm、组件框架或空构建步骤。
+仅在 profile.method=plain-static 时读取。直接维护 HTML、CSS、JavaScript 与本地媒体，Node.js 用于工程检查和本地预览，交付的静态页面无需 npm 依赖、组件框架或额外构建步骤。
 
 下游实际建立页面与资源目录。导航、页脚和样式的共享方式由实际维护成本决定；少量页面可以直接维护，多页改动需要验证公共部分一致性。引入模板编译或其他构建系统会改变建站方式，先解释需求并更新 profile，不能悄悄转成框架站。
 

@@ -15,7 +15,7 @@
 
 阶段 2 由 website-define 负责需求与配置；阶段 3、4 使用 website-content，公开联系方式由 website-contact 收集渠道和位置；阶段 5 使用 website-design；阶段 6 使用 website-implement，并按需调用 website-connect 和 website-seo；阶段 7 使用 website-verify；阶段 8 使用 website-launch，并从 `templates/handoff.md` 形成交接记录。上线后的局部内容、代码和数据优化再进入 website-maintain 持续循环；交接和上线授权不自动扩大为持续生产操作授权。
 
-工程自检与网站阶段分开。阶段 2 完成后可请求 `audit_site.py --stage configured`，阶段 3、4 都完成后请求 `--stage content`，阶段 6 请求 `--stage implemented`；阶段 7 的本地报告形成后请求 `--stage local --candidate <manifest>`；以后明确做上线准备才请求 `--stage candidate --candidate <manifest>`。后者累积检查前者，具体契约见 [站点阶段审计](STAGE_AUDIT.md)。命令只读现有事实，不代替本阶段本来需要的实现、构建或浏览器检查。
+工程自检与网站阶段分开。阶段 2 完成后可请求 `node scripts/audit_site.mjs --stage configured`，阶段 3、4 都完成后请求 `--stage content`，阶段 6 请求 `--stage implemented`；阶段 7 的本地报告形成后请求 `--stage local --candidate <manifest>`；以后明确做上线准备才请求 `--stage candidate --candidate <manifest>`。后者累积检查前者，具体契约见 [站点阶段审计](STAGE_AUDIT.md)。命令只读现有事实，不代替本阶段本来需要的实现、构建或浏览器检查。
 
 首次可预览稿按 [SITE_VERSION](SITE_VERSION.md) 建立网站版本，预览、修改交付与验收都显示该版本。设计完成后按 [ANALYTICS](ANALYTICS.md) 主动将统计代码/ID与接入安排列入待办：中文默认语言推荐百度，其他默认语言推荐GA4，可改选/后补/不接入；既有选择复用，技术默认关闭不等于用户拒绝。公开联系方式由 website-contact 保存渠道、位置和资料状态；两项均并入既有阶段，不增加阶段或反复问卷。
 
@@ -134,7 +134,7 @@ Agent 先处理授权范围内可解决的缺口；确实需要用户资料或�
 
 阶段 4 不接受跳过最小真实描述；阶段 2 已给出的描述直接复用。用户至少提供一小段对网站功能、业务、产品或服务的真实描述；Agent 从这段材料提炼受众、价值、功能边界、证据和 CTA 缺口并针对性追问，不要求用户预先填完大表。完整文案、图片、Logo、联系方式、价格、案例等详细资料允许逐项暂时跳过，Agent 主动说明可跳过，按 CONTENT_RULES 用已有事实完成可阅读正文、版式和完整模拟资料；content/assets 另记录缺口、替换位置和来源，待办不得出现在访客页面或前端代码。把已有资料、待补位置和以下两类未完事项一并记录在 `docs/site/content.md`：`must-change` 表示进入正式内容或生产候选前必须修改、核实或删除，点名保留例外仅按 DEMO_CONTENT 处理；Demo 按登记范围允许模拟替换事项开放，`preview-adjustment` 表示需要在真实页面预览后再调的排版、长度、图像或交互问题。后续设计、实现与验收必须主动复读并提醒；未处理且无 DEMO_CONTENT 所规定发布例外的 `must-change` 不能形成通过候选，预览调整未处理或未给出真实结论也不能静默遗漏。
 
-profile 的 `pageStructure` 是当前结构事实。若阶段 3 把派生的多页改为单页，或把可调整类型的单页改为多页，先以现有 profile 为起点更新配置并运行 `configure_site.py`，再重跑 `audit_site.py --stage configured`；只有新配置通过后才物化相应系统输出和路径，并进入阶段 4 编写正文。营销单页仍只能是 single-page，实际出现持续多页导航内容时重新评估站点类型。
+profile 的 `pageStructure` 是当前结构事实。若阶段 3 把派生的多页改为单页，或把可调整类型的单页改为多页，先以现有 profile 为起点更新配置并运行 `configure_site.mjs`，再重跑 `node scripts/audit_site.mjs --stage configured`；只有新配置通过后才物化相应系统输出和路径，并进入阶段 4 编写正文。营销单页仍只能是 single-page，实际出现持续多页导航内容时重新评估站点类型。
 
 阶段 3 对营销型、企业官网、产品网站和博客站的多页结构，按标准问答在对话正文完整展示十七项可选栏目、用途及本次建议，再按 PAGE_CATALOG 的类型基线用名称列出推荐组合和可复制回答，让用户多选或采用推荐；营销型不能默认缩成三页。已明确的单页结构改为区块及必要辅助页面选择，不强制套用多页栏目表。多页站只展示少数推荐页不算完成提问。补问时若此前漏了完整表，先补全选项。资料跳过仅记录阶段 4 的决定，不确认栏目或档位；先完成结构选择再主动进入资料收集。选中但缺资料的栏目进入内部台账；依 PAGE_CATALOG 的栏目交付矩阵落实正文、入口和实际页面，不把‘精简’或‘按推荐’当作未经展示的批量合并许可。只有标题、空组件或待补提示仍未完成，本地或生产验收前补齐或由用户决定调整范围。
 

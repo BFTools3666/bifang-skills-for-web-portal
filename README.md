@@ -8,7 +8,7 @@
 
 ## 在毕方 Harness 中创建门户网站
 
-在主 Harness 的创建或追加表单中选「门户网站」，能力 ID 为 `web-portal.adapter`。目标平台为 `web`。建站工具使用 Python 3.10+ 和标准库，Windows 使用 `python`，其他平台使用 `python3`。Hugo 在选用该方式并首次需要运行时准备。
+在主 Harness 的创建或追加表单中选「门户网站」，能力 ID 为 `web-portal.adapter`。目标平台为 `web`。建站工具仅用 Node.js 标准库，版本与主 Harness 一致（24.22.3 或更新的 24.x，或 26.0.0 及以上）。Hugo 在选用该方式并首次需要运行时准备。
 
 主 Harness 复用已确认的项目名称、目录和 Logo，生成 `<项目 ID>_portal/site/`。进入该目录读 `WEBSITE.md`，从草稿继续确认需求和语言。Git 和成员范围由 Workspace 根统一管理。网站版本读取 `site/package.json`，首版预览从 v0.1.0 开始。
 
@@ -44,13 +44,13 @@
 网站名称是 XXX，请在 XXX 目录下创建。
 ```
 
-标准文本由 [初始化表单](templates/initialization-form.md) 维护，也可通过 `python -B scripts/initialize_site.py --questionnaire` 只读查看。网站名称是唯一必须补充的初始化信息。未提供目录时，Agent 在 Harness 同级位置自动选择新的独立目录并返回精确路径；ASCII 项目标识由 Agent 提议，网站类型默认营销型。技术方式、语言、多语言、模板与素材不作为基础创建门槛；提前明确的通用选择可以携带，未选保持草稿。
+标准文本由 [初始化表单](templates/initialization-form.md) 维护，也可通过 `node scripts/initialize_site.mjs --questionnaire` 只读查看。网站名称是唯一必须补充的初始化信息。未提供目录时，Agent 在 Harness 同级位置自动选择新的独立目录并返回精确路径；ASCII 项目标识由 Agent 提议，网站类型默认营销型。技术方式、语言、多语言、模板与素材不作为基础创建门槛；提前明确的通用选择可以携带，未选保持草稿。
 
-也可直接运行，需要 Python 3.10+，Windows 使用 python，macOS/Linux 通常使用 python3：
+也可在各平台通过 Node.js 直接运行以下命令。
 
 ```text
-python -B scripts/initialize_site.py --target D:/sites/my-site --name "我的网站" --slug my-site
-python -B scripts/initialize_site.py --target D:/sites/my-site --name "我的网站" --slug my-site --apply
+node scripts/initialize_site.mjs --target D:/sites/my-site --name "我的网站" --slug my-site
+node scripts/initialize_site.mjs --target D:/sites/my-site --name "我的网站" --slug my-site --apply
 ```
 
 第一条预览，第二条创建。目标父目录须存在，目标与模板源相互独立。用户提供的存储路径默认就是项目根：新目录直接创建，已有空目录直接使用，不删除重建或擅自换路径。非空目录先展示 existingEntries 和 conflicts，取得用户确认后加 --allow-nonempty --apply 执行，只新增文件；有同名冲突时先单独处理，不能覆盖已有文件。预览零写入，实际执行前会重新核对。脚本不下载工具、创建远端或发布。当前建站无需 Git，不检查或配置仓库/身份/分支；已有元数据和忽略文件原样保留。
@@ -74,8 +74,8 @@ Agent 先说明当前进入第 2 阶段及后续流程，按 [标准问答](temp
 已确定配置可由工具预览/保存：
 
 ```text
-python -B scripts/configure_site.py --profile <chosen-profile.json>
-python -B scripts/configure_site.py --profile <chosen-profile.json> --apply
+node scripts/configure_site.mjs --profile <chosen-profile.json>
+node scripts/configure_site.mjs --profile <chosen-profile.json> --apply
 ```
 
 示例见 [单语言配置](templates/site-profile.single.json) 与 [多语言配置](templates/site-profile.multilingual.json)，使用副本填入真实选择。配置工具只写 profile，返回内容模板路径，不生成或覆盖网站正文。
@@ -83,8 +83,8 @@ python -B scripts/configure_site.py --profile <chosen-profile.json> --apply
 分析与事件埋点默认关闭，可以在建站时跳过、以后再补，也可以始终不接入。只有明确选择接入时，才复制 [Google Analytics 示例](templates/analytics.google.example.json) 或 [百度统计示例](templates/analytics.baidu.example.json)，替换占位值后在下游项目运行：
 
 ```text
-python -B scripts/configure_analytics.py --config <analytics.json>
-python -B scripts/configure_analytics.py --config <analytics.json> --apply
+node scripts/configure_analytics.mjs --config <analytics.json>
+node scripts/configure_analytics.mjs --config <analytics.json> --apply
 ```
 
 第一条只预览，第二条只保存结构化配置；二者都不会向页面注入脚本或证明事件已送达。Google Analytics、百度统计和项目已有自定义适配器的字段、同意策略与验证方式见 [分析与埋点](docs/ANALYTICS.md)。
@@ -92,8 +92,8 @@ python -B scripts/configure_analytics.py --config <analytics.json> --apply
 保存后对明确的共享 HTML 入口预览并安装受管加载器；`--entry` 可以重复：
 
 ```text
-python -B scripts/integrate_analytics.py --entry <shared-html-entry>
-python -B scripts/integrate_analytics.py --entry <shared-html-entry> --apply
+node scripts/integrate_analytics.mjs --entry <shared-html-entry>
+node scripts/integrate_analytics.mjs --entry <shared-html-entry> --apply
 ```
 
 Hugo 入口必须位于 `layouts/`，纯静态入口是项目内实际 HTML。工具生成本地加载器、只改受管标记并写入配置摘要；它不会访问提供方。严格 CSP、同意界面、自定义适配器和真实送达仍在具体站点实现及验收。
@@ -102,7 +102,7 @@ Hugo 入口必须位于 `layouts/`，纯静态入口是项目内实际 HTML。�
 
 不用在创建项目或回答配置问题前手动安装。Codex 在首次实际运行 Hugo 时检查路径、版本和项目需要的能力：已有兼容版本直接复用；缺失时按 [Hugo 环境流程](docs/build_methods/hugo.md) 告知安装安排、在授权范围内安装并验证，再运行实际网站预览和构建。普通用户级安装不重复确认，确需额外权限时按实际操作请求。
 
-安装失败会保留配置、栏目、资料、设计与代码，说明失败原因和恢复入口；可以继续不依赖 Hugo 的工作，但不改为纯静态，也不把工具安装成功说成网站验收通过。Go、Node、Sass 等仅在项目实际需要时补齐。Harness 提供的是 Codex 执行规则，压缩包不附带 Hugo 二进制，初始化脚本与配置脚本仍不执行安装。
+安装失败会保留配置、栏目、资料、设计与代码，说明失败原因和恢复入口；可以继续不依赖 Hugo 的工作，但不改为纯静态，也不把工具安装成功说成网站验收通过。Go、Sass 等仅在项目实际需要时补齐。Harness 提供的是 Codex 执行规则，压缩包不附带 Hugo 二进制，初始化脚本与配置脚本仍不执行安装。
 
 ## 八个工作阶段
 
@@ -122,10 +122,10 @@ Hugo 入口必须位于 `layouts/`，纯静态入口是项目内实际 HTML。�
 下游可用只读阶段审计区分工程合法与网站完成状态：
 
 ```text
-python -B scripts/audit_site.py --stage configured
-python -B scripts/audit_site.py --stage content
-python -B scripts/audit_site.py --stage implemented
-python -B scripts/audit_site.py --stage local --candidate release/<report-id>/manifest.json
+node scripts/audit_site.mjs --stage configured
+node scripts/audit_site.mjs --stage content
+node scripts/audit_site.mjs --stage implemented
+node scripts/audit_site.mjs --stage local --candidate release/<report-id>/manifest.json
 ```
 
 local 累积核对配置、内容、实现与本地报告，productionOrigin 可以为 null；还会核对栏目/语言到实际 HTML/区块锚点的映射。本地通过不具有发布资格。以后明确要求上线才使用 candidate 阶段。审计不替代构建、浏览器、网络或上线验证。契约见 [站点阶段审计](docs/STAGE_AUDIT.md)。
@@ -141,8 +141,8 @@ local 累积核对配置、内容、实现与本地报告，productionOrigin 可
 [类型说明](docs/SITE_TYPES.md) 列出五个入口；[内容模板规则](docs/CONTENT_TEMPLATES.md) 说明模块如何组合；[常见页面目录](docs/PAGE_CATALOG.md) 说明业务页面与系统输出选择条件；[模块目录](docs/MODULE_CATALOG.md) 定义精简版和完善版组件；[设计标准](docs/DESIGN_STANDARDS.md) 固定响应式与移动菜单基础规则；[配置契约](docs/WEBSITE_SETUP.md) 区分草稿与已配置。
 
 ```text
-python -B scripts/validate_harness.py
-python -B -m unittest discover -s tests -p "test_*.py"
+node scripts/validate_harness.mjs
+node --test
 ```
 
 这些检查只证明工程文件与工具行为，不证明实际网站已建成、分析已接入、已验收或已上线。当前 Harness 版本以 [harness.json](harness.json) 为准，profile 使用 schema 3，analytics 使用 schema 1，runtime 使用 schema 2；旧项目升级需要显式迁移，不覆盖已选技术、分析现状、站点正文或本地决定。

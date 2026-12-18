@@ -12,7 +12,7 @@
 - 不使用的集合不生成页面。中文/英文按稳定 ID 对应；其他语言只翻译这组短样本，共用图像。
 - 内部素材说明、来源标记与替换清单不渲染为网页横幅或说明。
 
-在独立项目且栏目已选定后，可使用 scripts/prepare_demo_content.py，一次取出采用的集合。命令示例见 [Demo 规则](../../docs/DEMO_CONTENT.md)。工具默认预览，--apply 才写入 .harness/demo-content；已有相同字节复用，冲突不覆盖。
+在独立项目且栏目已选定后，可使用 scripts/prepare_demo_content.mjs，一次取出采用的集合。命令示例见 [Demo 规则](../../docs/DEMO_CONTENT.md)。工具默认预览，--apply 才写入 .harness/demo-content；已有相同字节复用，冲突不覆盖。
 
 输出数据仍需适配本站的 Hugo 内容/数据文件或纯静态模板。只拷贝需要的字段与图片到运行时资源，不把整个 Harness 目录公开。模拟台账可按整个同源集合登记一次，列清实际源与各语言产物路径；不是逐篇建文档或逐图写长日志。
 

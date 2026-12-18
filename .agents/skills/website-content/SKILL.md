@@ -7,7 +7,7 @@ description: 按网站类型与所选栏目蓝图规划必备区块、填充完�
 
 只在 Harness 独立下游制作品牌网站。既有栏目更新转 website-update-content；首次建站未完时，先读 WORKFLOW 和 status，处理用户意见后回到当前未完步骤，不能只报告构建通过就结束。
 
-读取 templates/site-setup-form.md 阶段 3/4、docs/PAGE_CATALOG.md、MODULE_CATALOG.md、CONTENT_RULES.md、DEMO_CONTENT.md、PAGE_BLUEPRINTS.md，复用 profile 与 Brief。按类型读取唯一 content-structures 入口；逐个采用栏目用 scripts/site_quality.py --type ... --family ... 读取精确蓝图，避免加载未采用栏目。
+读取 templates/site-setup-form.md 阶段 3/4、docs/PAGE_CATALOG.md、MODULE_CATALOG.md、CONTENT_RULES.md、DEMO_CONTENT.md、PAGE_BLUEPRINTS.md，复用 profile 与 Brief。按类型读取唯一 content-structures 入口；逐个采用栏目用 node scripts/site_quality.mjs --type ... --family ... 读取精确蓝图，避免加载未采用栏目。
 
 ## 阶段 3：先选择，再定结构
 
@@ -24,7 +24,7 @@ description: 按网站类型与所选栏目蓝图规划必备区块、填充完�
 
 复用用户提供的一小段真实描述。没有最小描述时先提问等待；不能用自写内容冒充用户材料。范围/事实冲突针对性澄清；已知描述足够时不为每个缺失细节持续追问。
 
-主动给“现在补资料”或“详细资料先跳过，复用内置素材完成 Demo”选项。已选跳过直接继续。先按 DEMO_CONTENT 复用 assets/demo 的短样本；已配置项目可用 scripts/prepare_demo_content.py 按采用栏目一次取用。Demo 博客两档均默认13篇、帮助6篇、版本3条，共用一张示意图；不逐篇写长文、搜图、生图或复制多套版本正文。只轻量调整标题/摘要及已知事实，完善增加组件而不增加默认条目量。关键页面定位、CTA、用户提供的价格和平台等仍按真实描述制作；模拟不覆盖事实。
+主动给“现在补资料”或“详细资料先跳过，复用内置素材完成 Demo”选项。已选跳过直接继续。先按 DEMO_CONTENT 复用 assets/demo 的短样本；已配置项目可用 scripts/prepare_demo_content.mjs 按采用栏目一次取用。Demo 博客两档均默认13篇、帮助6篇、版本3条，共用一张示意图；不逐篇写长文、搜图、生图或复制多套版本正文。只轻量调整标题/摘要及已知事实，完善增加组件而不增加默认条目量。关键页面定位、CTA、用户提供的价格和平台等仍按真实描述制作；模拟不覆盖事实。
 
 公开联系方式调用 website-contact：让用户选择渠道与展示位置，已给资料/已有后补决定直接复用；没有联系页也覆盖导航/页脚，暂不展示或稍后配置也可明确选择。将结果引用到现有资料与替换记录，不额外启动一轮建站。
 
@@ -34,7 +34,7 @@ description: 按网站类型与所选栏目蓝图规划必备区块、填充完�
 
 按模板与 COPYWRITING_PATTERNS 写出具体内容；不同栏目任务不同，不能统一文字卡片。数字只表达步骤/版本/真实数量等语义，不作卖点装饰。多语言按 I18N 同步全部内容与界面，不让副语言缩水。
 
-运行 python -B scripts/audit_site.py --stage content，核对计划与台账。它只证明结构和输入有效，不证明内容丰富或浏览器通过。进入阶段 5 收集品牌与至少四个已选关键词，不跳过未定视觉选择。
+运行 node scripts/audit_site.mjs --stage content，核对计划与台账。它只证明结构和输入有效，不证明内容丰富或浏览器通过。进入阶段 5 收集品牌与至少四个已选关键词，不跳过未定视觉选择。
 
 预览后提供逐页替换清单，让用户根据页面效果补充真实材料或修改。Demo 验收允许登记的模拟替换项开放；正式内容和生产候选必须处理，只有 DEMO_CONTENT 的有效用户例外可按用途保留，不能把用户喜欢样式当成真实内容已确认。所有反馈吸收后仍回到未完流程；浏览器检查默认内置，按 WORKFLOW 沿用已选方式；受阻集中处理，不重复询问或空转。
 

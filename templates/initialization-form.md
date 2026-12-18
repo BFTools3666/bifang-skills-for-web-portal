@@ -4,7 +4,7 @@
 
 ## 名称缺失时的标准回复
 
-用户只说“为我创建一个新网站”“为我创建一个网站”，或只提供存储目录但没有名称时，先输出下面的完整提问与回答示例，结束本轮等待用户回复。可运行 `python -B scripts/initialize_site.py --questionnaire` 取得同一文本；该命令只读且不创建目录。已明确的目录直接沿用，在提问前告知无需重复填写。
+用户只说“为我创建一个新网站”“为我创建一个网站”，或只提供存储目录但没有名称时，先输出下面的完整提问与回答示例，结束本轮等待用户回复。可运行 `node scripts/initialize_site.mjs --questionnaire` 取得同一文本；该命令只读且不创建目录。已明确的目录直接沿用，在提问前告知无需重复填写。
 
 <!-- harness-initialization-questionnaire:v1 -->
 ```text

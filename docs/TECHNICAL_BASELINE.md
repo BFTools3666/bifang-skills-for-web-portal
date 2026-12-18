@@ -5,7 +5,7 @@
 | 已选方式 | 实现入口 | 关注点 |
 | --- | --- | --- |
 | hugo | [Hugo 路线](build_methods/hugo.md) | 内容与模板组织、真实版本、构建产物与语言配置 |
-| plain-static | [纯静态路线](build_methods/plain-static.md) | 直接维护页面与共享样式，不强制 Node 或构建工具 |
+| plain-static | [纯静态路线](build_methods/plain-static.md) | 直接维护页面与共享样式，交付的静态页面不依赖 Node.js，工程工具使用 Node.js |
 
 实现先确认 profile.status=configured，再只读取所选路线。选择 Hugo 不要求本地预先安装。首次实际使用时按 [Hugo 环境流程](build_methods/hugo.md) 检查已有路径/版本，缺失或不兼容则由 Codex 在授权内安装并验证；兼容版本直接复用。工具缺失不授权静默换栈；暂时无法补齐时保留配置与进度，说明预览/构建阻断原因。现有非支持栈不在本版本自动升级/迁移范围内。
 
@@ -17,7 +17,7 @@
 
 资源只加入实际需要的图片、字体和脚本，设置图像尺寸与响应式加载；初屏关键图像不盲目懒加载。原生语义/布局足以完成时不加脚本，FAQ 优先 details/summary；尊重 reduced-motion，保留缺图、空数据、长文本和加载/错误状态。共享组件围绕真实重复提取，布局使用已批准 tokens。
 
-在阶段 6 首次准备环境或实现运行时，先创建或复用 `docs/site/runtime.md`；缺失时从 `templates/runtime.md` 形成，不覆盖已有记录。环境区及时保存探测、安装失败与未执行步骤；可用运行命令列表只填写已建立且验证可执行的命令，其余注明未执行或待建立。逐步补充实际工具版本、适用锁文件、启动、预览、构建、测试命令与交付目录。唯一的 `harness-runtime:v2` 块使用 schema 2，绑定实现方式、独立交付目录与正式 production origin：Hugo=`public`，纯静态=`dist`；候选不能另选目录。本地实现与本地验收允许 productionOrigin 为 `null`，不要求先购买域名、准备远程 HTTPS 环境或取得部署权限；本地预览 URL 不能伪写成正式 origin。依赖正式域名的 canonical、sitemap 绝对 URL、HTTPS/响应头、提供方接收和托管行为记录为上线前待检查，不能用示例域名补齐。若已有正式 origin 则复用真实值；启用生产分析时其 productionOrigins 须与它一致，但本地检查不自动向提供方发事件。无编译步骤时明确不适用，不虚构命令。模板与配置工具不安装运行时，也不证明页面可用。运行 `audit_site.py --stage implemented` 只确认这些事实和源码锚点存在，实际命令仍须单独执行并把结果绑定到候选。
+在阶段 6 首次准备环境或实现运行时，先创建或复用 `docs/site/runtime.md`；缺失时从 `templates/runtime.md` 形成，不覆盖已有记录。环境区及时保存探测、安装失败与未执行步骤；可用运行命令列表只填写已建立且验证可执行的命令，其余注明未执行或待建立。逐步补充实际工具版本、适用锁文件、启动、预览、构建、测试命令与交付目录。唯一的 `harness-runtime:v2` 块使用 schema 2，绑定实现方式、独立交付目录与正式 production origin：Hugo=`public`，纯静态=`dist`；候选不能另选目录。本地实现与本地验收允许 productionOrigin 为 `null`，不要求先购买域名、准备远程 HTTPS 环境或取得部署权限；本地预览 URL 不能伪写成正式 origin。依赖正式域名的 canonical、sitemap 绝对 URL、HTTPS/响应头、提供方接收和托管行为记录为上线前待检查，不能用示例域名补齐。若已有正式 origin 则复用真实值；启用生产分析时其 productionOrigins 须与它一致，但本地检查不自动向提供方发事件。无编译步骤时明确不适用，不虚构命令。模板与配置工具不安装运行时，也不证明页面可用。运行 `node scripts/audit_site.mjs --stage implemented` 只确认这些事实和源码锚点存在，实际命令仍须单独执行并把结果绑定到候选。
 
 本地验收先观察实际独立产物：按 HTTP 预览而非 file URL 检查导航、所有已选页面和语言、404 页面呈现、资源/下载、表单状态、响应式及内容；320/360/390/768/1024/1440 CSS px、连续缩放、200%、键盘、无 JS、减少动画与缺图按设计标准记录。没有真实资料的已选能力使用不进入交付目录的隔离夹具检查，本地接收模拟必须标明范围，不能宣称真实外部交付成功。
 

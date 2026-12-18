@@ -39,6 +39,6 @@
 
 ## 检查与恢复
 
-工程自检为 python -B scripts/validate_harness.py；网站阶段使用 audit_site.py，具体契约见 [STAGE_AUDIT](docs/STAGE_AUDIT.md)。初始化不包含网站运行时；首次需要 Hugo 时按 [环境流程](docs/build_methods/hugo.md) 检查并按授权补齐，不换栈。
+工程自检为 node scripts/validate_harness.mjs；网站阶段使用 audit_site.mjs，具体契约见 [STAGE_AUDIT](docs/STAGE_AUDIT.md)。初始化不包含网站运行时；首次需要 Hugo 时按 [环境流程](docs/build_methods/hugo.md) 检查并按授权补齐，不换栈。
 
 本地报告依 LOCAL_ACCEPTANCE，生产 origin 可未知；实际启动/构建/预览命令从 runtime 读取。候选冻结、证据变化和最终确认依 WORKFLOW/VERIFICATION，不手改摘要或冒称未做的验证。

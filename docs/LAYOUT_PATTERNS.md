@@ -4,10 +4,10 @@
 
 ## 如何打开
 
-在独立项目根或 Harness 根执行（Python 已可用时）：
+在独立项目根或 Harness 根执行以下命令。
 
 ```text
-python -B -m http.server 8765 --bind 127.0.0.1
+node scripts/serve.mjs 8765
 ```
 
 浏览器打开 `http://127.0.0.1:8765/examples/layouts/`，结束后在终端按 Ctrl+C。若端口占用换一个空闲端口；已有本地静态服务器也可使用。无需 Node、Hugo、字体服务或第三方脚本。可直接打开 index.html 查看静态布局，但正式核对导航与资源仍使用 HTTP。

@@ -7,7 +7,7 @@ description: 将完整网站候选或符合条件的栏目内容更新包部署�
 
 按 [WORKFLOW](../../../docs/WORKFLOW.md) 恢复当前阶段与 status；用户反馈处理后接回未完步骤，按同一规则处理人工分流和每轮下一步。
 
-先读取 docs/RELEASE.md 并确定发布路线。首次上线、网站修改或完整验收使用下述 candidate 路线。已上线站点的纯栏目内容更新先按 docs/MAINTENANCE.md 核对生产基线、来源/产物差异和相关检查；符合资格时使用 release/<update-id>/content-update.md 发布同一内容包，复核正式条目/所属列表/资源及受影响语言和索引，记录部署与恢复结果，然后结束本次内容发布，不再无条件进入下述全站检查/重新交接。两条路线都在部署前按 RELEASE 的“发布基线留存”运行 scripts/snapshot_site.py create/verify，并将保存摘要与本次通过检查的源码/产物比对；成功上线复核后用 record-deployment 独立关联真实部署，不修改快照。授权与失败恢复共用发布规范；资格不符转完整候选，不把内容记录送给 candidate 审计伪称通过。
+先读取 docs/RELEASE.md 并确定发布路线。首次上线、网站修改或完整验收使用下述 candidate 路线。已上线站点的纯栏目内容更新先按 docs/MAINTENANCE.md 核对生产基线、来源/产物差异和相关检查；符合资格时使用 release/<update-id>/content-update.md 发布同一内容包，复核正式条目/所属列表/资源及受影响语言和索引，记录部署与恢复结果，然后结束本次内容发布，不再无条件进入下述全站检查/重新交接。两条路线都在部署前按 RELEASE 的“发布基线留存”运行 scripts/snapshot_site.mjs create/verify，并将保存摘要与本次通过检查的源码/产物比对；成功上线复核后用 record-deployment 独立关联真实部署，不修改快照。授权与失败恢复共用发布规范；资格不符转完整候选，不把内容记录送给 candidate 审计伪称通过。
 
 完整 candidate 路线读取当前 manifest、运行事实与既有部署配置。使用 templates/launch.md 准备上线记录；首发成功后从 templates/handoff.md 形成 docs/site/handoff.md，已有交接只更新真实变化。
 
