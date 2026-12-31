@@ -20,11 +20,13 @@
 
 优先采用适配宿主的官方预编译包，放入新的用户级版本目录并使用明确路径；例如用户工具缓存内的 website-harness/hugo/<version>/<edition>/<os>-<arch>/。目录由实际宿主确定，保留已有文件，不写入网站 public/dist、正文、主题或 Harness 源；不把下载文件带进网站产物。也可复用宿主已经安装且适用的包管理器。不为安装 Hugo 先安装一套新包管理器或默认从源码编译。
 
-按当前官方说明选择版本与 edition：新项目没有约束时解析当时适用的稳定发布并记录确切版本；已有版本约束则先满足约束。一般功能使用 standard 即可，需要额外能力时才选择对应 edition。既有主题确需 LibSass 时按其实际兼容要求使用 extended；不要因为选了 Hugo 就默认安装 Go、Sass 或部署组件。安装包管理器提供的较完整 edition 不自动授权使用其云部署功能。
+新项目没有版本约束时选择适用的稳定发布并记录确切版本。已有项目先满足项目与主题的版本约束。
+
+[Hugo 0.170.0 起](https://gohugo.io/installation/macos/#editions)取消 extended 和 extended/deploy。普通站点选 standard，已内置 WebP 编码。只有从 Hugo 直接部署到云存储时才需要 deploy，安装该版本不代表获准部署。使用 Sass 的主题需安装 [Dart Sass](https://gohugo.io/functions/css/sass/#dart-sass) 并实际构建。旧主题依赖 LibSass 时先核对语法与构建配置，迁移前保留原有兼容版本。
 
 | 宿主 | 可执行安装路线 | 必须核对 |
 | --- | --- | --- |
-| Windows | 官方对应 Windows/架构/edition 的预编译包；已有 WinGet 且确需 extended 时，可按官方示例使用 `winget install -e --id Hugo.Hugo.Extended` | 实际包版本、安装范围、退出码、可执行路径；包管理器不满足固定版本或权限要求时使用适用的官方便携包 |
+| Windows | 官方对应 Windows/架构/edition 的预编译包；已有 WinGet 时可用 `winget install -e --id Hugo.Hugo` 安装 standard | 实际包版本、安装范围、退出码、可执行路径；包管理器不满足固定版本或权限要求时使用适用的官方便携包 |
 | macOS | 官方对应 macOS/架构的预编译包；已有适用 Homebrew 时可用 `brew install hugo` | Intel/Apple Silicon 与实际解析路径、安装版本及 edition |
 | Linux | 官方对应 Linux/架构的预编译包；或实际发行版已有、版本适用的包管理器 | 发行版仓库版本、平台运行库与执行权限；受限包格式的目录访问约束不能靠搬动用户项目规避 |
 
